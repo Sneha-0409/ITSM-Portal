@@ -289,7 +289,7 @@ Reopened	        Employee reports that the issue persists
     - Filter by assigned agent.
     - Save frequently used filters.
    
-##System Protection & Security
+## System Protection & Security
 - Role-based access control.
 - Protected API endpoints.
 - Password hashing.
@@ -304,7 +304,7 @@ Reopened	        Employee reports that the issue persists
 - Monitoring and alerts.
 - Secure configuration management.
 
-##Future Implementations
+## Future Implementations
 - Email-to-ticket integration: incoming support emails automatically create tickets.
 - Automatic queue assignment based on category.
 - Automatic priority calculation based on impact and urgency.
