@@ -6,7 +6,7 @@
 ```mermaid
 flowchart TD
     A["1. Ticket Submitted<br/>Portal / Email"]
-    B["2. Auto-Triage<br/>& Queue Assignment"]
+    B["2. Auto-Triage<br/>& Queue<br/> Assignment"]
     C{"Ticket Type?"}
 
     D["Immediate<br/>Break / Fix"]
