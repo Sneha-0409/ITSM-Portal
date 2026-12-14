@@ -1,19 +1,20 @@
 # ITSM-Portal
 
+
 ## ITSM Ticket Lifecycle Workflow
 
 ```mermaid
-flowchart TB
-    A["1. Ticket Submitted (Portal / Email)"]
-    B["2. Auto-Triage & Queue Assignment"]
+flowchart TD
+    A["1. Ticket Submitted<br/>Portal / Email"]
+    B["2. Auto-Triage<br/>& Queue Assignment"]
     C{"Ticket Type?"}
 
-    D["Immediate Break / Fix"]
-    E["Manager Approval"]
+    D["Immediate<br/>Break / Fix"]
+    E["Manager<br/>Approval"]
 
-    F["3. Agent Investigation & Work"]
-    G["4. Resolved (Awaiting User)"]
-    H["5. Closed & Audited"]
+    F["3. Agent Investigation<br/>& Work"]
+    G["4. Resolved<br/>(Awaiting User)"]
+    H["5. Closed<br/>& Audited"]
 
     A --> B
     B --> C
@@ -34,6 +35,5 @@ flowchart TB
     class A,B,D,E,F,G process
     class C decision
     class H final
-
-    linkStyle default stroke:#2563eb,stroke-width:2px
 ```
+
