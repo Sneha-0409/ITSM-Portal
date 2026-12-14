@@ -5,14 +5,14 @@
 
 ```mermaid
 flowchart TD
-    A["1. Ticket Submitted<br/>Portal / Email"]
+    A["1. Ticket<br/> Submitted<br/>Portal / Email"]
     B["2. Auto-Triage<br/>& Queue<br/> Assignment"]
     C{"Ticket Type?"}
 
     D["Immediate<br/>Break / Fix"]
     E["Manager<br/>Approval"]
 
-    F["3. Agent Investigation<br/>& Work"]
+    F["3. Agent<br/> Investigation<br/>& Work"]
     G["4. Resolved<br/>(Awaiting User)"]
     H["5. Closed<br/>& Audited"]
 
