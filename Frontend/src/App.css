@@ -1,4 +1,3 @@
-/* Remove default browser spacing */
 * {
   margin: 0;
   padding: 0;
@@ -27,7 +26,6 @@
   z-index: 0;
 }
 
-/* Dark navy overlay */
 .background-overlay {
   position: absolute;
   inset: 0;
@@ -35,9 +33,53 @@
   z-index: 1;
 }
 
-/* Left branding content */
+.logo {
+  position: absolute;
+  top: 35px;
+  left: 60px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo img {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+
+.logo-divider {
+  width: 4px;
+  height: 46px;
+  background-color: #27AE60;
+  border-radius: 2px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+
+.logo-subtitle {
+  font-size: 10px;
+  font-weight: 500;
+  color: #A9D8B7;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
 .brand-content {
   position: relative;
+  top: -30px;
   z-index: 2;
   max-width: 600px;
   color: #FFFFFF;
@@ -51,7 +93,6 @@
   margin-bottom: 20px;
 }
 
-/* Description */
 .hero-description {
   font-size: 16px;
   line-height: 1.6;
@@ -61,12 +102,22 @@
   letter-spacing: 1px;
 }
 
-/* Green accent */
 .accent-line {
   width: 56px;
   height: 5px;
   background-color: #27AE60;
   border-radius: 3px;
+}
+
+.brand-footer {
+  position: absolute;
+  bottom: 35px;
+  left: 60px;
+  color: #A9D8B7;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 500;
+  z-index: 2;
 }
 
 /* Login card */
@@ -76,8 +127,16 @@
   width: 400px;
   min-height: 430px;
   padding: 40px;
-  background-color: #FFFFFF;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 14px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
 
 .login-card h2 {
@@ -97,7 +156,7 @@
   display: block;
   margin-top: 25px;
   margin-bottom: 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: #667066;
   letter-spacing: 1px;
 }
@@ -117,37 +176,47 @@
   font-size: 13px;
 }
 
-/* Password label */
 .password-label {
   display: block;
   margin-top: 20px;
   margin-bottom: 10px;
-  font-size: 13px;
   color: #667066;
   letter-spacing: 1px;
 }
 
-/* Password input */
 .password-input {
+  display: block;
   width: 100%;
   height: 45px;
-  box-sizing: border-box;
   padding: 0 12px;
-  border-radius: 6px;
   border: 1px solid #ccc;
+  border-radius: 6px;
   font-size: 14px;
-}
-
-.password-input::placeholder {
   color: #999;
-  font-size: 13px;
 }
 
 .forgot-pass {
-  padding-left: 222px;
-  padding-top: 60px;
+  display: block;
+  text-align: right;
+  margin-top: 8px;
   color: #27AE60;
   text-decoration: none;
+  font-size: 14px;
+}
+
+.sign-in {
+  width: 100%;
+  height: 45px;
+  border-radius: 6px;
+  border: none;
+  color: #fff;
+  background-color: #27AE60;
+  font-size: 15px;
   cursor: pointer;
-  font-size: 13px;
+  margin-top: 30px;
+}
+
+.sign-in:hover {
+  background-color: #219653;
+  color: #fff;
 }
