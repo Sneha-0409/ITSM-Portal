@@ -8,6 +8,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Login from './pages/LoginPage.jsx'
 import Employee from './pages/EmployeePage.jsx';
+import MyTickets from './pages/MyTickets.jsx';
+import EmployeeLayout from './components/EmployeeLayout.jsx';
 
 // function App() {
 //   const [userAuthentication, setUserAuthentication] = useState([])
@@ -27,7 +29,12 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Login />} />
+
+      <Route element={<EmployeeLayout />}>
         <Route path="/employee" element={<Employee />} />
+        <Route path="/my-tickets" element={<MyTickets />} />
+      </Route>
+
       </Routes>
     </BrowserRouter>
   );
