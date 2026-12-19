@@ -1,0 +1,75 @@
+.asset-details-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.asset-details-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.asset-details-heading h1 {
+    color: #102C50;
+    font-size: 28px;
+    margin: 0;
+}
+
+.asset-details-heading p {
+    color: #64748B;
+    margin-top: 8px;
+}
+
+.back-assets-btn {
+    padding: 10px 16px;
+    background: white;
+    color: #263B56;
+    border: 1px solid #D5DDE7;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.asset-information-card {
+    margin-top: 25px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #DCE3EA;
+    border-radius: 10px;
+}
+
+.asset-information-card h2 {
+    color: #142F50;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.asset-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.asset-info-item label {
+    color: #64748B;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.asset-info-item p {
+    color: #263B56;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .asset-details-heading {
+        flex-wrap: wrap;
+    }
+
+    .asset-info-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,224 @@
+.ticket-details-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ticket-details-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.ticket-details-heading h1 {
+    color: #102C50;
+    font-size: 28px;
+}
+
+.ticket-info-card {
+    background: white;
+    border: 1px solid #DCE3EA;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.ticket-info-card h2 {
+    color: #142F50;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.ticket-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.ticket-info-grid label {
+    color: #64748B;
+    font-size: 13px;
+}
+
+.ticket-info-grid p {
+    color: #142F50;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-badge.open {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.status-badge.in-progress {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.status-badge.resolved {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.ticket-description-card {
+    background-color: white;
+    border: 1px solid #DCE3EA;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.ticket-description-card h2 {
+    color: #142F50;
+    font-size: 19px;
+    margin-top: 0;
+}
+
+.ticket-description-card p {
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.ticket-activity-card {
+    background-color: white;
+    border: 1px solid #DCE3EA;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.ticket-activity-card h2 {
+    color: #142F50;
+    font-size: 19px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.activity-item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+    padding-bottom: 25px;
+}
+
+.activity-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 15px;
+    height: calc(100% - 15px);
+    width: 2px;
+    background-color: #DCE3EA;
+}
+
+.activity-marker {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #176B35;
+    flex-shrink: 0;
+    margin-top: 4px;
+    z-index: 1;
+}
+
+.activity-content h3 {
+    color: #142F50;
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.activity-content span {
+    color: #64748B;
+    font-size: 12px;
+}
+
+.activity-content p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+.back-to-tickets {
+    background: transparent;
+    border: 1px solid #D5DDE7;
+    border-radius: 7px;
+    padding: 10px 15px;
+    color: #142F50;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.back-to-tickets:hover {
+    background-color: #EAF0F6;
+}
+
+.ticket-assignment-card {
+    background-color: white;
+    border: 1px solid #DCE3EA;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.ticket-assignment-card h2 {
+    color: #142F50;
+    font-size: 19px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.assignment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.assignment-grid label {
+    color: #64748B;
+    font-size: 13px;
+}
+
+.assignment-grid p {
+    color: #142F50;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .ticket-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .assignment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-details-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ticket-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-info-card,
+    .ticket-description-card,
+    .ticket-assignment-card,
+    .ticket-activity-card {
+        padding: 16px;
+    }
+}

@@ -1,16 +1,23 @@
 import './MyTickets.css';
 import { useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { tickets } from '../data/tickets.js';
 
 function MyTickets() {
+    const navigate = useNavigate();
+    const location = useLocation();
 
     const ticketTabs = [
         { label: 'All Tickets', count: 8 },
         { label: 'Open', count: 3 },
         { label: 'In Progress', count: 2 },
+        { label: 'Pending', count: 1 },
         { label: 'Resolved', count: 5 }
     ];
 
-    const [activeTab, setActiveTab] = useState('All Tickets');
+    const [activeTab, setActiveTab] = useState(
+        location.state?.status ?? 'All Tickets'
+    );
 
     const [searchTerm, setSearchTerm] = useState('');
 
@@ -23,34 +30,6 @@ function MyTickets() {
     const [selectedDateRange, setSelectedDateRange] = useState('All Time');
 
     const [currentPage, setCurrentPage] = useState(1);
-
-    const tickets = [
-        {
-            id: 'INC-1025',
-            subject: 'Network connectivity issue',
-            category: 'Network',
-            priority: 'High',
-            status: 'Open',
-            createdOn: '2026-12-15'
-        },
-        {
-            id: 'INC-1026',
-            subject: 'Printer not working',
-            category: 'Hardware',
-            priority: 'Medium',
-            status: 'Resolved',
-            createdOn: '2026-12-12'
-
-        },
-        {
-            id: 'INC-1027',
-            subject: 'Email access issue',
-            category: 'Software',
-            priority: 'Critical',
-            status: 'In Progress',
-            createdOn: '2026-12-17'
-        }
-    ];
 
     const filteredTickets = tickets.filter((ticket) => {
 
@@ -128,7 +107,10 @@ function MyTickets() {
                     </div>
                 </div>
 
-                <button className="create-request-btn">
+                <button
+                    className="create-request-btn"
+                    onClick={() => navigate('/create-request')}
+                >
                     + Create New Request
                 </button>
 
@@ -232,7 +214,11 @@ function MyTickets() {
                                         <td>{ticket.status}</td>
                                         <td>{ticket.createdOn}</td>
                                         <td>{ticket.createdOn}</td>
-                                        <td>View</td>
+                                        <td>
+                                            <button onClick={() => navigate(`/my-tickets/${ticket.id}`)}>
+                                                View
+                                            </button>
+                                        </td>
                                     </tr>
                                 ))}
                             </tbody>

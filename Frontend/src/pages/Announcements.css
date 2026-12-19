@@ -1,0 +1,77 @@
+.announcements-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.announcements-heading h1 {
+    color: #102C50;
+    font-size: 28px;
+    margin: 0;
+}
+
+.announcements-heading p {
+    color: #475569;
+    margin-top: 8px;
+}
+
+.announcements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.announcement-card {
+    background: white;
+    border: 1px solid #DCE3EA;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.announcement-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.announcement-category {
+    color: #176B35;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.announcement-priority {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.announcement-priority.important {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.announcement-priority.normal {
+    background: #E2E8F0;
+    color: #334155;
+}
+
+.announcement-card h2 {
+    color: #142F50;
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.announcement-card p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.announcement-date {
+    margin-top: 16px;
+    color: #64748B;
+    font-size: 12px;
+}

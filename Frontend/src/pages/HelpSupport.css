@@ -1,0 +1,199 @@
+/* Main Page */
+
+.help-support-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Page Heading */
+
+.help-support-heading h1 {
+    color: #102C50;
+    font-size: 28px;
+    margin: 0;
+}
+
+.help-support-heading p {
+    color: #475569;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* Common Section Styling */
+
+.support-contact-section,
+.ticket-guide-section,
+.faq-section,
+.further-help-section {
+    margin-top: 30px;
+}
+
+.support-contact-section h2,
+.ticket-guide-section h2,
+.faq-section h2,
+.further-help-section h2 {
+    color: #102C50;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.support-contact-section>p,
+.ticket-guide-section>p,
+.faq-section>p,
+.further-help-section>p {
+    color: #64748B;
+    font-size: 14px;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+/* Contact Support Cards */
+
+.support-contact-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.support-contact-card {
+    background: white;
+    border: 1px solid #DCE3EA;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.support-contact-card h3 {
+    color: #102C50;
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.support-contact-card p {
+    color: #176B35;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.support-contact-card span {
+    color: #64748B;
+    font-size: 12px;
+}
+
+/* Ticket Guide */
+
+.ticket-guide-steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.ticket-guide-card {
+    background: white;
+    border: 1px solid #DCE3EA;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.step-number {
+    display: inline-block;
+    color: #176B35;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.ticket-guide-card h3 {
+    color: #102C50;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.ticket-guide-card p {
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Frequently Asked Questions */
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.faq-card {
+    background: white;
+    border: 1px solid #DCE3EA;
+    border-radius: 10px;
+    padding: 18px 20px;
+}
+
+.faq-card h3 {
+    color: #102C50;
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.faq-card p {
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Getting Further Help */
+
+.further-help-card {
+    background: white;
+    border: 1px solid #DCE3EA;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.help-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 15px 0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.help-step:last-child {
+    border-bottom: none;
+}
+
+.help-step span {
+    color: #176B35;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.help-step h3 {
+    color: #102C50;
+    font-size: 15px;
+    margin: 0 0 7px;
+}
+
+.help-step p {
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+
+    .support-contact-cards,
+    .ticket-guide-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .support-contact-section,
+    .ticket-guide-section,
+    .faq-section,
+    .further-help-section {
+        margin-top: 24px;
+    }
+}

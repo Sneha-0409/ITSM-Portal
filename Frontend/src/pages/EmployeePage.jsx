@@ -1,5 +1,8 @@
 import { useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './EmployeePage.css';
+import { tickets } from '../data/tickets.js';
+
 import {
     Ticket,
     RefreshCw,
@@ -20,6 +23,21 @@ function Employee() {
 
     const [selectedDate, setSelectedDate] = useState(new Date());
     const dateInputRef = useRef(null);
+    const navigate = useNavigate();
+
+    const totalTickets = tickets.length;
+
+    const inProgressTickets = tickets.filter(
+        (ticket) => ticket.status === 'In Progress'
+    ).length;
+
+    const pendingTickets = tickets.filter(
+        (ticket) => ticket.status === 'Pending'
+    ).length;
+
+    const resolvedTickets = tickets.filter(
+        (ticket) => ticket.status === 'Resolved'
+    ).length;
 
     return (
                 <main className="dashboard-content">
@@ -60,35 +78,49 @@ function Employee() {
                     {/* Ticket Summary Cards */}
                     <div className="ticket-summary">
 
-                        <div className="summary-card tickets-card">
+                        <div className="summary-card tickets-card"
+                        onClick={() => navigate('/my-tickets')}
+                        >
                             <Ticket className="summary-icon" />
                             <div className="summary-details">
                                 <h3>My Tickets</h3>
-                                <p>4</p>
+                                <p>{totalTickets}</p>
                             </div>
                         </div>
 
-                        <div className="summary-card progress-card">
+                        <div className="summary-card progress-card"
+                        onClick={() => navigate('/my-tickets', {
+                            state: { status: 'In Progress' }
+                        })}
+                        >
                             <RefreshCw className="summary-icon" />
                             <div className="summary-details">
                                 <h3>In Progress</h3>
-                                <p>2</p>
+                                <p>{inProgressTickets}</p>
                             </div>
                         </div>
 
-                        <div className="summary-card pending-card">
+                        <div className="summary-card pending-card"
+                        onClick={() => navigate('/my-tickets', {
+                            state: { status: 'Pending' }
+                        })}
+                        >
                             <Hourglass className="summary-icon" />
                             <div className="summary-details">
                                 <h3>Pending</h3>
-                                <p>1</p>
+                                <p>{pendingTickets}</p>
                             </div>
                         </div>
 
-                        <div className="summary-card resolved-card">
+                        <div className="summary-card resolved-card"
+                        onClick={() => navigate('/my-tickets', {
+                            state: { status: 'Resolved' }
+                        })}
+                        >
                             <CircleCheck className="summary-icon" />
                             <div className="summary-details">
                                 <h3>Resolved</h3>
-                                <p>1</p>
+                                <p>{resolvedTickets}</p>
                             </div>
                         </div>
 
@@ -105,10 +137,13 @@ function Employee() {
                                     <h2>My Recent Tickets</h2>
                                 </div>
 
-                                <a href="#">
-                                    View All Tickets
-                                    <ArrowRight size={20} />
-                                </a>
+                        <button
+                            className="view-all-btn"
+                            onClick={() => navigate('/my-tickets')}
+                        >
+                            View All Tickets
+                            <ArrowRight size={20} />
+                        </button>
 
                             </div>
 
@@ -126,38 +161,23 @@ function Employee() {
 
                                 <tbody>
 
-                                    <tr>
-                                        <td>NCL-IT-1084</td>
-                                        <td>Email access not working</td>
-                                        <td>User Access</td>
-                                        <td><span className="status in-progress">In Progress</span></td>
-                                        <td>16 Dec 2026, 10:24 AM</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>NCL-IT-1079</td>
-                                        <td>Software installation request (AutoCAD)</td>
-                                        <td>Software</td>
-                                        <td><span className="status pending">Pending</span></td>
-                                        <td>15 Dec 2026, 04:17 PM</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>NCL-IT-1072</td>
-                                        <td>Laptop battery replacement</td>
-                                        <td>Hardware</td>
-                                        <td><span className="status resolved">Resolved</span></td>
-                                        <td>14 Dec 2026, 11:03 AM</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>NCL-IT-1068</td>
-                                        <td>VPN connectivity issue</td>
-                                        <td>Network</td>
-                                        <td><span className="status in-progress">In Progress</span></td>
-                                        <td>13 Dec 2026, 05:48 PM</td>
-                                    </tr>
-
+                            {tickets.map((ticket) => (
+                                <tr
+                                    key={ticket.id}
+                                    onClick={() => navigate(`/my-tickets/${ticket.id}`)}
+                                    className="clickable-ticket-row"
+                                >
+                                    <td>{ticket.id}</td>
+                                    <td>{ticket.subject}</td>
+                                    <td>{ticket.category}</td>
+                                    <td>
+                                        <span className={`status ${ticket.status.toLowerCase().replace(' ', '-')}`}>
+                                            {ticket.status}
+                                        </span>
+                                    </td>
+                                    <td>{ticket.createdOn}</td>
+                                </tr>
+                            ))}
                                 </tbody>
 
                             </table>
@@ -168,37 +188,37 @@ function Employee() {
                             <div className="section-heading">
                                 <div className="heading-left">
                                     <Headphones size={25} />
-                                    <h2>Quick Actions</h2>
+                                    <h2>Explore IT Services</h2>
                                 </div>
                             </div>
 
-                            <div className="quick-actions-grid">
+                    <div className="quick-actions-grid">
 
-                                <button className="quick-action">
-                                    <Plus size={35} />
-                                    <span>Raise a New Request</span>
-                                    <ChevronRight size={22} />
-                                </button>
+                        <div className="quick-action">
+                            <Plus size={35} />
+                            <span>Raise Service Requests</span>
+                            <p>Submit requests for IT services and requirements.</p>
+                        </div>
 
-                                <button className="quick-action">
-                                    <Laptop size={35} />
-                                    <span>Report an IT Issue</span>
-                                    <ChevronRight size={22} />
-                                </button>
+                        <div className="quick-action">
+                            <Laptop size={35} />
+                            <span>Report IT Issues</span>
+                            <p>Report technical problems and track their resolution.</p>
+                        </div>
 
-                                <button className="quick-action">
-                                    <Download size={35} />
-                                    <span>Request Software</span>
-                                    <ChevronRight size={22} />
-                                </button>
+                        <div className="quick-action">
+                            <Monitor size={35} />
+                            <span>Manage IT Assets</span>
+                            <p>View your assigned IT assets and their details.</p>
+                        </div>
 
-                                <button className="quick-action">
-                                    <Monitor size={35} />
-                                    <span>Request Hardware</span>
-                                    <ChevronRight size={22} />
-                                </button>
+                        <div className="quick-action">
+                            <Headset size={35} />
+                            <span>Knowledge & Support</span>
+                            <p>Explore FAQs, troubleshooting guides and support.</p>
+                        </div>
 
-                            </div>
+                    </div>
 
                         </div>
 

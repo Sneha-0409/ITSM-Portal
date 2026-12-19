@@ -3,7 +3,7 @@ import nclLogo from '../assets/nclLogo.png';
 import headerBg from '../assets/header.png';
 import './EmployeeLayout.css';
 import {
-    Headset
+    Headset, Plus
 } from 'lucide-react';
 
 function EmployeeLayout(){
@@ -92,34 +92,34 @@ function EmployeeLayout(){
                             <span>My Tickets</span>
                         </NavLink>
 
-                        <a href="#" className="nav-link">
-                            <span className="nav-icon">+</span>
+                        <NavLink to="/create-request" className="nav-link">
+                            <Plus />
                             <span>Create Request</span>
-                        </a>
+                        </NavLink>
 
-                        <a href="#" className="nav-link">
+                        <NavLink to="/my-assets" className="nav-link">
                             <span className="nav-icon">▱</span>
                             <span>My Assets</span>
-                        </a>
+                        </NavLink>
 
-                        <a href="#" className="nav-link">
+                        <NavLink to="/knowledge-base" className="nav-link">
                             <span className="nav-icon">◫</span>
                             <span>Knowledge Base</span>
-                        </a>
+                        </NavLink>
 
-                        <a href="#" className="nav-link">
+                        <NavLink to="announcements" className="nav-link">
                             <span className="nav-icon">♧</span>
                             <span>Announcements</span>
-                        </a>
+                        </NavLink>
 
                     </div>
 
                     <div className="sidebar-divider"></div>
 
-                    <a href="#" className="nav-link help-link">
+                    <NavLink to="help-support" className="nav-link help-link">
                         <span className="nav-icon">♧</span>
                         <span>Help &amp; Support</span>
-                    </a>
+                    </NavLink>
 
                 </nav>
 
