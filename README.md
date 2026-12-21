@@ -314,3 +314,6 @@ Reopened	        Employee reports that the issue persists
 - Real-time ticket synchronization.
 - Scheduled reports.
 - Automated reminders for pending approvals.
+
+Developer:
+Sneha, 3rd Year BTech Computer Science, MITS Gwalior
