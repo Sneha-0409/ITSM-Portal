@@ -7,17 +7,20 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Login from './pages/LoginPage.jsx'
-import Employee from './pages/EmployeePage.jsx';
-import MyTickets from './pages/MyTickets.jsx';
+import Employee from './pages/Employee Dashboard files/EmployeePage.jsx';
+import MyTickets from './pages/Employee Dashboard files/MyTickets.jsx';
 import EmployeeLayout from './components/EmployeeLayout.jsx';
-import TicketDetails from './pages/TicketDetails.jsx';
-import CreateRequest from './pages/CreateRequest.jsx';
-import MyAssets from './pages/MyAssets.jsx';
-import AssetDetails from './pages/AssetDetails.jsx';
-import KnowledgeBase from './pages/KnowledgeBase.jsx';
-import KnowledgeArticleDetails from './pages/KnowledgeArticleDetails.jsx';
-import Announcements from './pages/Announcements.jsx';
-import HelpSupport from './pages/HelpSupport.jsx';
+import TicketDetails from './pages/Employee Dashboard files/TicketDetails.jsx';
+import CreateRequest from './pages/Employee Dashboard files/CreateRequest.jsx';
+import MyAssets from './pages/Employee Dashboard files/MyAssets.jsx';
+import AssetDetails from './pages/Employee Dashboard files/AssetDetails.jsx';
+import KnowledgeBase from './pages/Employee Dashboard files/KnowledgeBase.jsx';
+import KnowledgeArticleDetails from './pages/Employee Dashboard files/KnowledgeArticleDetails.jsx';
+import Announcements from './pages/Employee Dashboard files/Announcements.jsx';
+import HelpSupport from './pages/Employee Dashboard files/HelpSupport.jsx';
+
+import AdminLayout from './components/AdminLayout.jsx';
+import AdminDashboard from './pages/admin files/AdminDashboard.jsx';
 
 // function App() {
 //   const [userAuthentication, setUserAuthentication] = useState([])
@@ -52,6 +55,10 @@ function App() {
           />
           <Route path="/announcements" element={<Announcements />} />
           <Route path="/help-support" element={<HelpSupport />} />
+        </Route>
+
+        <Route element={<AdminLayout />}>
+          <Route path="/admin" element={<AdminDashboard />} />
         </Route>
 
       </Routes>

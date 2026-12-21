@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { knowledgeArticles } from '../data/knowledgeArticles.js';
+import { knowledgeArticles } from '../../data/knowledgeArticles.js';
 import './KnowledgeArticleDetails.css';
 
 function KnowledgeArticleDetails() {

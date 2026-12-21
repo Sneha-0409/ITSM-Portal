@@ -1,7 +1,7 @@
 import './MyTickets.css';
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { tickets } from '../data/tickets.js';
+import { tickets } from '../../data/tickets.js';
 
 function MyTickets() {
     const navigate = useNavigate();

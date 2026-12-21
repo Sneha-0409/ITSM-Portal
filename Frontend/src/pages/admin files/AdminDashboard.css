@@ -1,0 +1,499 @@
+.admin-dashboard-page {
+    width: 100%;
+    padding: 25px 28px;
+    box-sizing: border-box;
+}
+.admin-welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.admin-welcome-text h1 {
+    font-size: 30px;
+    color: #102D50;
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+.admin-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-title-accent {
+    width: 6px;
+    height: 25px;
+    background: #55B985;
+    border-radius: 4px;
+}
+
+.admin-subtitle p {
+    color: #263B55;
+    font-size: 15px;
+    margin: 0;
+}
+
+.admin-date {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 13px 17px;
+    color: #102D50;
+    font-size: 14px;
+    min-width: 180px;
+}
+
+/* KPI Cards */
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.admin-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #ffffff;
+    padding: 17px 20px;
+    min-height: 112px;
+    box-sizing: border-box;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(16, 45, 80, 0.07);
+}
+
+.admin-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.admin-stat-content h3 {
+    font-size: 16px;
+    color: #102D50;
+    margin: 0 0 5px;
+    font-weight: 700;
+}
+
+.admin-stat-content h2 {
+    font-size: 27px;
+    color: #102D50;
+    margin: 0 0 4px;
+}
+
+.admin-stat-content p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Individual card colours */
+
+.total-tickets {
+    border-left-color: #16a34a;
+}
+
+.total-tickets .admin-stat-icon {
+    color: #16a34a;
+}
+
+.open-tickets {
+    border-left-color: #2680dc;
+}
+
+.open-tickets .admin-stat-icon {
+    color: #2680dc;
+}
+
+.technical-engineers {
+    border-left-color: #e5a500;
+}
+
+.technical-engineers .admin-stat-icon {
+    color: #d99a00;
+}
+
+.sla-breaches {
+    border-left-color: #9215a5;
+}
+
+.sla-breaches .admin-stat-icon {
+    color: #9215a5;
+}
+
+.admin-recent-tickets {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(16, 45, 80, 0.06);
+}
+
+.admin-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.admin-section-header h2 {
+    font-size: 19px;
+    color: #102D50;
+    margin: 0;
+}
+
+.admin-section-header button {
+    background: #176B35;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.admin-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-tickets-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-tickets-table th {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 13px;
+}
+
+.admin-tickets-table td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 13px;
+}
+
+.admin-tickets-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Priority labels */
+
+.priority-high,
+.priority-medium,
+.priority-critical,
+.status-open,
+.status-resolved,
+.status-progress {
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.priority-high {
+    background: #fff1e6;
+    color: #c65d12;
+}
+
+.priority-medium {
+    background: #fff7d6;
+    color: #927000;
+}
+
+.priority-critical {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Status labels */
+
+.status-open {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-resolved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-progress {
+    background: #fef3c7;
+    color: #a16207;
+}
+
+/* Main two-column dashboard layout */
+
+/* Main two-column dashboard layout */
+
+.admin-main-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.admin-recent-tickets {
+    min-width: 0;
+    min-height: 420px;
+}
+
+.admin-right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.admin-status-overview,
+.admin-sla-overview {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(16, 45, 80, 0.06);
+}
+
+.admin-status-overview {
+    min-height: 220px;
+}
+
+.admin-sla-overview {
+    min-height: 140px;
+}
+
+.admin-chart-placeholder,
+.admin-sla-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 130px;
+    color: #64748b;
+    font-size: 14px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+@media (max-width: 1050px) {
+    .admin-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ticket Status Overview */
+
+.admin-status-overview {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(16, 45, 80, 0.06);
+    min-height: 220px;
+    box-sizing: border-box;
+}
+
+.admin-status-overview .admin-section-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-status-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+/* Donut chart */
+
+.admin-donut-chart {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+
+    background: conic-gradient(#16a34a 0deg 150deg,
+            #2680dc 150deg 210deg,
+            #eab308 210deg 300deg,
+            #9215a5 300deg 360deg);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.admin-donut-hole {
+    width: 105px;
+    height: 105px;
+    background: #ffffff;
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.admin-donut-hole h2 {
+    font-size: 27px;
+    color: #102D50;
+    margin: 0 0 3px;
+}
+
+.admin-donut-hole p {
+    font-size: 12px;
+    color: #102D50;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Chart Legend */
+
+.admin-chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    flex: 1;
+}
+
+.legend-item {
+    display: grid;
+    grid-template-columns: 14px 1fr auto;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: #334155;
+}
+
+.legend-color {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+}
+
+.resolved-color {
+    background: #16a34a;
+}
+
+.progress-color {
+    background: #2680dc;
+}
+
+.open-color {
+    background: #eab308;
+}
+
+.pending-color {
+    background: #9215a5;
+}
+
+.legend-item strong {
+    color: #102D50;
+    font-size: 12px;
+}
+
+.admin-sla-overview {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(16, 45, 80, 0.06);
+    min-height: 140px;
+    box-sizing: border-box;
+}
+
+.admin-sla-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #eaf5ee;
+    border-radius: 10px;
+    padding: 20px 15px;
+    margin-top: 15px;
+    min-height: 90px;
+    box-sizing: border-box;
+}
+
+.sla-within,
+.sla-breach {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sla-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.success-icon {
+    color: #16a34a;
+    background: #dcfce7;
+}
+
+.breach-icon {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+.sla-within h2,
+.sla-breach h2 {
+    font-size: 27px;
+    color: #102D50;
+    margin: 0 0 4px;
+}
+
+.sla-within p,
+.sla-breach p {
+    font-size: 14px;
+    color: #102D50;
+    margin: 0;
+    font-weight: 600;
+}
+
+.sla-within {
+    padding-right: 25px;
+    border-right: 2px solid #cbded1;
+}
+
+@media (max-width: 1050px) {
+    .admin-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-status-content {
+        flex-direction: column;
+    }
+
+    .admin-chart-legend {
+        width: 100%;
+    }
+}

@@ -1,6 +1,6 @@
 
 import './Announcements.css';
-import { announcements } from '../data/announcements.js';
+import { announcements } from '../../data/announcements.js';
 
 function Announcements() {
     return (

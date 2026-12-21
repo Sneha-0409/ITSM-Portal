@@ -1,4 +1,4 @@
-import { tickets } from '../data/tickets.js';
+import { tickets } from '../../data/tickets.js';
 import './TicketDetails.css';
 
 import { useParams, useNavigate } from 'react-router-dom';
@@ -53,7 +53,7 @@ function TicketDetails() {
                     </div>
                 </div>
             </div>
-            
+
             <div className="ticket-description-card">
                 <h2>Issue Description</h2>
                 <p>{ticket.description}</p>

@@ -1,5 +1,5 @@
 import './MyAssets.css';
-import { assets } from '../data/assets.js';
+import { assets } from '../../data/assets.js';
 import { useNavigate } from 'react-router-dom';
 
 function MyAssets() {
