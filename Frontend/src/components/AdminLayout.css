@@ -1,12 +1,11 @@
-/* Main Admin Dashboard */
 
 .admin-dashboard {
+    width: 100%;
+    max-width: 100%;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
-
-/* Government Header */
 
 .government-header {
     width: 100%;
@@ -132,11 +131,10 @@
     background-color: rgba(255, 255, 255, 0.962);
 }
 
-/* ITSM Portal Header */
-
 .portal-header {
     width: 100%;
-    min-height: 60px;
+    height: 65px;
+    min-height: 65px;
     background-color: #102D50;
     display: flex;
     align-items: center;
@@ -144,9 +142,8 @@
     padding: 0 28px;
     box-sizing: border-box;
     color: #FFFFFF;
+    flex-shrink: 0;
 }
-
-/* Portal Branding */
 
 .portal-brand h1 {
     margin: 0;
@@ -181,6 +178,7 @@
     align-items: center;
     gap: 28px;
     height: 100%;
+    flex-shrink: 0;
 }
 
 .notification-icon {
@@ -220,11 +218,13 @@
     background-color: rgba(255, 255, 255, 0.7);
 }
 
-.employee-profile {
+.admin-profile {
     display: flex;
     align-items: center;
     gap: 12px;
     font-family: Arial, sans-serif;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .profile-avatar {
@@ -244,6 +244,7 @@
 .profile-details h3 {
     margin: 0;
     font-size: 15px;
+    white-space: nowrap;
 }
 
 .profile-details p {
@@ -259,6 +260,7 @@
     color: white;
     font-size: 23px;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 /* Main Admin Layout */
@@ -268,14 +270,12 @@
     flex: 1;
 }
 
-/* Admin Sidebar */
-
 .admin-sidebar {
-    width: 260px;
+    width: 232px;
     flex-shrink: 0;
     background-color: #D0DCED;
     border-right: 1px solid #DCE2EA;
-    padding: 20px 15px;
+    padding: 20px 18px;
     box-sizing: border-box;
 }
 
@@ -375,8 +375,6 @@
 .footer-terms a:hover {
     text-decoration: underline;
 }
-
-/* Responsive Design */
 
 @media (max-width: 600px) {
 
