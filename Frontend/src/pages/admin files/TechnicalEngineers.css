@@ -1,0 +1,359 @@
+.admin-engineers-page {
+    padding: 10px 0 25px;
+    width: 100%;
+}
+
+.engineers-heading {
+    margin-bottom: 25px;
+}
+
+.engineers-heading h1 {
+    color: #102d50;
+    font-size: 26px;
+    margin: 0 0 7px;
+}
+
+.engineers-heading p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.engineers-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.engineer-stat-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    padding: 20px 17px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 8px rgba(16, 45, 80, 0.04);
+}
+
+.engineer-stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.engineer-stat-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.engineer-stat-icon.green {
+    background: #e5f4e9;
+    color: #176b35;
+}
+
+.engineer-stat-icon.blue {
+    background: #e5efff;
+    color: #2563a6;
+}
+
+.engineer-stat-icon.orange {
+    background: #fff2d9;
+    color: #b77905;
+}
+
+.engineer-stat-icon.purple {
+    background: #f3e8ff;
+    color: #9333a8;
+}
+
+.engineer-stat-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0 0 6px;
+}
+
+.engineer-stat-card h2 {
+    color: #102d50;
+    font-size: 25px;
+    margin: 0;
+}
+
+@media (max-width: 1000px) {
+    .engineers-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .engineers-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+.engineers-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    background: #ffffff;
+    padding: 18px;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(16, 45, 80, 0.04);
+}
+
+.engineer-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #dbe3ed;
+    border-radius: 7px;
+    padding: 0 13px;
+    color: #64748b;
+}
+
+.engineer-search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 12px 0;
+    font-size: 14px;
+    color: #102d50;
+    background: transparent;
+}
+
+.engineers-filters select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dbe3ed;
+    border-radius: 7px;
+    color: #334155;
+    background: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+@media (max-width: 850px) {
+    .engineers-filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+.engineers-table-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    padding: 23px;
+    box-shadow: 0 2px 8px rgba(16, 45, 80, 0.04);
+}
+
+.engineers-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.engineers-table-header h2 {
+    color: #102d50;
+    font-size: 19px;
+    margin: 0;
+}
+
+.engineers-table-header span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.engineers-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.engineers-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+.engineers-table th {
+    background: #eef3f8;
+    color: #344b67;
+    padding: 15px 13px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.engineers-table td {
+    padding: 17px 13px;
+    border-bottom: 1px solid #edf0f4;
+    color: #334155;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.engineers-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.engineer-name-cell {
+    color: #102d50 !important;
+    font-weight: 600;
+}
+
+.availability-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.availability-badge.available {
+    background: #e5f4e9;
+    color: #176b35;
+}
+
+.availability-badge.on-leave {
+    background: #fff1e8;
+    color: #c05621;
+}
+
+.view-engineer-btn {
+    background: #eaf1f9;
+    color: #102d50;
+    border: 1px solid #cbd8e8;
+    padding: 7px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.view-engineer-btn:hover {
+    background: #102d50;
+    color: #ffffff;
+}
+
+.no-engineers {
+    text-align: center !important;
+    padding: 30px !important;
+    color: #64748b !important;
+}
+
+.engineer-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.engineer-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 620px;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.engineer-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.engineer-modal-header h2 {
+    color: #102d50;
+    font-size: 21px;
+    margin: 0 0 6px;
+}
+
+.engineer-modal-header p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.close-engineer-modal {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.engineer-modal-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.engineer-modal-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.engineer-modal-details span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.engineer-modal-details strong {
+    color: #102d50;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .engineer-modal-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+.engineer-availability-control {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+}
+
+.mark-leave-btn,
+.mark-available-btn {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mark-leave-btn {
+    background: #dc6b25;
+}
+
+.mark-leave-btn:hover {
+    background: #c05621;
+}
+
+.mark-available-btn {
+    background: #176b35;
+}
+
+.mark-available-btn:hover {
+    background: #12572b;
+}

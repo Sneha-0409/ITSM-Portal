@@ -22,6 +22,8 @@ import HelpSupport from './pages/Employee Dashboard files/HelpSupport.jsx';
 import AdminLayout from './components/AdminLayout.jsx';
 import AdminDashboard from './pages/admin files/AdminDashboard.jsx';
 import AllTickets from './pages/admin files/AllTickets.jsx';
+import UserManagement from './pages/admin files/UserManagement.jsx';
+import TechnicalEngineers from './pages/admin files/TechnicalEngineers.jsx';
 
 // function App() {
 //   const [userAuthentication, setUserAuthentication] = useState([])
@@ -61,6 +63,8 @@ function App() {
         <Route element={<AdminLayout />}>
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/tickets" element={<AllTickets />} />
+          <Route path="/admin/users" element={<UserManagement />} />
+          <Route path="/admin/engineers" element={<TechnicalEngineers />} />
         </Route>
 
       </Routes>

@@ -1,0 +1,348 @@
+.admin-user-management-page {
+    width: 100%;
+    padding: 10px 0 25px;
+    box-sizing: border-box;
+}
+
+.user-management-heading {
+    margin-bottom: 25px;
+}
+
+.user-management-heading h1 {
+    margin: 0;
+    color: #102D50;
+    font-size: 30px;
+}
+
+.user-management-heading p {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* User Management Summary Cards */
+
+.user-management-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.user-stat-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5EBF2;
+    border-radius: 12px;
+    padding: 20px 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 3px 10px rgba(16, 45, 80, 0.05);
+    min-width: 0;
+}
+
+.user-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.total-users {
+    background-color: #E6F4EA;
+    color: #16A34A;
+}
+
+.employees {
+    background-color: #E0EDFF;
+    color: #2680EB;
+}
+
+.engineers {
+    background-color: #FFF5D6;
+    color: #E5A000;
+}
+
+.admins {
+    background-color: #F5E6FF;
+    color: #A21CAF;
+}
+
+.user-stat-info p {
+    margin: 0 0 5px;
+    color: #64748B;
+    font-size: 13px;
+}
+
+.user-stat-info h2 {
+    margin: 0;
+    color: #102D50;
+    font-size: 25px;
+}
+
+@media (max-width: 900px) {
+    .user-management-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .user-management-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* User Management Search and Filters */
+
+.user-management-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 25px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5EBF2;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(16, 45, 80, 0.05);
+}
+
+.user-management-filters input,
+.user-management-filters select {
+    width: 100%;
+    height: 43px;
+    padding: 0 14px;
+    border: 1px solid #D5DDE8;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    color: #334155;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.user-management-filters input:focus,
+.user-management-filters select:focus {
+    border-color: #176B45;
+    box-shadow: 0 0 0 2px rgba(23, 107, 69, 0.08);
+}
+
+@media (max-width: 700px) {
+    .user-management-filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* User Management Table */
+
+.user-management-table-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5EBF2;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 10px rgba(16, 45, 80, 0.05);
+}
+
+.user-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.user-table-header h2 {
+    margin: 0;
+    color: #102D50;
+    font-size: 20px;
+}
+
+.user-table-header span {
+    color: #64748B;
+    font-size: 13px;
+}
+
+.user-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.user-management-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.user-management-table th {
+    background-color: #F0F4F8;
+    color: #40536B;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 15px 12px;
+}
+
+.user-management-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #E8EDF3;
+    color: #334155;
+    font-size: 13px;
+}
+
+.user-status-active,
+.user-status-inactive {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.user-status-active {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.user-status-inactive {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+.user-view-btn {
+    background-color: #176B35;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 15px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.user-view-btn:hover {
+    background-color: #12552B;
+}
+
+.no-users {
+    text-align: center;
+    padding: 30px !important;
+    color: #64748B !important;
+}
+
+.user-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.user-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 620px;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.user-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.user-modal-header h2 {
+    color: #102d50;
+    margin: 0 0 6px;
+    font-size: 21px;
+}
+
+.user-modal-header p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.close-modal-btn {
+    border: none;
+    background: transparent;
+    font-size: 26px;
+    cursor: pointer;
+    color: #64748b;
+}
+
+.user-modal-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.user-modal-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.user-modal-details span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.user-modal-details strong {
+    color: #102d50;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.account-access-section {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.account-access-section h3 {
+    color: #102d50;
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.account-access-section p {
+    color: #475569;
+    font-size: 14px;
+}
+
+.disable-account-btn,
+.enable-account-btn {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.disable-account-btn {
+    background: #dc2626;
+}
+
+.enable-account-btn {
+    background: #176b35;
+}
+
+@media (max-width: 600px) {
+    .user-modal-details {
+        grid-template-columns: 1fr;
+    }
+
+    .user-modal {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
