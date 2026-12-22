@@ -1,8 +1,21 @@
 import './SLAManagement.css';
 import { useAdminData } from '../../context/AdminDataContext.jsx';
+import { useEffect, useState } from 'react';
 
 function SLAManagement() {
     const { tickets } = useAdminData();
+    const [currentTime, setCurrentTime] = useState(new Date());
+
+    useEffect(() => {
+
+        const interval = setInterval(() => {
+            setCurrentTime(new Date());
+        }, 30000);
+
+        return () => clearInterval(interval);
+
+    }, []);
+
     const slaDurations = {
         Critical: 4,
         High: 8,
@@ -48,6 +61,25 @@ function SLAManagement() {
         return new Date() > deadline
             ? 'Breached'
             : 'Active';
+    };
+
+    const getRemainingTime = (ticket) => {
+
+        const deadline = getSlaDeadline(ticket);
+
+        if (!deadline || getSlaStatus(ticket) !== 'Active') {
+            return '-';
+        }
+
+        const remainingMilliseconds = deadline - currentTime;
+
+        const hours = Math.floor(remainingMilliseconds / (1000 * 60 * 60));
+
+        const minutes = Math.floor(
+            (remainingMilliseconds % (1000 * 60 * 60)) / (1000 * 60)
+        );
+
+        return `${hours}h ${minutes}m remaining`;
     };
 
     return (
@@ -128,6 +160,7 @@ function SLAManagement() {
                                 <th>Ticket ID</th>
                                 <th>Priority</th>
                                 <th>Resolution Deadline</th>
+                                <th>Time Remaining</th>
                                 <th>SLA Status</th>
                             </tr>
                         </thead>
@@ -153,6 +186,10 @@ function SLAManagement() {
                                     </td>
 
                                     <td>
+                                        {getRemainingTime(ticket)}
+                                    </td>
+
+                                    <td>
                                         <span className={`sla-status ${getSlaStatus(ticket) === 'Met'
                                             ? 'met'
                                             : getSlaStatus(ticket) === 'Breached'
@@ -169,7 +206,7 @@ function SLAManagement() {
 
                             {tickets.length === 0 && (
                                 <tr>
-                                    <td colSpan="4">No tickets available.</td>
+                                    <td colSpan="5">No tickets available.</td>
                                 </tr>
                             )}
 
