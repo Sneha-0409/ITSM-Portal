@@ -24,6 +24,9 @@ import AdminDashboard from './pages/admin files/AdminDashboard.jsx';
 import AllTickets from './pages/admin files/AllTickets.jsx';
 import UserManagement from './pages/admin files/UserManagement.jsx';
 import TechnicalEngineers from './pages/admin files/TechnicalEngineers.jsx';
+import SLAManagement from './pages/admin files/SLAManagement.jsx';
+
+import { AdminDataProvider } from './context/AdminDataContext.jsx';
 
 // function App() {
 //   const [userAuthentication, setUserAuthentication] = useState([])
@@ -60,11 +63,18 @@ function App() {
           <Route path="/help-support" element={<HelpSupport />} />
         </Route>
 
-        <Route element={<AdminLayout />}>
+        <Route
+          element={
+            <AdminDataProvider>
+              <AdminLayout />
+            </AdminDataProvider>
+          }
+        >
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/tickets" element={<AllTickets />} />
           <Route path="/admin/users" element={<UserManagement />} />
           <Route path="/admin/engineers" element={<TechnicalEngineers />} />
+          <Route path="/admin/sla" element={<SLAManagement />} />
         </Route>
 
       </Routes>

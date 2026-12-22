@@ -7,62 +7,12 @@ import {
     Search
 } from 'lucide-react';
 
+import { useAdminData } from '../../context/AdminDataContext.jsx';
+
 import './TechnicalEngineers.css';
 
 function TechnicalEngineers() {
-
-    const [engineers, setEngineers] = useState([
-        {
-            id: 'ENG-001',
-            name: 'Amit Verma',
-            eid: '094672',
-            email: 'amit.verma@ncl.co.in',
-            department: 'IT Department',
-            specialization: 'Hardware',
-            assignedTickets: 3,
-            availability: 'Available'
-        },
-        {
-            id: 'ENG-002',
-            name: 'Priya Singh',
-            eid: '094673',
-            email: 'priya.singh@ncl.co.in',
-            department: 'IT Department',
-            specialization: 'Software',
-            assignedTickets: 2,
-            availability: 'Available'
-        },
-        {
-            id: 'ENG-003',
-            name: 'Rahul Kumar',
-            eid: '094676',
-            email: 'rahul.kumar@ncl.co.in',
-            department: 'IT Department',
-            specialization: 'Network',
-            assignedTickets: 1,
-            availability: 'On Leave'
-        },
-        {
-            id: 'ENG-004',
-            name: 'Neha Sharma',
-            eid: '094677',
-            email: 'neha.sharma@ncl.co.in',
-            department: 'IT Department',
-            specialization: 'Hardware',
-            assignedTickets: 0,
-            availability: 'Available'
-        },
-        {
-            id: 'ENG-005',
-            name: 'Rohit Verma',
-            eid: '094678',
-            email: 'rohit.verma@ncl.co.in',
-            department: 'IT Department',
-            specialization: 'Software',
-            assignedTickets: 2,
-            availability: 'On Leave'
-        }
-    ]);
+    const { engineers, setEngineers } = useAdminData();
 
     const [searchTerm, setSearchTerm] = useState('');
     const [availabilityFilter, setAvailabilityFilter] = useState('All Availability');
@@ -204,7 +154,7 @@ function TechnicalEngineers() {
                     <option value="All Specializations">All Specializations</option>
                     <option value="Hardware">Hardware</option>
                     <option value="Software">Software</option>
-                    <option value="Network">Network</option>
+                    <option value="Others">Others</option>
                 </select>
 
             </div>
@@ -254,8 +204,8 @@ function TechnicalEngineers() {
                                         <td>
                                             <span
                                                 className={`availability-badge ${engineer.availability === 'Available'
-                                                        ? 'available'
-                                                        : 'on-leave'
+                                                    ? 'available'
+                                                    : 'on-leave'
                                                     }`}
                                             >
                                                 {engineer.availability}

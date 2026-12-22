@@ -1,0 +1,196 @@
+.sla-management-page {
+    width: 100%;
+}
+
+.sla-page-header {
+    margin-bottom: 25px;
+}
+
+.sla-page-header h1 {
+    color: #102D50;
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.sla-page-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.sla-summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.sla-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.sla-card h3 {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.sla-card h2 {
+    color: #102D50;
+    font-size: 28px;
+    margin: 0;
+}
+
+.sla-policies-section {
+    margin-top: 30px;
+}
+
+.sla-policies-section h2 {
+    color: #102D50;
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.sla-policies-section>p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.sla-policies-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.sla-policy-card {
+    background: #ffffff;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.sla-priority {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sla-priority.critical {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.sla-priority.high {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.sla-priority.medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.sla-priority.low {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.sla-policy-card h3 {
+    color: #102D50;
+    font-size: 23px;
+    margin: 16px 0 5px;
+}
+
+.sla-policy-card p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.sla-monitoring-section {
+    margin-top: 30px;
+}
+
+.sla-monitoring-section h2 {
+    color: #102D50;
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.sla-monitoring-section>p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.sla-table-container {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.sla-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.sla-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 15px 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.sla-table td {
+    color: #334155;
+    font-size: 13px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.sla-table tr:last-child td {
+    border-bottom: none;
+}
+
+.sla-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sla-status.met {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.sla-status.breached {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.sla-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.sla-status.resolved {
+    background: #dcfce7;
+    color: #15803d;
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}

@@ -1,4 +1,3 @@
-
 .admin-dashboard {
     width: 100%;
     max-width: 100%;
@@ -324,6 +323,8 @@
     min-width: 0;
     padding: 10px 25px 25px;
     font-size: 15px;
+    background-color: #f5f7fa;
+    box-sizing: border-box;
 }
 
 /* Footer */

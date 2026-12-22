@@ -1,6 +1,7 @@
 
 import './AllTickets.css';
 import { useState } from 'react';
+import { useAdminData } from '../../context/AdminDataContext.jsx';
 
 import {
     Ticket,
@@ -12,43 +13,30 @@ import {
 
 function AllTickets() {
 
-    const technicalEngineers = [
-        "Amit Verma",
-        "Priya Singh",
-        "Rahul Sharma",
-        "Ankit Gupta",
-        "Neha Patel"
-    ];
+    const {
+        engineers,
+        setEngineers,
+        tickets,
+        setTickets
+    } = useAdminData();
 
-    const [tickets, setTickets] = useState([
-        {
-            id: 'INC-1025',
-            subject: 'Network connectivity issue',
-            category: 'Network',
-            priority: 'High',
-            status: 'Open',
-            engineer: 'Amit Verma',
-            createdOn: '15/12/2026'
-        },
-        {
-            id: 'INC-1026',
-            subject: 'Printer not working',
-            category: 'Hardware',
-            priority: 'Medium',
-            status: 'Resolved',
-            engineer: 'Amit Verma',
-            createdOn: '12/12/2026'
-        },
-        {
-            id: 'INC-1027',
-            subject: 'Email access issue',
-            category: 'Software',
-            priority: 'Critical',
-            status: 'In Progress',
-            engineer: 'Priya Singh',
-            createdOn: '17/12/2026'
-        }
-    ]);
+    const totalTickets = tickets.length;
+
+    const openTickets = tickets.filter(
+        (ticket) => ticket.status === 'Open'
+    ).length;
+
+    const inProgressTickets = tickets.filter(
+        (ticket) => ticket.status === 'In Progress'
+    ).length;
+
+    const resolvedTickets = tickets.filter(
+        (ticket) => ticket.status === 'Resolved'
+    ).length;
+
+    const pendingTickets = tickets.filter(
+        (ticket) => ticket.status === 'Pending'
+    ).length;
 
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('All Status');
@@ -84,15 +72,60 @@ function AllTickets() {
         );
     });
 
+
     const handleReassign = () => {
         if (!selectedEngineer) {
             alert('Please select a technical engineer.');
             return;
         }
 
+        if (!selectedTicket) {
+            return;
+        }
+
+        const previousEngineer = selectedTicket.engineer;
+        const newEngineer = selectedEngineer;
+
+        // Check whether the selected engineer is available
+        const engineerExists = engineers.find(
+            (engineer) => engineer.name === newEngineer
+        );
+
+        if (!engineerExists || engineerExists.availability !== 'Available') {
+            alert('This technical engineer is not available.');
+            return;
+        }
+
+        // Update the workload of both engineers
+        if (previousEngineer !== newEngineer) {
+            setEngineers((currentEngineers) =>
+                currentEngineers.map((engineer) => {
+                    if (engineer.name === previousEngineer) {
+                        return {
+                            ...engineer,
+                            assignedTickets: Math.max(
+                                0,
+                                engineer.assignedTickets - 1
+                            )
+                        };
+                    }
+
+                    if (engineer.name === newEngineer) {
+                        return {
+                            ...engineer,
+                            assignedTickets: engineer.assignedTickets + 1
+                        };
+                    }
+
+                    return engineer;
+                })
+            );
+        }
+
+        // Update the ticket assignment
         const updatedTickets = tickets.map((ticket) =>
             ticket.id === selectedTicket.id
-                ? { ...ticket, engineer: selectedEngineer }
+                ? { ...ticket, engineer: newEngineer }
                 : ticket
         );
 
@@ -100,7 +133,7 @@ function AllTickets() {
 
         setSelectedTicket({
             ...selectedTicket,
-            engineer: selectedEngineer
+            engineer: newEngineer
         });
 
         alert('Technical Engineer assigned successfully!');
@@ -120,7 +153,7 @@ function AllTickets() {
                     </div>
                     <div>
                         <p>Total Tickets</p>
-                        <h2>12</h2>
+                        <h2>{totalTickets}</h2>
                     </div>
                 </div>
 
@@ -130,7 +163,7 @@ function AllTickets() {
                     </div>
                     <div>
                         <p>Open</p>
-                        <h2>3</h2>
+                        <h2>{openTickets}</h2>
                     </div>
                 </div>
 
@@ -140,7 +173,7 @@ function AllTickets() {
                     </div>
                     <div>
                         <p>In Progress</p>
-                        <h2>2</h2>
+                        <h2>{inProgressTickets}</h2>
                     </div>
                 </div>
 
@@ -150,7 +183,7 @@ function AllTickets() {
                     </div>
                     <div>
                         <p>Resolved</p>
-                        <h2>5</h2>
+                        <h2>{resolvedTickets}</h2>
                     </div>
                 </div>
 
@@ -160,7 +193,7 @@ function AllTickets() {
                     </div>
                     <div>
                         <p>Pending</p>
-                        <h2>2</h2>
+                        <h2>{pendingTickets}</h2>
                     </div>
                 </div>
 
@@ -327,11 +360,17 @@ function AllTickets() {
                             >
                                 <option value="">Select an Engineer</option>
 
-                                {technicalEngineers.map((engineer) => (
-                                    <option key={engineer} value={engineer}>
-                                        {engineer}
-                                    </option>
-                                ))}
+                                {engineers
+                                    .filter(
+                                        (engineer) =>
+                                            engineer.availability === 'Available' ||
+                                            engineer.name === selectedTicket.engineer
+                                    )
+                                    .map((engineer) => (
+                                        <option key={engineer.id} value={engineer.name}>
+                                            {engineer.name}
+                                        </option>
+                                    ))}
                             </select>
                         </div>
 
