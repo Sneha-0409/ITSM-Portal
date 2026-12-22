@@ -27,6 +27,7 @@ import TechnicalEngineers from './pages/admin files/TechnicalEngineers.jsx';
 import SLAManagement from './pages/admin files/SLAManagement.jsx';
 import AdminKnowledgeBase from './pages/admin files/AdminKnowledgeBase.jsx';
 import AdminAnnouncements from './pages/admin files/AdminAnnouncements.jsx';
+import AuditLogs from './pages/admin files/AuditLogs.jsx';
 
 import { AdminDataProvider } from './context/AdminDataContext.jsx';
 
@@ -79,6 +80,7 @@ function App() {
           <Route path="/admin/sla" element={<SLAManagement />} />
           <Route path="/admin/knowledge-base" element={<AdminKnowledgeBase />} />
           <Route path="/admin/announcements" element={<AdminAnnouncements />} />
+          <Route path="/admin/audit-logs" element={<AuditLogs />} />
         </Route>
 
       </Routes>
