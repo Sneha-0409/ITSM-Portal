@@ -1,0 +1,233 @@
+.admin-announcements-page {
+    width: 100%;
+}
+
+.admin-announcements-header h1 {
+    color: #17365d;
+    font-size: 27px;
+    margin: 0 0 5px;
+}
+
+.admin-announcements-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.admin-announcements-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.announcement-summary-card {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+}
+
+.announcement-summary-card h3 {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.announcement-summary-card h2 {
+    color: #17365d;
+    font-size: 27px;
+    margin: 0;
+}
+
+.admin-announcements-section {
+    margin-top: 28px;
+}
+
+.announcements-section-header h2 {
+    color: #17365d;
+    font-size: 19px;
+    margin: 0 0 5px;
+}
+
+.announcements-section-header p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.announcements-controls {
+    display: flex;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.announcements-controls input,
+.announcements-controls select {
+    padding: 11px 13px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.announcements-controls input {
+    width: 300px;
+}
+
+.announcements-controls input:focus,
+.announcements-controls select:focus {
+    border-color: #176b38;
+}
+
+.announcements-table-container {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    overflow-x: auto;
+}
+
+.announcements-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.announcements-table th {
+    background: #f7f9fc;
+    color: #475569;
+    padding: 15px;
+    font-size: 13px;
+}
+
+.announcements-table td {
+    padding: 15px;
+    border-top: 1px solid #edf0f4;
+    color: #334155;
+    font-size: 13px;
+}
+
+.announcement-status {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.announcement-status.published {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.announcement-status.draft {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.no-announcements {
+    text-align: center;
+    padding: 25px !important;
+}
+
+.announcements-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.add-announcement-btn {
+    background: #176b38;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.announcement-form {
+    background: white;
+    padding: 22px;
+    margin: 18px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.announcement-form h3 {
+    color: #17365d;
+    margin: 0 0 20px;
+}
+
+.announcement-form label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.announcement-form input,
+.announcement-form select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dce2ea;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.announcement-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.announcement-form-actions button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.announcement-form-actions button:last-child {
+    background: #176b38;
+    color: white;
+}
+
+.announcement-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.edit-announcement-btn,
+.delete-announcement-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-announcement-btn {
+    background-color: #e5efff;
+    color: #2459a6;
+}
+
+.delete-announcement-btn {
+    background-color: #fee2e2;
+    color: #b42318;
+}
+
+.edit-announcement-btn:hover {
+    background-color: #d3e3ff;
+}
+
+.delete-announcement-btn:hover {
+    background-color: #fecaca;
+}
