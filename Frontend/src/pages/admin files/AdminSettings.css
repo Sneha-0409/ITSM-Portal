@@ -1,0 +1,143 @@
+.admin-settings-page {
+    width: 100%;
+}
+
+.admin-settings-header h1 {
+    color: #17365d;
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.admin-settings-header p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 0;
+}
+
+.settings-section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 22px;
+    margin-top: 22px;
+}
+
+.settings-section-header {
+    margin-bottom: 22px;
+}
+
+.settings-section-header h2 {
+    color: #17365d;
+    font-size: 19px;
+    margin: 0 0 6px;
+}
+
+.settings-section-header p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.settings-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings-field label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.settings-field input {
+    padding: 11px 12px;
+    border: 1px solid #dce2ea;
+    border-radius: 7px;
+    font-size: 13px;
+    outline: none;
+}
+
+.settings-field input:focus {
+    border-color: #2459a6;
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.settings-actions button {
+    background: #176b37;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.settings-actions button:hover {
+    background: #12552c;
+}
+
+.notification-settings-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.notification-setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.notification-setting:last-child {
+    border-bottom: none;
+}
+
+.notification-setting h3 {
+    color: #334155;
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.notification-setting p {
+    color: #64748b;
+    font-size: 12px;
+    margin: 0;
+}
+
+.notification-setting input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #176b37;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.settings-field input,
+.settings-field select {
+    padding: 11px 12px;
+    border: 1px solid #dce2ea;
+    border-radius: 7px;
+    font-size: 13px;
+    outline: none;
+    background: #ffffff;
+}
+
+.settings-field input:focus,
+.settings-field select:focus {
+    border-color: #2459a6;
+}

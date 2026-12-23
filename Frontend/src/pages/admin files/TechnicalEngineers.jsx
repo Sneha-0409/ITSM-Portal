@@ -12,12 +12,55 @@ import { useAdminData } from '../../context/AdminDataContext.jsx';
 import './TechnicalEngineers.css';
 
 function TechnicalEngineers() {
-    const { engineers, setEngineers } = useAdminData();
+    const {
+        engineers,
+        setEngineers,
+        tickets,
+        assignmentHistory
+    } = useAdminData();
 
     const [searchTerm, setSearchTerm] = useState('');
     const [availabilityFilter, setAvailabilityFilter] = useState('All Availability');
     const [specializationFilter, setSpecializationFilter] = useState('All Specializations');
     const [selectedEngineer, setSelectedEngineer] = useState(null);
+
+    const getAssignedTicketCount = (engineerName) => {
+        return tickets.filter(
+            (ticket) => ticket.engineer === engineerName
+        ).length;
+    };
+
+    const slaDurations = {
+        Critical: 4,
+        High: 8,
+        Medium: 24,
+        Low: 48
+    };
+
+    const getTicketSlaStatus = (ticket) => {
+        if (!ticket.createdAt || !slaDurations[ticket.priority]) {
+            return 'Not Calculated';
+        }
+
+        const deadline = new Date(ticket.createdAt);
+
+        deadline.setHours(
+            deadline.getHours() + slaDurations[ticket.priority]
+        );
+
+        // Resolved and Closed tickets use their resolution timestamp
+        if (ticket.status === 'Resolved' || ticket.status === 'Closed') {
+            if (!ticket.resolvedAt) {
+                return 'Not Calculated';
+            }
+
+            return new Date(ticket.resolvedAt) <= deadline
+                ? 'Met'
+                : 'Breached';
+        }
+
+        return new Date() > deadline ? 'Breached' : 'Active';
+    };
 
     const handleAvailabilityChange = () => {
         const newAvailability =
@@ -101,10 +144,7 @@ function TechnicalEngineers() {
                     <div>
                         <p>Assigned Tickets</p>
                         <h2>
-                            {engineers.reduce(
-                                (total, engineer) => total + engineer.assignedTickets,
-                                0
-                            )}
+                            {tickets.filter((ticket) => ticket.engineer).length}
                         </h2>
                     </div>
                 </div>
@@ -171,14 +211,15 @@ function TechnicalEngineers() {
 
                         <thead>
                             <tr>
-                                <th>Engineer ID</th>
-                                <th>Name</th>
-                                <th>Employee ID</th>
-                                <th>Department</th>
-                                <th>Specialization</th>
-                                <th>Assigned Tickets</th>
-                                <th>Availability</th>
-                                <th>Action</th>
+                                <th>Ticket ID</th>
+                                <th>Subject</th>
+                                <th>Priority</th>
+                                <th>Assignment Date</th>
+                                <th>Assignment Status</th>
+                                <th>Reassigned To</th>
+                                <th>SLA Status</th>
+                                <th>Ticket Status</th>
+                                <th>Closed On</th>
                             </tr>
                         </thead>
 
@@ -199,7 +240,7 @@ function TechnicalEngineers() {
 
                                         <td>{engineer.specialization}</td>
 
-                                        <td>{engineer.assignedTickets}</td>
+                                        <td>{getAssignedTicketCount(engineer.name)}</td>
 
                                         <td>
                                             <span
@@ -290,7 +331,7 @@ function TechnicalEngineers() {
 
                             <div>
                                 <span>Assigned Tickets</span>
-                                <strong>{selectedEngineer.assignedTickets}</strong>
+                                <strong>{getAssignedTicketCount(selectedEngineer.name)}</strong>
                             </div>
 
                             <div>
@@ -311,6 +352,97 @@ function TechnicalEngineers() {
                                         ? 'Mark as On Leave'
                                         : 'Mark as Available'}
                                 </button>
+                            </div>
+
+                        </div>
+
+                        <div className="engineer-ticket-history">
+
+                            <div className="engineer-history-header">
+                                <h3>Ticket Assignment History</h3>
+
+                                <span>
+                                    {assignmentHistory.filter(
+                                        (record) => record.engineer === selectedEngineer.name
+                                    ).length} Assignments
+                                </span>
+                            </div>
+
+                            <div className="engineer-history-table-wrapper">
+                                <table className="engineer-history-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Ticket ID</th>
+                                            <th>Subject</th>
+                                            <th>Priority</th>
+                                            <th>Assignment Date</th>
+                                            <th>Assignment Status</th>
+                                            <th>Reassigned To</th>
+                                            <th>Ticket Status</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {assignmentHistory
+                                            .filter(
+                                                (record) =>
+                                                    record.engineer === selectedEngineer.name
+                                            )
+                                            .map((record) => {
+
+                                                const ticket = tickets.find(
+                                                    (ticket) => ticket.id === record.ticketId
+                                                );
+
+                                                if (!ticket) return null;
+
+                                                return (
+                                                    <tr key={record.id}>
+
+                                                        <td>{ticket.id}</td>
+
+                                                        <td>{ticket.subject}</td>
+
+                                                        <td>{ticket.priority}</td>
+
+                                                        <td>
+                                                            {record.assignedAt
+                                                                ? new Date(record.assignedAt).toLocaleString()
+                                                                : 'Historical date unavailable'}
+                                                        </td>
+
+                                                        <td>{record.assignmentStatus}</td>
+
+                                                        <td>{record.reassignedTo || '-'}</td>
+
+                                                        <td>{getTicketSlaStatus(ticket)}</td>
+
+                                                        <td>{ticket.status}</td>
+
+                                                        <td>
+                                                            {ticket.closedAt
+                                                                ? new Date(ticket.closedAt).toLocaleString()
+                                                                : '-'}
+                                                        </td>
+
+                                                    </tr>
+                                                );
+                                            })}
+
+                                        {assignmentHistory.filter(
+                                            (record) =>
+                                                record.engineer === selectedEngineer.name
+                                        ).length === 0 && (
+                                                <tr>
+                                                    <td colSpan="9" className="no-engineer-tickets">
+                                                        No assignment history available.
+                                                    </td>
+                                                </tr>
+                                            )}
+
+                                    </tbody>
+                                </table>
                             </div>
 
                         </div>

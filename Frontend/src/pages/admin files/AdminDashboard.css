@@ -94,6 +94,13 @@
     border-left: 5px solid;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(16, 45, 80, 0.07);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10);
 }
 
 .admin-stat-icon {
@@ -428,7 +435,7 @@
     background: #eab308;
 }
 
-.pending-color {
+.on-hold-color {
     background: #9215a5;
 }
 
@@ -520,4 +527,12 @@
     .admin-chart-legend {
         width: 100%;
     }
+}
+
+.status-on-hold {
+    background: #f3e8ff;
+    color: #9215a5;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: 600;
 }

@@ -1,6 +1,7 @@
 
 import './AllTickets.css';
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useAdminData } from '../../context/AdminDataContext.jsx';
 
 import {
@@ -13,11 +14,14 @@ import {
 
 function AllTickets() {
 
+    const location = useLocation();
+
     const {
         engineers,
         setEngineers,
         tickets,
-        setTickets
+        setTickets,
+        setAssignmentHistory
     } = useAdminData();
 
     const totalTickets = tickets.length;
@@ -34,12 +38,14 @@ function AllTickets() {
         (ticket) => ticket.status === 'Resolved'
     ).length;
 
-    const pendingTickets = tickets.filter(
-        (ticket) => ticket.status === 'Pending'
+    const onHoldTickets = tickets.filter(
+        (ticket) => ticket.status === 'On Hold'
     ).length;
 
     const [searchTerm, setSearchTerm] = useState('');
-    const [statusFilter, setStatusFilter] = useState('All Status');
+    const [statusFilter, setStatusFilter] = useState(
+        location.state?.statusFilter || 'All Status'
+    );
     const [priorityFilter, setPriorityFilter] = useState('All Priorities');
     const [categoryFilter, setCategoryFilter] = useState('All Categories');
     const [selectedTicket, setSelectedTicket] = useState(null);
@@ -74,11 +80,6 @@ function AllTickets() {
 
 
     const handleReassign = () => {
-        if (!selectedEngineer) {
-            alert('Please select a technical engineer.');
-            return;
-        }
-
         if (!selectedTicket) {
             return;
         }
@@ -86,57 +87,98 @@ function AllTickets() {
         const previousEngineer = selectedTicket.engineer;
         const newEngineer = selectedEngineer;
 
-        // Check whether the selected engineer is available
-        const engineerExists = engineers.find(
-            (engineer) => engineer.name === newEngineer
-        );
-
-        if (!engineerExists || engineerExists.availability !== 'Available') {
-            alert('This technical engineer is not available.');
+        // Do nothing if the assignment has not changed
+        if (previousEngineer === newEngineer) {
             return;
         }
 
-        // Update the workload of both engineers
-        if (previousEngineer !== newEngineer) {
-            setEngineers((currentEngineers) =>
-                currentEngineers.map((engineer) => {
-                    if (engineer.name === previousEngineer) {
-                        return {
-                            ...engineer,
-                            assignedTickets: Math.max(
-                                0,
-                                engineer.assignedTickets - 1
-                            )
-                        };
-                    }
-
-                    if (engineer.name === newEngineer) {
-                        return {
-                            ...engineer,
-                            assignedTickets: engineer.assignedTickets + 1
-                        };
-                    }
-
-                    return engineer;
-                })
+        // Validate engineer availability
+        if (newEngineer) {
+            const engineer = engineers.find(
+                (engineer) => engineer.name === newEngineer
             );
+
+            if (!engineer || engineer.availability !== 'Available') {
+                alert('This technical engineer is not available.');
+                return;
+            }
         }
 
-        // Update the ticket assignment
+        const currentTime = new Date().toISOString();
+
+        // Update assignment history
+        setAssignmentHistory((currentHistory) => {
+            let updatedHistory = [...currentHistory];
+
+            // End the previous engineer's assignment
+            if (previousEngineer) {
+                updatedHistory = updatedHistory.map((record) =>
+                    record.ticketId === selectedTicket.id &&
+                        record.engineer === previousEngineer &&
+                        record.assignmentStatus === 'Current'
+                        ? {
+                            ...record,
+                            unassignedAt: currentTime,
+                            reassignedTo: newEngineer || null,
+                            assignmentStatus: newEngineer
+                                ? 'Reassigned'
+                                : 'Unassigned'
+                        }
+                        : record
+                );
+            }
+
+            // Create a new assignment record
+            if (newEngineer) {
+                updatedHistory.push({
+                    id: `${selectedTicket.id}-${Date.now()}`,
+                    ticketId: selectedTicket.id,
+                    engineer: newEngineer,
+                    assignedAt: currentTime,
+                    unassignedAt: null,
+                    reassignedTo: null,
+                    assignmentStatus: 'Current'
+                });
+            }
+
+            return updatedHistory;
+        });
+
+        // Automatically update ticket status
+        const updatedStatus = newEngineer
+            ? selectedTicket.status === 'Resolved'
+                ? 'Resolved'
+                : 'In Progress'
+            : selectedTicket.status === 'Resolved'
+                ? 'Resolved'
+                : 'Open';
+
+        // Update ticket assignment and status
         const updatedTickets = tickets.map((ticket) =>
             ticket.id === selectedTicket.id
-                ? { ...ticket, engineer: newEngineer }
+                ? {
+                    ...ticket,
+                    engineer: newEngineer,
+                    status: updatedStatus
+                }
                 : ticket
         );
 
         setTickets(updatedTickets);
 
+        // Update selected ticket in the modal
         setSelectedTicket({
             ...selectedTicket,
-            engineer: newEngineer
+            engineer: newEngineer,
+            status: updatedStatus
         });
 
-        alert('Technical Engineer assigned successfully!');
+        // Display confirmation
+        if (newEngineer) {
+            alert('Technical Engineer assigned successfully!');
+        } else {
+            alert('Ticket unassigned successfully!');
+        }
     };
 
     return (
@@ -192,8 +234,8 @@ function AllTickets() {
                         <AlertCircle size={25} />
                     </div>
                     <div>
-                        <p>Pending</p>
-                        <h2>{pendingTickets}</h2>
+                        <p>On Hold</p>
+                        <h2>{onHoldTickets}</h2>
                     </div>
                 </div>
 
@@ -219,14 +261,14 @@ function AllTickets() {
                     <option>Open</option>
                     <option>In Progress</option>
                     <option>Resolved</option>
-                    <option>Pending</option>
+                    <option>On Hold</option>
                 </select>
 
                 <select
                     value={priorityFilter}
                     onChange={(e) => setPriorityFilter(e.target.value)}
                 >
-                    <option>All Priorities</option>
+                    <option>All Priorities</option>f
                     <option>Low</option>
                     <option>Medium</option>
                     <option>Critical</option>
@@ -290,7 +332,9 @@ function AllTickets() {
                                                     ? 'status-resolved'
                                                     : ticket.status === 'In Progress'
                                                         ? 'status-progress'
-                                                        : 'status-pending'
+                                                        : ticket.status === 'On Hold'
+                                                            ? 'status-on-hold'
+                                                            : ''
                                         }>
                                             {ticket.status}
                                         </span>
@@ -320,7 +364,7 @@ function AllTickets() {
                                     </td>
                                 </tr>
                             )}
-                         
+
                         </tbody>
 
                     </table>
@@ -377,12 +421,13 @@ function AllTickets() {
                         <button
                             className="reassign-btn"
                             onClick={handleReassign}
-                            disabled={
-                                !selectedEngineer ||
-                                selectedEngineer === selectedTicket.engineer
-                            }
+                            disabled={selectedEngineer === (selectedTicket.engineer || '')}
                         >
-                            Reassign Ticket
+                            {!selectedTicket.engineer
+                                ? 'Assign Engineer'
+                                : selectedEngineer === ''
+                                    ? 'Unassign Ticket'
+                                    : 'Reassign Ticket'}
                         </button>
 
                         <p><strong>Created On:</strong> {selectedTicket.createdOn}</p>

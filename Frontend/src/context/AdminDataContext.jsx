@@ -1,6 +1,17 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 const AdminDataContext = createContext();
+
+const getSavedData = () => {
+    try {
+        const savedData = localStorage.getItem('adminDashboardData');
+
+        return savedData ? JSON.parse(savedData) : null;
+    } catch (error) {
+        console.error('Error loading saved admin data:', error);
+        return null;
+    }
+};
 
 const initialEngineers = [
     {
@@ -61,7 +72,7 @@ const initialTickets = [
         subject: 'Network connectivity issue',
         category: 'Network',
         priority: 'High',
-        status: 'Open',
+        status: 'In Progress',
         engineer: 'Amit Verma',
         createdOn: '15/12/2026',
         createdAt: '2026-12-15T10:30:00'
@@ -92,7 +103,7 @@ const initialTickets = [
         subject: 'Keyboard not working',
         category: 'Hardware',
         priority: 'Medium',
-        status: 'Pending',
+        status: 'Open',
         engineer: '',
         createdOn: '22/12/2026',
         createdAt: '2026-12-22T10:00:00'
@@ -110,8 +121,53 @@ const initialTickets = [
 ];
 
 export function AdminDataProvider({ children }) {
-    const [engineers, setEngineers] = useState(initialEngineers);
-    const [tickets, setTickets] = useState(initialTickets);
+    const [engineers, setEngineers] = useState(() => {
+        const savedData = getSavedData();
+        return savedData?.engineers ?? initialEngineers;
+    });
+
+    const [tickets, setTickets] = useState(() => {
+        const savedData = getSavedData();
+        return savedData?.tickets ?? initialTickets;
+    });
+
+    const [assignmentHistory, setAssignmentHistory] = useState(() => {
+        const savedData = getSavedData();
+
+        // Load existing assignment history if available
+        if (savedData?.assignmentHistory) {
+            return savedData.assignmentHistory;
+        }
+
+        // Create baseline records for tickets already assigned
+        const existingTickets = savedData?.tickets ?? initialTickets;
+
+        return existingTickets
+            .filter((ticket) => ticket.engineer)
+            .map((ticket) => ({
+                id: `${ticket.id}-${ticket.engineer}`,
+                ticketId: ticket.id,
+                engineer: ticket.engineer,
+                assignedAt: null,
+                unassignedAt: null,
+                reassignedTo: null,
+                assignmentStatus: 'Current'
+            }));
+    });
+
+    // Save data whenever tickets or engineers change
+    useEffect(() => {
+        const dataToSave = {
+            engineers,
+            tickets,
+            assignmentHistory
+        };
+
+        localStorage.setItem(
+            'adminDashboardData',
+            JSON.stringify(dataToSave)
+        );
+    }, [engineers, tickets, assignmentHistory]);
 
     return (
         <AdminDataContext.Provider
@@ -119,7 +175,9 @@ export function AdminDataProvider({ children }) {
                 engineers,
                 setEngineers,
                 tickets,
-                setTickets
+                setTickets,
+                assignmentHistory,
+                setAssignmentHistory
             }}
         >
             {children}

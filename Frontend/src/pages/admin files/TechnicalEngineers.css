@@ -357,3 +357,65 @@
 .mark-available-btn:hover {
     background: #12572b;
 }
+
+/* Engineer Ticket Assignment History */
+
+.engineer-ticket-history {
+    margin-top: 25px;
+    border-top: 1px solid #e5eaf0;
+    padding-top: 20px;
+}
+
+.engineer-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.engineer-history-header h3 {
+    font-size: 18px;
+    color: #17365d;
+    margin: 0;
+}
+
+.engineer-history-header span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.engineer-history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.engineer-history-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.engineer-history-table th {
+    background: #edf2f7;
+    color: #344b68;
+    padding: 12px;
+    white-space: nowrap;
+}
+
+.engineer-history-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #edf0f4;
+    color: #34445c;
+}
+
+.engineer-history-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.no-engineer-tickets {
+    text-align: center;
+    color: #64748b;
+    padding: 25px !important;
+}

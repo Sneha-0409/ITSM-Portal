@@ -33,8 +33,8 @@ function AdminDashboard() {
         (ticket) => ticket.status === 'Resolved'
     ).length;
 
-    const pendingTickets = tickets.filter(
-        (ticket) => ticket.status === 'Pending'
+    const onHoldTickets = tickets.filter(
+        (ticket) => ticket.status === 'On Hold'
     ).length;
 
     const getPercentage = (count) => {
@@ -83,7 +83,17 @@ function AdminDashboard() {
 
             <div className="admin-stats-grid">
 
-                <div className="admin-stat-card total-tickets">
+                <div
+                    className="admin-stat-card total-tickets"
+                    onClick={() => navigate('/admin/tickets')}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            navigate('/admin/tickets');
+                        }
+                    }}
+                >
                     <div className="admin-stat-icon">
                         <Ticket size={34} />
                     </div>
@@ -95,7 +105,23 @@ function AdminDashboard() {
                     </div>
                 </div>
 
-                <div className="admin-stat-card open-tickets">
+                <div
+                    className="admin-stat-card open-tickets"
+                    onClick={() =>
+                        navigate('/admin/tickets', {
+                            state: { statusFilter: 'Open' }
+                        })
+                    }
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            navigate('/admin/tickets', {
+                                state: { statusFilter: 'Open' }
+                            });
+                        }
+                    }}
+                >
                     <div className="admin-stat-icon">
                         <RefreshCw size={34} />
                     </div>
@@ -107,7 +133,17 @@ function AdminDashboard() {
                     </div>
                 </div>
 
-                <div className="admin-stat-card technical-engineers">
+                <div
+                    className="admin-stat-card technical-engineers"
+                    onClick={() => navigate('/admin/engineers')}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            navigate('/admin/engineers');
+                        }
+                    }}
+                >
                     <div className="admin-stat-icon">
                         <Users size={34} />
                     </div>
@@ -119,7 +155,17 @@ function AdminDashboard() {
                     </div>
                 </div>
 
-                <div className="admin-stat-card sla-breaches">
+                <div
+                    className="admin-stat-card sla-breaches"
+                    onClick={() => navigate('/admin/sla')}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            navigate('/admin/sla');
+                        }
+                    }}
+                >
                     <div className="admin-stat-icon">
                         <AlertTriangle size={34} />
                     </div>
@@ -175,9 +221,15 @@ function AdminDashboard() {
                                         <td>
                                             <span
                                                 className={
-                                                    ticket.status === 'In Progress'
-                                                        ? 'status-progress'
-                                                        : `status-${ticket.status.toLowerCase()}`
+                                                    ticket.status === 'Open'
+                                                        ? 'status-open'
+                                                        : ticket.status === 'Resolved'
+                                                            ? 'status-resolved'
+                                                            : ticket.status === 'In Progress'
+                                                                ? 'status-progress'
+                                                                : ticket.status === 'On Hold'
+                                                                    ? 'status-on-hold'
+                                                                    : ''
                                                 }
                                             >
                                                 {ticket.status}
@@ -247,9 +299,9 @@ function AdminDashboard() {
                                 </div>
 
                                 <div className="legend-item">
-                                    <span className="legend-color pending-color"></span>
-                                    <span>Pending</span>
-                                    <strong>{pendingTickets} ({getPercentage(pendingTickets)}%)</strong>
+                                    <span className="legend-color on-hold-color"></span>
+                                    <span>On Hold</span>
+                                    <strong>{onHoldTickets} ({getPercentage(onHoldTickets)}%)</strong>
                                 </div>
 
                             </div>
