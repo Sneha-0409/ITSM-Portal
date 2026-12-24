@@ -222,3 +222,101 @@
         padding: 16px;
     }
 }
+
+/* Employee resolution confirmation */
+
+.ticket-resolution-card,
+.employee-confirmation-card {
+    background: #ffffff;
+    border: 1px solid #dce5ef;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.ticket-resolution-card h2,
+.employee-confirmation-card h2 {
+    color: #17365d;
+    margin-bottom: 16px;
+}
+
+.ticket-resolution-card label {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.ticket-resolution-card p {
+    color: #334155;
+    margin-bottom: 14px;
+}
+
+.employee-confirmation-card>p,
+.employee-reopen-section>p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.employee-confirmation-actions {
+    margin: 18px 0;
+}
+
+.confirm-close-button,
+.reopen-ticket-button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.confirm-close-button {
+    background: #166534;
+    color: #ffffff;
+}
+
+.reopen-ticket-button {
+    background: #b45309;
+    color: #ffffff;
+    margin-top: 12px;
+}
+
+.employee-reopen-section {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+    margin-top: 18px;
+}
+
+.employee-reopen-section h3 {
+    color: #17365d;
+    margin-bottom: 8px;
+}
+
+.employee-reopen-section textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    resize: vertical;
+    font: inherit;
+    margin-top: 12px;
+}
+
+.employee-reopen-error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.employee-action-message {
+    background: #ecfdf5;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-top: 18px;
+}

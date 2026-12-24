@@ -1,16 +1,55 @@
+
 import { createContext, useContext, useEffect, useState } from 'react';
+import { tickets as ticketDetails } from '../data/tickets.js';
 
 const AdminDataContext = createContext();
 
 const getSavedData = () => {
     try {
         const savedData = localStorage.getItem('adminDashboardData');
-
         return savedData ? JSON.parse(savedData) : null;
     } catch (error) {
         console.error('Error loading saved admin data:', error);
         return null;
     }
+};
+
+const mergeTicketDetails = (ticketList) => {
+    return ticketList.map((ticket) => {
+        const originalTicket = ticketDetails.find(
+            (item) => item.id === ticket.id
+        );
+
+        return {
+            ...originalTicket,
+            ...ticket,
+
+            description:
+                ticket.description ??
+                originalTicket?.description ??
+                '',
+
+            activity:
+                ticket.activity ??
+                originalTicket?.activity ??
+                []
+        };
+    });
+};
+
+const createActivityEntry = (action, description, timestamp) => {
+    const date = new Date(timestamp);
+
+    return {
+        action,
+        date: date.toLocaleDateString('en-GB'),
+        time: date.toLocaleTimeString('en-IN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+        }),
+        description
+    };
 };
 
 const initialEngineers = [
@@ -75,7 +114,8 @@ const initialTickets = [
         status: 'In Progress',
         engineer: 'Amit Verma',
         createdOn: '15/12/2026',
-        createdAt: '2026-12-15T10:30:00'
+        createdAt: '2026-12-15T10:30:00',
+        assignedAt: null
     },
     {
         id: 'INC-1026',
@@ -86,7 +126,8 @@ const initialTickets = [
         engineer: 'Amit Verma',
         createdOn: '12/12/2026',
         createdAt: '2026-12-12T09:15:00',
-        resolvedAt: '2026-12-12T15:00:00'
+        resolvedAt: '2026-12-12T15:00:00',
+        assignedAt: null
     },
     {
         id: 'INC-1027',
@@ -96,7 +137,8 @@ const initialTickets = [
         status: 'In Progress',
         engineer: 'Priya Singh',
         createdOn: '17/12/2026',
-        createdAt: '2026-12-17T11:45:00'
+        createdAt: '2026-12-17T11:45:00',
+        assignedAt: null
     },
     {
         id: 'INC-1028',
@@ -106,7 +148,8 @@ const initialTickets = [
         status: 'Open',
         engineer: '',
         createdOn: '22/12/2026',
-        createdAt: '2026-12-22T10:00:00'
+        createdAt: '2026-12-22T10:00:00',
+        assignedAt: null
     },
     {
         id: 'INC-1029',
@@ -116,7 +159,8 @@ const initialTickets = [
         status: 'Open',
         engineer: '',
         createdOn: '22/12/2026',
-        createdAt: '2026-12-22T11:30:00'
+        createdAt: '2026-12-22T11:30:00',
+        assignedAt: null
     }
 ];
 
@@ -128,18 +172,30 @@ export function AdminDataProvider({ children }) {
 
     const [tickets, setTickets] = useState(() => {
         const savedData = getSavedData();
-        return savedData?.tickets ?? initialTickets;
+
+        const existingTickets = savedData?.tickets ?? initialTickets;
+
+        // Restore descriptions and activity for saved tickets.
+        const enrichedTickets = mergeTicketDetails(existingTickets);
+
+        // Ensure unassigned tickets never retain an assignment date.
+        return enrichedTickets.map((ticket) => ({
+            ...ticket,
+            assignedAt: ticket.engineer
+                ? ticket.assignedAt ?? null
+                : null
+        }));
     });
 
     const [assignmentHistory, setAssignmentHistory] = useState(() => {
         const savedData = getSavedData();
 
-        // Load existing assignment history if available
         if (savedData?.assignmentHistory) {
             return savedData.assignmentHistory;
         }
 
-        // Create baseline records for tickets already assigned
+        // Create baseline records for tickets already assigned.
+        // Do not invent dates for older assignments.
         const existingTickets = savedData?.tickets ?? initialTickets;
 
         return existingTickets
@@ -148,14 +204,289 @@ export function AdminDataProvider({ children }) {
                 id: `${ticket.id}-${ticket.engineer}`,
                 ticketId: ticket.id,
                 engineer: ticket.engineer,
-                assignedAt: null,
+                assignedAt: ticket.assignedAt ?? null,
                 unassignedAt: null,
                 reassignedTo: null,
                 assignmentStatus: 'Current'
             }));
     });
 
-    // Save data whenever tickets or engineers change
+    // Assign or reassign a ticket to an engineer.
+    const assignTicket = (ticketId, engineerName) => {
+        const ticket = tickets.find((item) => item.id === ticketId);
+
+        if (!ticket || !engineerName) return false;
+
+        const selectedEngineer = engineers.find(
+            (engineer) => engineer.name === engineerName
+        );
+
+        if (!selectedEngineer || selectedEngineer.availability !== 'Available') {
+            return false;
+        }
+
+        // Prevent unnecessary duplicate assignments.
+        if (ticket.engineer === engineerName) {
+            return false;
+        }
+
+        const now = new Date().toISOString();
+        const previousEngineer = ticket.engineer;
+
+        setAssignmentHistory((previousHistory) => {
+            // Mark the previous assignment as reassigned.
+            const updatedHistory = previousHistory.map((entry) => {
+                if (
+                    entry.ticketId === ticketId &&
+                    entry.assignmentStatus === 'Current'
+                ) {
+                    return {
+                        ...entry,
+                        unassignedAt: now,
+                        reassignedTo: engineerName,
+                        assignmentStatus: 'Reassigned'
+                    };
+                }
+
+                return entry;
+            });
+
+            // Add a new current assignment record.
+            return [
+                ...updatedHistory,
+                {
+                    id: `${ticketId}-${Date.now()}`,
+                    ticketId,
+                    engineer: engineerName,
+                    previousEngineer: previousEngineer || null,
+                    assignedAt: now,
+                    unassignedAt: null,
+                    reassignedTo: null,
+                    assignmentStatus: 'Current'
+                }
+            ];
+        });
+
+        setTickets((previousTickets) =>
+            previousTickets.map((item) => {
+                if (item.id !== ticketId) return item;
+
+                const isReassignment = Boolean(item.engineer);
+
+                const newActivity = createActivityEntry(
+                    isReassignment ? 'Ticket Reassigned' : 'Ticket Assigned',
+                    isReassignment
+                        ? `Ticket reassigned from ${item.engineer} to ${engineerName}.`
+                        : `Ticket assigned to ${engineerName}.`,
+                    now
+                );
+
+                return {
+                    ...item,
+                    engineer: engineerName,
+                    assignedAt: now,
+                    status:
+                        item.status === 'Open' || item.status === 'Reopened'
+                            ? 'In Progress'
+                            : item.status,
+                    activity: [...(item.activity || []), newActivity]
+                };
+            })
+        );
+
+        return true;
+    };
+
+    // Remove an engineer from a ticket.
+    const unassignTicket = (ticketId) => {
+        const ticket = tickets.find((item) => item.id === ticketId);
+
+        if (!ticket || !ticket.engineer) return false;
+
+        const now = new Date().toISOString();
+
+        setAssignmentHistory((previousHistory) =>
+            previousHistory.map((entry) => {
+                if (
+                    entry.ticketId === ticketId &&
+                    entry.assignmentStatus === 'Current'
+                ) {
+                    return {
+                        ...entry,
+                        unassignedAt: now,
+                        reassignedTo: null,
+                        assignmentStatus: 'Unassigned'
+                    };
+                }
+
+                return entry;
+            })
+        );
+
+        setTickets((previousTickets) =>
+            previousTickets.map((item) => {
+                if (item.id !== ticketId) return item;
+
+                const newActivity = createActivityEntry(
+                    'Ticket Unassigned',
+                    `Ticket unassigned from ${item.engineer}.`,
+                    now
+                );
+
+                return {
+                    ...item,
+                    engineer: '',
+                    assignedAt: null,
+                    status: item.status === 'In Progress' ? 'Open' : item.status,
+                    activity: [...(item.activity || []), newActivity]
+                };
+            })
+        );
+
+        return true;
+    };
+
+    // Mark a ticket as resolved by the assigned engineer.
+    const resolveTicket = (ticketId, engineerName, resolutionNote) => {
+        const ticket = tickets.find((item) => item.id === ticketId);
+
+        if (!ticket) return false;
+
+        // Only the currently assigned engineer can resolve the ticket.
+        if (ticket.engineer !== engineerName) return false;
+
+        // Prevent resolving an already resolved or closed ticket.
+        if (ticket.status !== 'In Progress') {
+            return false;
+        }
+
+        if (!resolutionNote.trim()) return false;
+
+        const now = new Date().toISOString();
+
+        const newActivity = createActivityEntry(
+            'Ticket Resolved',
+            `Resolved by ${engineerName}. Resolution: ${resolutionNote.trim()}`,
+            now
+        );
+
+        setTickets((previousTickets) =>
+            previousTickets.map((item) =>
+                item.id === ticketId
+                    ? {
+                        ...item,
+                        status: 'Awaiting Confirmation',
+                        resolvedAt: now,
+                        resolvedBy: engineerName,
+                        resolutionNote: resolutionNote.trim(),
+                        activity: [
+                            ...(item.activity || []),
+                            newActivity
+                        ]
+                    }
+                    : item
+            )
+        );
+
+        return true;
+    };
+
+    // Employee confirms that the issue has been resolved.
+    const confirmTicket = (ticketId) => {
+        const ticket = tickets.find((item) => item.id === ticketId);
+
+        if (!ticket || ticket.status !== 'Awaiting Confirmation') {
+            return false;
+        }
+
+        const now = new Date().toISOString();
+
+        const newActivity = createActivityEntry(
+            'Ticket Closed',
+            'Employee confirmed that the issue has been resolved.',
+            now
+        );
+
+        setTickets((previousTickets) =>
+            previousTickets.map((item) =>
+                item.id === ticketId
+                    ? {
+                        ...item,
+                        status: 'Closed',
+                        closedAt: now,
+                        closedBy: 'Employee',
+                        activity: [
+                            ...(item.activity || []),
+                            newActivity
+                        ]
+                    }
+                    : item
+            )
+        );
+
+        return true;
+    };
+
+    // Employee reopens a ticket if the issue is not resolved.
+    const reopenTicket = (ticketId, reason) => {
+        const ticket = tickets.find((item) => item.id === ticketId);
+
+        if (!ticket || ticket.status !== 'Awaiting Confirmation') {
+            return false;
+        }
+
+        if (typeof reason !== 'string' || !reason.trim()) {
+            return false;
+        }
+
+        const now = new Date().toISOString();
+
+        const newActivity = createActivityEntry(
+            'Ticket Reopened',
+            `Employee reopened the ticket. Reason: ${reason.trim()}`,
+            now
+        );
+
+        // Update assignment history for the previous engineer.
+        setAssignmentHistory((previousHistory) =>
+            previousHistory.map((record) =>
+                record.ticketId === ticketId &&
+                    record.assignmentStatus === 'Current'
+                    ? {
+                        ...record,
+                        unassignedAt: now,
+                        reassignedTo: null,
+                        assignmentStatus: 'Reopened'
+                    }
+                    : record
+            )
+        );
+
+        setTickets((previousTickets) =>
+            previousTickets.map((item) =>
+                item.id === ticketId
+                    ? {
+                        ...item,
+                        status: 'Reopened',
+                        previousEngineer: item.engineer,
+                        engineer: null,
+                        assignedAt: null,
+                        reopenedAt: now,
+                        reopenedBy: 'Employee',
+                        reopenReason: reason.trim(),
+                        activity: [
+                            ...(item.activity || []),
+                            newActivity
+                        ]
+                    }
+                    : item
+            )
+        );
+
+        return true;
+    };
+
+    // Persist all shared dashboard data.
     useEffect(() => {
         const dataToSave = {
             engineers,
@@ -177,7 +508,12 @@ export function AdminDataProvider({ children }) {
                 tickets,
                 setTickets,
                 assignmentHistory,
-                setAssignmentHistory
+                setAssignmentHistory,
+                assignTicket,
+                unassignTicket,
+                resolveTicket,
+                confirmTicket,
+                reopenTicket
             }}
         >
             {children}

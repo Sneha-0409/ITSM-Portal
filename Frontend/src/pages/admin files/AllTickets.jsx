@@ -12,16 +12,34 @@ import {
     AlertCircle
 } from 'lucide-react';
 
+const formatAssignmentDate = (date) => {
+    if (!date) return 'Historical date unavailable';
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+        return 'Date unavailable';
+    }
+
+    return parsedDate.toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+    });
+};
+
 function AllTickets() {
 
     const location = useLocation();
 
     const {
         engineers,
-        setEngineers,
         tickets,
-        setTickets,
-        setAssignmentHistory
+        assignTicket,
+        unassignTicket
     } = useAdminData();
 
     const totalTickets = tickets.length;
@@ -36,6 +54,18 @@ function AllTickets() {
 
     const resolvedTickets = tickets.filter(
         (ticket) => ticket.status === 'Resolved'
+    ).length;
+
+    const awaitingConfirmationTickets = tickets.filter(
+        (ticket) => ticket.status === 'Awaiting Confirmation'
+    ).length;
+
+    const reopenedTickets = tickets.filter(
+        (ticket) => ticket.status === 'Reopened'
+    ).length;
+
+    const closedTickets = tickets.filter(
+        (ticket) => ticket.status === 'Closed'
     ).length;
 
     const onHoldTickets = tickets.filter(
@@ -84,7 +114,7 @@ function AllTickets() {
             return;
         }
 
-        const previousEngineer = selectedTicket.engineer;
+        const previousEngineer = selectedTicket.engineer || '';
         const newEngineer = selectedEngineer;
 
         // Do nothing if the assignment has not changed
@@ -92,88 +122,21 @@ function AllTickets() {
             return;
         }
 
-        // Validate engineer availability
-        if (newEngineer) {
-            const engineer = engineers.find(
-                (engineer) => engineer.name === newEngineer
-            );
+        let success;
 
-            if (!engineer || engineer.availability !== 'Available') {
-                alert('This technical engineer is not available.');
-                return;
-            }
+        if (newEngineer) {
+            success = assignTicket(selectedTicket.id, newEngineer);
+        } else {
+            success = unassignTicket(selectedTicket.id);
         }
 
-        const currentTime = new Date().toISOString();
+        if (!success) {
+            alert('Unable to update the assignment. Please check engineer availability and ticket status.');
+            return;
+        }
 
-        // Update assignment history
-        setAssignmentHistory((currentHistory) => {
-            let updatedHistory = [...currentHistory];
+        setSelectedTicket(null);
 
-            // End the previous engineer's assignment
-            if (previousEngineer) {
-                updatedHistory = updatedHistory.map((record) =>
-                    record.ticketId === selectedTicket.id &&
-                        record.engineer === previousEngineer &&
-                        record.assignmentStatus === 'Current'
-                        ? {
-                            ...record,
-                            unassignedAt: currentTime,
-                            reassignedTo: newEngineer || null,
-                            assignmentStatus: newEngineer
-                                ? 'Reassigned'
-                                : 'Unassigned'
-                        }
-                        : record
-                );
-            }
-
-            // Create a new assignment record
-            if (newEngineer) {
-                updatedHistory.push({
-                    id: `${selectedTicket.id}-${Date.now()}`,
-                    ticketId: selectedTicket.id,
-                    engineer: newEngineer,
-                    assignedAt: currentTime,
-                    unassignedAt: null,
-                    reassignedTo: null,
-                    assignmentStatus: 'Current'
-                });
-            }
-
-            return updatedHistory;
-        });
-
-        // Automatically update ticket status
-        const updatedStatus = newEngineer
-            ? selectedTicket.status === 'Resolved'
-                ? 'Resolved'
-                : 'In Progress'
-            : selectedTicket.status === 'Resolved'
-                ? 'Resolved'
-                : 'Open';
-
-        // Update ticket assignment and status
-        const updatedTickets = tickets.map((ticket) =>
-            ticket.id === selectedTicket.id
-                ? {
-                    ...ticket,
-                    engineer: newEngineer,
-                    status: updatedStatus
-                }
-                : ticket
-        );
-
-        setTickets(updatedTickets);
-
-        // Update selected ticket in the modal
-        setSelectedTicket({
-            ...selectedTicket,
-            engineer: newEngineer,
-            status: updatedStatus
-        });
-
-        // Display confirmation
         if (newEngineer) {
             alert('Technical Engineer assigned successfully!');
         } else {
@@ -231,6 +194,36 @@ function AllTickets() {
 
                 <div className="all-tickets-stat-card">
                     <div className="all-tickets-stat-icon pending">
+                        <Clock size={25} />
+                    </div>
+                    <div>
+                        <p>Awaiting Confirmation</p>
+                        <h2>{awaitingConfirmationTickets}</h2>
+                    </div>
+                </div>
+
+                <div className="all-tickets-stat-card">
+                    <div className="all-tickets-stat-icon open">
+                        <RefreshCw size={25} />
+                    </div>
+                    <div>
+                        <p>Reopened</p>
+                        <h2>{reopenedTickets}</h2>
+                    </div>
+                </div>
+
+                <div className="all-tickets-stat-card">
+                    <div className="all-tickets-stat-icon resolved">
+                        <CheckCircle size={25} />
+                    </div>
+                    <div>
+                        <p>Closed</p>
+                        <h2>{closedTickets}</h2>
+                    </div>
+                </div>
+
+                <div className="all-tickets-stat-card">
+                    <div className="all-tickets-stat-icon pending">
                         <AlertCircle size={25} />
                     </div>
                     <div>
@@ -260,8 +253,12 @@ function AllTickets() {
                     <option>All Status</option>
                     <option>Open</option>
                     <option>In Progress</option>
+                    <option>Awaiting Confirmation</option>
+                    <option>Reopened</option>
                     <option>Resolved</option>
+                    <option>Closed</option>
                     <option>On Hold</option>
+                    
                 </select>
 
                 <select
@@ -306,6 +303,7 @@ function AllTickets() {
                                 <th>Status</th>
                                 <th>Assigned Engineer</th>
                                 <th>Created On</th>
+                                <th>Assigned On</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -334,14 +332,21 @@ function AllTickets() {
                                                         ? 'status-progress'
                                                         : ticket.status === 'On Hold'
                                                             ? 'status-on-hold'
-                                                            : ''
+                                                            : ticket.status === 'Reopened'
+                                                                ? 'status-reopened'
+                                                                : ticket.status === 'Awaiting Confirmation'
+                                                                    ? 'status-awaiting-confirmation'
+                                                                    : ticket.status === 'Closed'
+                                                                        ? 'status-closed'
+                                                                        : ''
                                         }>
                                             {ticket.status}
                                         </span>
                                     </td>
 
-                                    <td>{ticket.engineer}</td>
+                                    <td>{ticket.engineer || 'Unassigned'}</td>
                                     <td>{ticket.createdOn}</td>
+                                    <td>{formatAssignmentDate(ticket.assignedAt)}</td>
 
                                     <td>
                                         <button
@@ -359,7 +364,7 @@ function AllTickets() {
 
                             {filteredTickets.length === 0 && (
                                 <tr>
-                                    <td colSpan="8" className="no-tickets">
+                                    <td colSpan="9" className="no-tickets">
                                         No tickets found.
                                     </td>
                                 </tr>
@@ -393,6 +398,12 @@ function AllTickets() {
                         <p><strong>Priority:</strong> {selectedTicket.priority}</p>
                         <p><strong>Status:</strong> {selectedTicket.status}</p>
                         <p><strong>Assigned Engineer:</strong> {selectedTicket.engineer}</p>
+                        <p>
+                            <strong>Assigned On:</strong>{' '}
+                            {selectedTicket.engineer
+                                ? formatAssignmentDate(selectedTicket.assignedAt)
+                                : 'Not assigned'}
+                        </p>
 
                         <div className="assign-engineer-section">
                             <label htmlFor="engineer">Reassign Technical Engineer</label>

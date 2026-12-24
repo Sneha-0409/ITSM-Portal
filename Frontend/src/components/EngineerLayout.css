@@ -1,0 +1,106 @@
+.engineer-dashboard {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f5f7fa;
+    color: #172b4d;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* Engineer Layout */
+
+.engineer-layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.engineer-sidebar {
+    width: 232px;
+    min-width: 232px;
+    background: #d0dced;
+    padding: 20px 18px;
+}
+
+.engineer-nav-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.engineer-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 13px;
+    color: #172b4d;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.engineer-nav-link:hover {
+    background: #b9cbe1;
+}
+
+.engineer-nav-link.active {
+    background: #19743b;
+    color: #ffffff;
+}
+
+.engineer-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 27px;
+    background: #f5f7fa;
+}
+
+/* Engineer Profile in Header */
+
+.engineer-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .engineer-sidebar {
+        width: 200px;
+        min-width: 200px;
+        padding: 15px 12px;
+    }
+
+    .engineer-content {
+        padding: 20px 15px;
+    }
+
+    .engineer-nav-link {
+        font-size: 14px;
+        gap: 9px;
+    }
+}
+
+@media (max-width: 650px) {
+    .engineer-layout {
+        flex-direction: column;
+    }
+
+    .engineer-sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 10px;
+    }
+
+    .engineer-nav-bar {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .engineer-nav-link {
+        white-space: nowrap;
+    }
+}

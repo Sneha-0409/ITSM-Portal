@@ -1,0 +1,240 @@
+.engineer-page {
+    padding: 28px 32px;
+    min-height: 100%;
+    color: #1e293b;
+}
+
+.engineer-eyebrow {
+    color: #16845b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin: 0 0 8px;
+}
+
+.engineer-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.engineer-page-heading h1 {
+    color: #102b4e;
+    font-size: 25px;
+    margin: 0 0 7px;
+}
+
+.engineer-page-heading p:not(.engineer-eyebrow) {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.engineer-heading-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #eaf3fc;
+    color: #1768ad;
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.engineer-heading-count strong {
+    font-size: 18px;
+}
+
+.engineer-heading-count span {
+    color: #64748b;
+}
+
+.engineer-history-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    color: #2563a6;
+    border-radius: 9px;
+    padding: 13px 16px;
+    margin-bottom: 18px;
+}
+
+.engineer-history-info p {
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.engineer-history-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.engineer-search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    background: #fff;
+    color: #94a3b8;
+}
+
+.engineer-search-box input {
+    width: 100%;
+    border: 0;
+    outline: none;
+    padding: 11px 0;
+    color: #334155;
+    font-size: 12px;
+    background: transparent;
+}
+
+.engineer-history-filters select {
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    background: #fff;
+    color: #475569;
+    padding: 0 13px;
+    font-size: 12px;
+    outline: none;
+}
+
+.engineer-history-panel {
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 11px;
+    padding: 20px;
+}
+
+.engineer-history-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.engineer-history-panel-heading h2 {
+    color: #102b4e;
+    font-size: 16px;
+    margin: 0 0 5px;
+}
+
+.engineer-history-panel-heading p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+.engineer-history-panel-heading>span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.engineer-history-table-wrap {
+    overflow-x: auto;
+}
+
+.engineer-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.engineer-history-table th {
+    background: #f8fafc;
+    color: #8492a6;
+    padding: 13px 11px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.engineer-history-table td {
+    padding: 15px 11px;
+    border-bottom: 1px solid #eef2f6;
+    color: #475569;
+    font-size: 12px;
+}
+
+.engineer-history-ticket-id {
+    color: #1768ad !important;
+    font-weight: 700;
+}
+
+.engineer-history-action {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.engineer-history-action.reassigned {
+    background: #fff3df;
+    color: #b45309;
+}
+
+.engineer-history-action.unassigned {
+    background: #feecec;
+    color: #b91c1c;
+}
+
+.engineer-history-action.current {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.engineer-history-empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: #94a3b8;
+}
+
+.engineer-history-empty h3 {
+    color: #334155;
+    font-size: 14px;
+    margin: 10px 0 6px;
+}
+
+.engineer-history-empty p {
+    font-size: 12px;
+    margin: 0;
+}
+
+@media (max-width: 650px) {
+    .engineer-page {
+        padding: 20px 15px;
+    }
+
+    .engineer-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .engineer-page-heading h1 {
+        font-size: 21px;
+    }
+
+    .engineer-history-filters {
+        flex-direction: column;
+    }
+
+    .engineer-search-box {
+        min-height: 42px;
+    }
+
+    .engineer-history-filters select {
+        min-height: 42px;
+    }
+}

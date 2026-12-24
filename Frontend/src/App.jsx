@@ -32,6 +32,14 @@ import AdminSettings from './pages/admin files/AdminSettings.jsx';
 
 import { AdminDataProvider } from './context/AdminDataContext.jsx';
 
+import EngineerLayout from './components/EngineerLayout.jsx';
+
+import EngineerDashboard from './pages/engineer files/EngineerDashboard.jsx';
+import EngineerTickets from './pages/engineer files/EngineerTickets.jsx';
+import EngineerHistory from './pages/engineer files/EngineerHistory.jsx';
+import EngineerKnowledgeBase from './pages/engineer files/EngineerKnowledgeBase.jsx';
+import EngineerProfile from './pages/engineer files/EngineerProfile.jsx';
+
 // function App() {
 //   const [userAuthentication, setUserAuthentication] = useState([])
 
@@ -48,7 +56,8 @@ import { AdminDataProvider } from './context/AdminDataContext.jsx';
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
+      <AdminDataProvider>
+        <Routes>
         <Route path="/" element={<Login />} />
 
         <Route element={<EmployeeLayout />}>
@@ -67,13 +76,7 @@ function App() {
           <Route path="/help-support" element={<HelpSupport />} />
         </Route>
 
-        <Route
-          element={
-            <AdminDataProvider>
-              <AdminLayout />
-            </AdminDataProvider>
-          }
-        >
+          <Route element={<AdminLayout />}>
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/tickets" element={<AllTickets />} />
           <Route path="/admin/users" element={<UserManagement />} />
@@ -85,7 +88,16 @@ function App() {
           <Route path="/admin/settings" element={<AdminSettings />} />
         </Route>
 
-      </Routes>
+          <Route path="/engineer" element={<EngineerLayout />}>
+          <Route index element={<EngineerDashboard />} />
+          <Route path="tickets" element={<EngineerTickets />} />
+          <Route path="history" element={<EngineerHistory />} />
+          <Route path="knowledge-base" element={<EngineerKnowledgeBase />} />
+          <Route path="profile" element={<EngineerProfile />} />
+        </Route>
+
+        </Routes>
+      </AdminDataProvider>
     </BrowserRouter>
   );
 }

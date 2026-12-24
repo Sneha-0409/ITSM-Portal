@@ -1,18 +1,51 @@
 import './MyTickets.css';
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { tickets } from '../../data/tickets.js';
+import { useAdminData } from '../../context/AdminDataContext.jsx';
+
+const formatAssignmentDate = (date) => {
+    if (!date) return 'Historical date unavailable';
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+        return 'Date unavailable';
+    }
+
+    return parsedDate.toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+    });
+};
 
 function MyTickets() {
     const navigate = useNavigate();
     const location = useLocation();
 
+    const { tickets } = useAdminData();
+
     const ticketTabs = [
-        { label: 'All Tickets', count: 8 },
-        { label: 'Open', count: 3 },
-        { label: 'In Progress', count: 2 },
-        { label: 'Pending', count: 1 },
-        { label: 'Resolved', count: 5 }
+        { label: 'All Tickets', count: tickets.length },
+        {
+            label: 'Open',
+            count: tickets.filter((ticket) => ticket.status === 'Open').length
+        },
+        {
+            label: 'In Progress',
+            count: tickets.filter((ticket) => ticket.status === 'In Progress').length
+        },
+        {
+            label: 'Pending',
+            count: tickets.filter((ticket) => ticket.status === 'Pending').length
+        },
+        {
+            label: 'Resolved',
+            count: tickets.filter((ticket) => ticket.status === 'Resolved').length
+        }
     ];
 
     const [activeTab, setActiveTab] = useState(
@@ -94,6 +127,32 @@ function MyTickets() {
             matchesDateRange
         );
     });
+
+    // Pagination configuration
+    const ticketsPerPage = 3;
+
+    const totalTickets = filteredTickets.length;
+
+    const totalPages = Math.max(
+        1,
+        Math.ceil(totalTickets / ticketsPerPage)
+    );
+
+    // Keep the current page within the valid range
+    const effectivePage = Math.min(currentPage, totalPages);
+
+    const startIndex = (effectivePage - 1) * ticketsPerPage;
+
+    const endIndex = Math.min(
+        startIndex + ticketsPerPage,
+        totalTickets
+    );
+
+    // Tickets displayed on the current page
+    const paginatedTickets = filteredTickets.slice(
+        startIndex,
+        endIndex
+    );
 
     return (
         <div className="my-tickets-page">
@@ -199,49 +258,80 @@ function MyTickets() {
                                     <th>Priority</th>
                                     <th>Status</th>
                                     <th>Created On</th>
+                                    <th>Assigned On</th>
                                     <th>Last Updated</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
 
                             <tbody>
-                                {filteredTickets.map((ticket) => (
-                                    <tr key={ticket.id}>
-                                        <td>{ticket.id}</td>
-                                        <td>{ticket.subject}</td>
-                                        <td>{ticket.category}</td>
-                                        <td>{ticket.priority}</td>
-                                        <td>{ticket.status}</td>
-                                        <td>{ticket.createdOn}</td>
-                                        <td>{ticket.createdOn}</td>
-                                        <td>
-                                            <button onClick={() => navigate(`/my-tickets/${ticket.id}`)}>
-                                                View
-                                            </button>
+                                {paginatedTickets.length === 0 ? (
+                                    <tr>
+                                        <td
+                                            colSpan="9"
+                                            style={{ textAlign: 'center', padding: '25px' }}
+                                        >
+                                            No tickets found.
                                         </td>
                                     </tr>
-                                ))}
+                                ) : (
+                                    paginatedTickets.map((ticket) => (
+                                        <tr key={ticket.id}>
+                                            <td>{ticket.id}</td>
+                                            <td>{ticket.subject}</td>
+                                            <td>{ticket.category}</td>
+                                            <td>{ticket.priority}</td>
+                                            <td>{ticket.status}</td>
+                                            <td>{ticket.createdOn}</td>
+
+                                            <td>
+                                                {ticket.engineer
+                                                    ? formatAssignmentDate(ticket.assignedAt)
+                                                    : 'Not assigned'}
+                                            </td>
+
+                                            <td>{ticket.createdOn}</td>
+
+                                            <td>
+                                                <button
+                                                    onClick={() => navigate(`/my-tickets/${ticket.id}`)}
+                                                >
+                                                    View
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    ))
+                                )}
                             </tbody>
 
                         </table>
                     </div>
 
                     <div className="tickets-pagination">
-                        <span>Showing 1 – 3 of 3 tickets</span>
+
+                        <span>
+                            Showing {totalTickets === 0 ? 0 : startIndex + 1}
+                            {' – '}
+                            {endIndex} of {totalTickets} tickets
+                        </span>
 
                         <div className="pagination-controls">
+
                             <button
                                 className="page-btn"
-                                disabled={currentPage === 1}
-                                onClick={() => setCurrentPage(currentPage - 1)}
+                                disabled={effectivePage === 1}
+                                onClick={() => setCurrentPage(effectivePage - 1)}
                             >
                                 ‹
                             </button>
 
-                            {[1, 2].map((page) => (
+                            {Array.from(
+                                { length: totalPages },
+                                (_, index) => index + 1
+                            ).map((page) => (
                                 <button
                                     key={page}
-                                    className={`page-btn ${currentPage === page ? 'active' : ''}`}
+                                    className={`page-btn ${effectivePage === page ? 'active' : ''}`}
                                     onClick={() => setCurrentPage(page)}
                                 >
                                     {page}
@@ -250,11 +340,12 @@ function MyTickets() {
 
                             <button
                                 className="page-btn"
-                                disabled={currentPage === 2}
-                                onClick={() => setCurrentPage(currentPage + 1)}
+                                disabled={effectivePage === totalPages}
+                                onClick={() => setCurrentPage(effectivePage + 1)}
                             >
                                 ›
                             </button>
+
                         </div>
                     </div>
 

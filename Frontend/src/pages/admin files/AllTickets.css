@@ -18,7 +18,7 @@
 
 .all-tickets-stats {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 25px;
 }
@@ -86,13 +86,13 @@
 
 @media (max-width: 1100px) {
     .all-tickets-stats {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 650px) {
     .all-tickets-stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
     }
 }
 
@@ -321,4 +321,43 @@
     background-color: #A0A0A0;
     cursor: not-allowed;
     opacity: 0.7;
+}
+
+.all-tickets-table th,
+.all-tickets-table td {
+    white-space: nowrap;
+}
+
+.all-tickets-table td {
+    vertical-align: middle;
+}
+
+.status-reopened {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.status-awaiting-confirmation {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.status-closed {
+    background: #e5e7eb;
+    color: #4b5563;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    display: inline-block;
+    line-height: 1.4;
+}
+
+.pending {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    display: inline-block;
+    line-height: 1.4;
 }
