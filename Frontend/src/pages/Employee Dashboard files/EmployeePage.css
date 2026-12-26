@@ -392,15 +392,15 @@
 
  .ticket-summary {
      display: grid;
-     grid-template-columns: repeat(4, 1fr);
-     gap: 20px;
-     margin-top: 25px;
+     grid-template-columns: repeat(4, minmax(0, 1fr));
+     gap: 18px;
+     margin-top: 22px;
  }
 
  /* Individual Summary Card */
 
  .summary-card {
-     min-height: 50px;
+     min-height: 105px;
      background-color: #FFFFFF;
      border: 1px solid #D8DFE8;
      border-left: 5px solid;
@@ -409,14 +409,17 @@
 
      display: flex;
      align-items: center;
-     gap: 25px;
-     padding: 15px 25px;
+     gap: 18px;
+     padding: 14px 20px;
      box-sizing: border-box;
+
+     cursor: default;
+     transition: background-color 0.2s ease;
  }
 
  .summary-icon {
-     width: 36px;
-     height: 36px;
+     width: 32px;
+     height: 32px;
      flex-shrink: 0;
  }
 
@@ -424,28 +427,41 @@
 
  .summary-details h3 {
      margin: 0 0 5px;
-     font-size: 21px;
+     font-size: 19px;
      color: #172C49;
      font-weight: 600;
  }
 
  .summary-details p {
      margin: 0;
-     font-size: 26px;
+     font-size: 25px;
      font-weight: 700;
      color: #172C49;
  }
 
  .tickets-card {
-     border-left-color: #159447;
+     border-left-color: #5b1594;
  }
 
  .tickets-card:hover {
-     background-color: #f2faf8;
+     background-color: #f5f2fa;
  }
 
  .tickets-card .summary-icon {
-     color: #159447;
+     color: #4e1594;
+ }
+
+ /* Open - Dark Green */
+ .open-card {
+     border-left-color: #176B35;
+ }
+
+ .open-card .summary-icon {
+     color: #176B35;
+ }
+
+ .open-card:hover {
+     background-color: #eef7f0;
  }
 
  .progress-card {
@@ -600,6 +616,19 @@
  .status.resolved {
      background-color: #DDF1E5;
      color: #176B35;
+ }
+
+ .status.closed {
+     background-color: #E8EAED;
+     color: #4B5563;
+     padding: 6px 12px;
+     border-radius: 20px;
+     display: inline-block;
+     min-width: 110px;
+     text-align: center;
+     font-size: 14px;
+     font-weight: 600;
+     box-sizing: border-box;
  }
 
  /* Explore IT Services */
@@ -808,12 +837,24 @@
      background-color: #F1F5F9;
  }
 
- .summary-card {
-     cursor: pointer;
-     transition: transform 0.2s ease, box-shadow 0.2s ease;
+ .empty-tickets-message {
+     text-align: center;
+     padding: 35px 15px !important;
+     color: #64748B;
+     font-size: 15px;
+     font-weight: 500;
  }
 
- .summary-card:hover {
-     transform: translateY(-3px);
-     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+ .reset-date-btn {
+     border: none;
+     background: transparent;
+     color: #176B35;
+     font-size: 13px;
+     font-weight: 600;
+     cursor: pointer;
+     padding: 6px 10px;
+ }
+
+ .reset-date-btn:hover {
+     text-decoration: underline;
  }

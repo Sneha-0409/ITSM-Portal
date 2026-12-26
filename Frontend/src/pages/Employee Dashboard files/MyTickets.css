@@ -56,16 +56,25 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #E1E7EF;
 }
 
 .tabs button {
-    padding: 10px 20px;
+    flex: 1 1 auto;
+    min-width: max-content;
+    padding: 10px 12px;
     border: 1px solid #D5DDE7;
     background-color: white;
     color: #263B56;
     border-radius: 6px;
     cursor: pointer;
     font-size: 15px;
+    text-align: center;
+    white-space: nowrap;
 }
 
 .tabs button.active {
@@ -76,10 +85,11 @@
 
 .ticket-filters {
     display: grid;
-    grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(130px, 1fr));
+    grid-template-columns: minmax(350px, 2fr) repeat(3, minmax(150px, 1fr));
     align-items: center;
     gap: 12px;
     margin: 20px 0;
+    width: 100%;
 }
 
 .search-box {
@@ -87,11 +97,10 @@
     min-width: 0;
 }
 
-/* .search-optn {
+.search-optn {
     width: 100%;
     min-width: 0;
-    box-sizing: border-box;
-} */
+}
 
 .search-box input {
     width: 100%;
@@ -256,5 +265,9 @@
 
     .tabs {
         overflow-x: auto;
+    }
+
+    .tabs button {
+        flex: 0 0 auto;
     }
 }

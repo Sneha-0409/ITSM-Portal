@@ -19,9 +19,27 @@ import {
     CalendarDays
 } from 'lucide-react';
 
-function Employee() {
+const parseTicketDate = (dateValue) => {
+    if (!dateValue) return null;
 
+    const [day, month, year] = dateValue.split('/').map(Number);
+
+    if (!day || !month || !year) return null;
+
+    return new Date(year, month - 1, day);
+};
+
+const formatDateForInput = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+};
+
+function Employee() {
     const [selectedDate, setSelectedDate] = useState(new Date());
+    const [hasSelectedDate, setHasSelectedDate] = useState(false);
     const dateInputRef = useRef(null);
     const { tickets } = useAdminData();
 
@@ -29,9 +47,29 @@ function Employee() {
         localStorage.getItem('currentUser') || 'null'
     );
 
+
+    // Get tickets belonging to the logged-in employee
     const myTickets = tickets.filter(
         (ticket) => ticket.employeeEid === currentUser?.eid
     );
+
+    // Filter tickets created on the selected date
+    const selectedDateTickets = myTickets.filter((ticket) => {
+        const ticketDate = parseTicketDate(ticket.createdOn);
+
+        return (
+            ticketDate &&
+            ticketDate.getFullYear() === selectedDate.getFullYear() &&
+            ticketDate.getMonth() === selectedDate.getMonth() &&
+            ticketDate.getDate() === selectedDate.getDate()
+        );
+    });
+
+    // Summary card counts for the selected date
+    // Overall ticket counts for the logged-in employee
+    const myOpenTickets = myTickets.filter(
+        (ticket) => ticket.status === 'Open'
+    ).length;
 
     const myInProgressTickets = myTickets.filter(
         (ticket) => ticket.status === 'In Progress'
@@ -43,24 +81,26 @@ function Employee() {
             ticket.status === 'Pending'
     ).length;
 
-    const myResolvedTickets = myTickets.filter(
-        (ticket) =>
-            ticket.status === 'Closed' ||
-            ticket.status === 'Resolved'
-    ).length;
-
-    const recentTickets = [...myTickets]
-        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-        .slice(0, 4);
-    const navigate = useNavigate();
-
+    // Total tickets across all dates
     const totalTickets = myTickets.length;
 
-    const inProgressTickets = myInProgressTickets;
+    // Display tickets sorted by newest first
+    const recentTickets = [...selectedDateTickets].sort(
+        (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+    );
 
-    const pendingTickets = myPendingTickets;
+    // Default view: show only 5 tickets.
+    // Manually selected date: show all tickets from that date.
+    const displayedTickets = hasSelectedDate
+        ? recentTickets
+        : recentTickets.slice(0, 5);
 
-    const resolvedTickets = myResolvedTickets;
+    const resetDateFilter = () => {
+        setSelectedDate(new Date());
+        setHasSelectedDate(false);
+    };
+
+    const navigate = useNavigate();
 
     return (
         <main className="dashboard-content">
@@ -79,13 +119,26 @@ function Employee() {
                         ref={dateInputRef}
                         id="dashboard-date-input"
                         type="date"
-                        value={selectedDate.toLocaleDateString('en-CA')}
-                        max={new Date().toLocaleDateString('en-CA')}
+                        value={formatDateForInput(selectedDate)}
+                        max={formatDateForInput(new Date())}
                         onChange={(e) => {
+                            if (!e.target.value) return;
+
                             const [year, month, day] = e.target.value.split('-').map(Number);
+
                             setSelectedDate(new Date(year, month - 1, day));
+                            setHasSelectedDate(true);
                         }}
                     />
+                    {hasSelectedDate && (
+                        <button
+                            type="button"
+                            className="reset-date-btn"
+                            onClick={resetDateFilter}
+                        >
+                            Reset Date
+                        </button>
+                    )}
                 </div>
 
             </div>
@@ -99,11 +152,11 @@ function Employee() {
 
 
             {/* Ticket Summary Cards */}
+
+
             <div className="ticket-summary">
 
-                <div className="summary-card tickets-card"
-                    onClick={() => navigate('/my-tickets')}
-                >
+                <div className="summary-card tickets-card">
                     <Ticket className="summary-icon" />
                     <div className="summary-details">
                         <h3>My Tickets</h3>
@@ -111,39 +164,27 @@ function Employee() {
                     </div>
                 </div>
 
-                <div className="summary-card progress-card"
-                    onClick={() => navigate('/my-tickets', {
-                        state: { status: 'In Progress' }
-                    })}
-                >
+                <div className="summary-card open-card">
+                    <Ticket className="summary-icon" />
+                    <div className="summary-details">
+                        <h3>Open</h3>
+                        <p>{myOpenTickets}</p>
+                    </div>
+                </div>
+
+                <div className="summary-card progress-card">
                     <RefreshCw className="summary-icon" />
                     <div className="summary-details">
                         <h3>In Progress</h3>
-                        <p>{inProgressTickets}</p>
+                        <p>{myInProgressTickets}</p>
                     </div>
                 </div>
 
-                <div className="summary-card pending-card"
-                    onClick={() => navigate('/my-tickets', {
-                        state: { status: 'Pending' }
-                    })}
-                >
+                <div className="summary-card pending-card">
                     <Hourglass className="summary-icon" />
                     <div className="summary-details">
-                        <h3>Pending</h3>
-                        <p>{pendingTickets}</p>
-                    </div>
-                </div>
-
-                <div className="summary-card resolved-card"
-                    onClick={() => navigate('/my-tickets', {
-                        state: { status: 'Resolved' }
-                    })}
-                >
-                    <CircleCheck className="summary-icon" />
-                    <div className="summary-details">
-                        <h3>Resolved</h3>
-                        <p>{resolvedTickets}</p>
+                        <h3>Awaiting Confirmation</h3>
+                        <p>{myPendingTickets}</p>
                     </div>
                 </div>
 
@@ -183,24 +224,31 @@ function Employee() {
                         </thead>
 
                         <tbody>
-
-                            {myTickets.map((ticket) => (
-                                <tr
-                                    key={ticket.id}
-                                    onClick={() => navigate(`/my-tickets/${ticket.id}`)}
-                                    className="clickable-ticket-row"
-                                >
-                                    <td>{ticket.id}</td>
-                                    <td>{ticket.subject}</td>
-                                    <td>{ticket.category}</td>
-                                    <td>
-                                        <span className={`status ${ticket.status.toLowerCase().replace(' ', '-')}`}>
-                                            {ticket.status}
-                                        </span>
+                            {recentTickets.length === 0 ? (
+                                <tr>
+                                    <td colSpan="5" className="empty-tickets-message">
+                                        No tickets were created on this date.
                                     </td>
-                                    <td>{ticket.createdOn}</td>
                                 </tr>
-                            ))}
+                            ) : (
+                                displayedTickets.map((ticket) => (
+                                    <tr
+                                        key={ticket.id}
+                                        onClick={() => navigate(`/my-tickets/${ticket.id}`)}
+                                        className="clickable-ticket-row"
+                                    >
+                                        <td>{ticket.id}</td>
+                                        <td>{ticket.subject}</td>
+                                        <td>{ticket.category}</td>
+                                        <td>
+                                            <span className={`status ${ticket.status.toLowerCase().replace(' ', '-')}`}>
+                                                {ticket.status}
+                                            </span>
+                                        </td>
+                                        <td>{ticket.createdOn}</td>
+                                    </tr>
+                                ))
+                            )}
                         </tbody>
 
                     </table>

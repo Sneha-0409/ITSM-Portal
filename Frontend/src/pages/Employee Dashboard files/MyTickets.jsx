@@ -22,6 +22,29 @@ const formatAssignmentDate = (date) => {
     });
 };
 
+const parseTicketDate = (dateValue) => {
+    if (!dateValue) return null;
+
+    //DD/MM/YYYY format
+    if (typeof dateValue === 'string' && /^\d{2}\/\d{2}\/\d{4}$/.test(dateValue)) {
+        const [day, month, year] = dateValue.split('/').map(Number);
+
+        return new Date(year, month - 1, day);
+    }
+
+    const parsedDate = new Date(dateValue);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+        return null;
+    }
+
+    return new Date(
+        parsedDate.getFullYear(),
+        parsedDate.getMonth(),
+        parsedDate.getDate()
+    );
+};
+
 function MyTickets() {
     const navigate = useNavigate();
     const location = useLocation();
@@ -107,13 +130,19 @@ function MyTickets() {
             selectedDateRange === 'All Time' ||
             (() => {
                 const today = new Date();
-                const ticketDate = new Date(ticket.createdOn);
+
+                today.setHours(0, 0, 0, 0);
+
+                const ticketDate = parseTicketDate(ticket.createdOn);
+
+                if (!ticketDate) return false;
+
                 const days = Number(selectedDateRange.split(' ')[1]);
 
-                const differenceInDays =
-                    (today - ticketDate) / (1000 * 60 * 60 * 24);
+                const startDate = new Date(today);
+                startDate.setDate(today.getDate() - (days - 1));
 
-                return differenceInDays >= 0 && differenceInDays <= days;
+                return ticketDate >= startDate && ticketDate <= today;
             })();
 
         // const matchesDateRange = (() => {
