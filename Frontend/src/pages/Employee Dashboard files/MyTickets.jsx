@@ -48,13 +48,18 @@ function MyTickets() {
             count: employeeTickets.filter((ticket) => ticket.status === 'In Progress').length
         },
         {
-            label: 'Pending',
-            count: employeeTickets.filter((ticket) => ticket.status === 'Pending').length
+            label: 'On Hold',
+            count: employeeTickets.filter((ticket) => ticket.status === 'On Hold').length
         },
         {
-            label: 'Resolved',
-            count: employeeTickets.filter((ticket) => ticket.status === 'Resolved').length
+            label: 'Awaiting Confirmation',
+            count: employeeTickets.filter((ticket) => ticket.status === 'Awaiting Confirmation').length
+        },
+        {
+            label: 'Closed',
+            count: employeeTickets.filter((ticket) => ticket.status === 'Closed').length
         }
+
     ];
 
     const [activeTab, setActiveTab] = useState(
@@ -219,8 +224,7 @@ function MyTickets() {
                             <option value="All Categories">All Categories</option>
                             <option value="Hardware">Hardware</option>
                             <option value="Software">Software</option>
-                            <option value="Network">Network</option>
-                            <option value="Access">Access</option>
+                            <option value="Others">Others</option>
                         </select>
 
                         <select className="search-optn"
@@ -230,19 +234,20 @@ function MyTickets() {
                             <option value="All Priorities">All Priorities</option>
                             <option value="Low">Low</option>
                             <option value="Medium">Medium</option>
-                            <option value="High">High</option>
                             <option value="Critical">Critical</option>
                         </select>
 
-                        <select className="search-optn"
+                        {/* <select className="search-optn"
                             value={selectedStatus}
                             onChange={(e) => setSelectedStatus(e.target.value)}
                         >
                             <option value="All Statuses">All Statuses</option>
                             <option value="Open">Open</option>
                             <option value="In Progress">In Progress</option>
-                            <option value="Resolved">Resolved</option>
-                        </select>
+                            <option value="On Hold">On Hold</option>
+                            <option value="Awaiting Confirmation">Awaiting Confirmation</option>
+                            <option value="Closed">Closed</option>
+                        </select> */}
 
                         <select className="search-optn"
                             value={selectedDateRange}
