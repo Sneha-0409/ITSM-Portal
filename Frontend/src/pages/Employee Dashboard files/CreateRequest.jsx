@@ -1,6 +1,7 @@
 import './CreateRequest.css';
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAdminData } from '../../context/AdminDataContext.jsx';
 
 function CreateRequest() {
 
@@ -12,6 +13,11 @@ function CreateRequest() {
     const [attachment, setAttachment] = useState(null);
     const [attachmentUrl, setAttachmentUrl] = useState(null);
     const navigate = useNavigate();
+    const { createTicket } = useAdminData();
+
+    const currentUser = JSON.parse(
+        localStorage.getItem('currentUser') || 'null'
+    );
     const [formError, setFormError] = useState('');
     const [submissionSuccess, setSubmissionSuccess] = useState(false);
 
@@ -43,28 +49,59 @@ function CreateRequest() {
         }
     };
 
+
     const handleSubmit = (e) => {
         e.preventDefault();
 
         setFormError('');
         setSubmissionSuccess(false);
 
-        if (!category || !subject.trim() || !description.trim()) {
+        // Validate employee session.
+        if (!currentUser || currentUser.role !== 'Employee') {
+            setFormError('Please log in as an employee to submit a request.');
+            return;
+        }
+
+        // Validate required form fields.
+        if (
+            !category ||
+            !subject.trim() ||
+            !description.trim() ||
+            priority === 'Select'
+        ) {
             setFormError('Please fill in all the required fields.');
             return;
         }
 
-        // Display success message
+        // Create the ticket in shared context.
+        const newTicketId = createTicket({
+            requestType,
+            category,
+            subject: subject.trim(),
+            description: description.trim(),
+            priority,
+            employeeEid: currentUser.eid,
+            employeeName: currentUser.name,
+            employeeEmail: currentUser.email,
+            attachmentName: attachment?.name || null
+        });
+
+        if (!newTicketId) {
+            setFormError('Unable to submit your request. Please try again.');
+            return;
+        }
+
+        // Display success message.
         setSubmissionSuccess(true);
 
-        // Reset form fields
+        // Reset form fields.
         setRequestType('Incident');
         setCategory('');
         setSubject('');
         setDescription('');
-        setPriority('Medium');
+        setPriority('Select');
 
-        // Reset attachment
+        // Reset attachment.
         setAttachment(null);
         setAttachmentUrl(null);
 

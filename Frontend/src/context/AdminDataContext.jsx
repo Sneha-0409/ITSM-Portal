@@ -211,6 +211,59 @@ export function AdminDataProvider({ children }) {
             }));
     });
 
+
+    // Create a new ticket submitted by an employee.
+    const createTicket = (ticketData) => {
+        const now = new Date();
+        const timestamp = now.toISOString();
+
+        // Generate the next ticket ID using the highest existing ID.
+        const highestTicketNumber = tickets.reduce((highest, ticket) => {
+            const ticketNumber = Number(ticket.id.replace('INC-', ''));
+            return Math.max(highest, ticketNumber);
+        }, 1024);
+
+        const ticketNumber = highestTicketNumber + 1;
+        const ticketId = `INC-${ticketNumber}`;
+
+        const newActivity = createActivityEntry(
+            'Ticket Created',
+            'Ticket submitted by employee.',
+            timestamp
+        );
+
+        const newTicket = {
+            id: ticketId,
+            requestType: ticketData.requestType,
+            subject: ticketData.subject,
+            description: ticketData.description,
+            category: ticketData.category,
+            priority: ticketData.priority,
+
+            employeeEid: ticketData.employeeEid,
+            employeeName: ticketData.employeeName,
+            employeeEmail: ticketData.employeeEmail,
+
+            status: 'Open',
+            engineer: '',
+            assignedAt: null,
+
+            createdAt: timestamp,
+            createdOn: now.toLocaleDateString('en-GB'),
+
+            attachmentName: ticketData.attachmentName || null,
+
+            activity: [newActivity]
+        };
+
+        setTickets((previousTickets) => [
+            ...previousTickets,
+            newTicket
+        ]);
+
+        return ticketId;
+    };
+
     // Assign or reassign a ticket to an engineer.
     const assignTicket = (ticketId, engineerName) => {
         const ticket = tickets.find((item) => item.id === ticketId);
@@ -507,6 +560,7 @@ export function AdminDataProvider({ children }) {
                 setEngineers,
                 tickets,
                 setTickets,
+                createTicket,
                 assignmentHistory,
                 setAssignmentHistory,
                 assignTicket,

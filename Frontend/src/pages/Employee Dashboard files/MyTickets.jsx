@@ -28,23 +28,32 @@ function MyTickets() {
 
     const { tickets } = useAdminData();
 
+    const currentUser = JSON.parse(
+        localStorage.getItem('currentUser') || 'null'
+    );
+
+    // Show only tickets created by the logged-in employee.
+    const employeeTickets = tickets.filter(
+        (ticket) => ticket.employeeEid === currentUser?.eid
+    );
+
     const ticketTabs = [
-        { label: 'All Tickets', count: tickets.length },
+        { label: 'All Tickets', count: employeeTickets.length },
         {
             label: 'Open',
-            count: tickets.filter((ticket) => ticket.status === 'Open').length
+            count: employeeTickets.filter((ticket) => ticket.status === 'Open').length
         },
         {
             label: 'In Progress',
-            count: tickets.filter((ticket) => ticket.status === 'In Progress').length
+            count: employeeTickets.filter((ticket) => ticket.status === 'In Progress').length
         },
         {
             label: 'Pending',
-            count: tickets.filter((ticket) => ticket.status === 'Pending').length
+            count: employeeTickets.filter((ticket) => ticket.status === 'Pending').length
         },
         {
             label: 'Resolved',
-            count: tickets.filter((ticket) => ticket.status === 'Resolved').length
+            count: employeeTickets.filter((ticket) => ticket.status === 'Resolved').length
         }
     ];
 
@@ -64,7 +73,7 @@ function MyTickets() {
 
     const [currentPage, setCurrentPage] = useState(1);
 
-    const filteredTickets = tickets.filter((ticket) => {
+    const filteredTickets = employeeTickets.filter((ticket) => {
 
         const matchesTab =
             activeTab === 'All Tickets' ||

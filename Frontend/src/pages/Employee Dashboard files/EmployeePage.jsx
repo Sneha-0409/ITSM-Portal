@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './EmployeePage.css';
-import { tickets } from '../../data/tickets.js';
+import { useAdminData } from '../../context/AdminDataContext.jsx';
 
 import {
     Ticket,
@@ -23,21 +23,44 @@ function Employee() {
 
     const [selectedDate, setSelectedDate] = useState(new Date());
     const dateInputRef = useRef(null);
-    const navigate = useNavigate();
+    const { tickets } = useAdminData();
 
-    const totalTickets = tickets.length;
+    const currentUser = JSON.parse(
+        localStorage.getItem('currentUser') || 'null'
+    );
 
-    const inProgressTickets = tickets.filter(
+    const myTickets = tickets.filter(
+        (ticket) => ticket.employeeEid === currentUser?.eid
+    );
+
+    const myInProgressTickets = myTickets.filter(
         (ticket) => ticket.status === 'In Progress'
     ).length;
 
-    const pendingTickets = tickets.filter(
-        (ticket) => ticket.status === 'Pending'
+    const myPendingTickets = myTickets.filter(
+        (ticket) =>
+            ticket.status === 'Awaiting Confirmation' ||
+            ticket.status === 'Pending'
     ).length;
 
-    const resolvedTickets = tickets.filter(
-        (ticket) => ticket.status === 'Resolved'
+    const myResolvedTickets = myTickets.filter(
+        (ticket) =>
+            ticket.status === 'Closed' ||
+            ticket.status === 'Resolved'
     ).length;
+
+    const recentTickets = [...myTickets]
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .slice(0, 4);
+    const navigate = useNavigate();
+
+    const totalTickets = myTickets.length;
+
+    const inProgressTickets = myInProgressTickets;
+
+    const pendingTickets = myPendingTickets;
+
+    const resolvedTickets = myResolvedTickets;
 
     return (
         <main className="dashboard-content">
@@ -70,7 +93,7 @@ function Employee() {
             <div className="welcome-section">
                 <div className="dash-divider"></div>
                 <p className="welcome-msg">
-                    Welcome Back, Sneha!
+                    Welcome Back, {currentUser?.name || 'Employee'}!
                 </p>
             </div>
 
@@ -161,7 +184,7 @@ function Employee() {
 
                         <tbody>
 
-                            {tickets.map((ticket) => (
+                            {myTickets.map((ticket) => (
                                 <tr
                                     key={ticket.id}
                                     onClick={() => navigate(`/my-tickets/${ticket.id}`)}
