@@ -383,7 +383,7 @@
  }
 
  .welcome-msg {
-     font-size: 17px;
+     font-size: calc(17px * var(--font-scale));
      margin: 0;
      color: #172C49;
  }
@@ -427,14 +427,14 @@
 
  .summary-details h3 {
      margin: 0 0 5px;
-     font-size: 19px;
+     font-size: calc(19px * var(--font-scale));
      color: #172C49;
      font-weight: 600;
  }
 
  .summary-details p {
      margin: 0;
-     font-size: 25px;
+     font-size: calc(25px * var(--font-scale));
      font-weight: 700;
      color: #172C49;
  }
@@ -541,7 +541,7 @@
  }
 
  .heading-left h2 {
-     font-size: 23px;
+     font-size: calc(23px * var(--font-scale));
      font-weight: 700;
      color: #10213D;
      margin: 0;
@@ -567,7 +567,7 @@
      width: 100%;
      border-collapse: collapse;
      text-align: left;
-     font-size: 15px;
+     font-size: calc(15px * var(--font-scale));
      color: #172235;
  }
 
@@ -598,7 +598,7 @@
      text-align: center;
      padding: 6px 12px;
      border-radius: 20px;
-     font-size: 14px;
+     font-size: calc(14px * var(--font-scale));
      font-weight: 600;
      box-sizing: border-box;
  }
@@ -679,7 +679,7 @@
  }
 
  .quick-action span {
-     font-size: 14px;
+     font-size: calc(14px * var(--font-scale));
      font-weight: 700;
      line-height: 1.4;
      color: #142d4f;
@@ -687,7 +687,7 @@
 
  .quick-action p {
      margin: 0;
-     font-size: 12px;
+     font-size: calc(12px * var(--font-scale));
      line-height: 1.5;
      color: #64748b;
  }

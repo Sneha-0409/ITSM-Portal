@@ -1,7 +1,8 @@
 .employee-dashboard {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    width: 100%;
+    background-color: #F5F7FA;
+    --font-scale: 1;
 }
 
 .government-header {
@@ -43,13 +44,13 @@
 
 .brand-text h2 {
     margin: 2px 0;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale));
     color: #172C49;
 }
 
 .brand-text p {
     margin: 5px 0 0;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale));
     color: #58677A;
 }
 
@@ -182,7 +183,7 @@
 
 .portal-title {
     margin: 0;
-    font-size: 18px;
+    font-size: calc(18px * var(--font-scale));
     white-space: nowrap;
 }
 
@@ -282,7 +283,7 @@
 }
 
 .sidebar {
-    width: 232px;
+    width: 250px;
     flex-shrink: 0;
     background-color: #d0dced;
     border-right: 1px solid #DCE2EA;
@@ -304,17 +305,19 @@
     padding: 0 18px;
     text-decoration: none;
     color: #172235;
-    font-size: 18px;
+    font-size: calc(18px * var(--font-scale, 1));
     font-weight: 500;
     border-radius: 9px;
     box-sizing: border-box;
     transition: background-color 0.2s ease, color 0.2s ease;
-    white-space: nowrap;
 }
 
-.nav-link span {
-    white-space: nowrap;
-    flex-shrink: 0;
+.nav-link>span:not(.nav-icon) {
+    min-width: 0;
+    flex: 1;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
 .nav-icon {
@@ -351,7 +354,8 @@
     flex: 1;
     min-width: 0;
     padding: 10px 25px 25px;
-    font-size: 15px;
+    font-size: calc(15px * var(--font-scale));
+    /* zoom: var(--font-scale, 1); */
 }
 
 /* Footer */
@@ -414,4 +418,52 @@
         justify-content: center;
     }
 
+}
+
+/* Accessibility font scaling */
+.dashboard-content {
+    font-size: calc(15px * var(--font-scale, 1));
+}
+
+.dashboard-content button,
+.dashboard-content input,
+.dashboard-content select,
+.dashboard-content textarea {
+    font-size: inherit;
+}
+
+.dashboard-layout .nav-icon {
+    font-size: 23px;
+}
+
+/* High contrast mode */
+.employee-dashboard.high-contrast {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+.employee-dashboard.high-contrast .dashboard-layout,
+.employee-dashboard.high-contrast .dashboard-content,
+.employee-dashboard.high-contrast .sidebar {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+.employee-dashboard.high-contrast .nav-link {
+    color: #FFFFFF;
+}
+
+.employee-dashboard.high-contrast .nav-link.active {
+    background: #FFFF00;
+    color: #000000;
+}
+
+.employee-dashboard.high-contrast .sidebar-divider {
+    background: #FFFFFF;
+}
+
+.employee-dashboard.high-contrast .portal-footer {
+    background: #000000;
+    color: #FFFFFF;
+    border-top: 1px solid #FFFFFF;
 }

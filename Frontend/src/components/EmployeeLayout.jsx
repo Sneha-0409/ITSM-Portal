@@ -1,4 +1,5 @@
 import { Outlet, NavLink } from 'react-router-dom';
+import { useState } from 'react';
 import nclLogo from '../assets/nclLogo.png';
 import headerBg from '../assets/header.png';
 import './EmployeeLayout.css';
@@ -6,37 +7,162 @@ import {
     Headset, Plus
 } from 'lucide-react';
 
-function EmployeeLayout(){
+function EmployeeLayout() {
+
+    const [fontScale, setFontScale] = useState(() => {
+        return Number(localStorage.getItem('fontScale')) || 1;
+    });
+
+    const [highContrast, setHighContrast] = useState(() => {
+        return localStorage.getItem('highContrast') === 'true';
+    });
+
+    const [language, setLanguage] = useState(() => {
+        return localStorage.getItem('portalLanguage') || 'en';
+    });
+
+    // Change font size
+    const decreaseFont = () => {
+        const newSize = Math.max(0.7, fontScale - 0.15);
+        setFontScale(newSize);
+        localStorage.setItem('fontScale', newSize);
+    };
+
+    const resetFont = () => {
+        setFontScale(1);
+        localStorage.setItem('fontScale', 1);
+    };
+
+    const increaseFont = () => {
+        const newSize = Math.min(1.4, fontScale + 0.15);
+        setFontScale(newSize);
+        localStorage.setItem('fontScale', newSize);
+    };
+
+    // Toggle high contrast
+    const toggleContrast = () => {
+        const newValue = !highContrast;
+        setHighContrast(newValue);
+        localStorage.setItem('highContrast', newValue);
+    };
+
+    // Translation dictionary for shared layout
+    const translations = {
+        en: {
+            dashboard: 'Dashboard',
+            myTickets: 'My Tickets',
+            createRequest: 'Create Request',
+            myAssets: 'My Assets',
+            knowledgeBase: 'Knowledge Base',
+            announcements: 'Announcements',
+            helpSupport: 'Help & Support',
+            portalTitle: 'IT Service Management System',
+            itSupport: 'IT Support:',
+            terms: 'Terms & Conditions'
+        },
+        hi: {
+            dashboard: 'डैशबोर्ड',
+            myTickets: 'मेरे टिकट',
+            createRequest: 'अनुरोध बनाएँ',
+            myAssets: 'मेरी संपत्तियाँ',
+            knowledgeBase: 'ज्ञान केंद्र',
+            announcements: 'घोषणाएँ',
+            helpSupport: 'सहायता और समर्थन',
+            portalTitle: 'आईटी सेवा प्रबंधन प्रणाली',
+            itSupport: 'आईटी सहायता:',
+            terms: 'नियम और शर्तें'
+        }
+    };
+
+    const t = (key) => translations[language][key] || key;
+
     return (
-        <div className="employee-dashboard">
-            
+        <div
+            className={`employee-dashboard ${highContrast ? 'high-contrast' : ''}`}
+            style={{
+                '--font-scale': fontScale
+            }}
+            lang={language === 'hi' ? 'hi' : 'en'}
+        >
+
             <header className="government-header"
-                            style={{ backgroundImage: `url(${headerBg})` }}>
-                            <div className="brand">
-                                <img src={nclLogo} alt="NCL Logo" />
-            
-                                <div className="brand-text">
-                                    <h2>नॉर्दर्न कोलफील्ड्स लिमिटेड</h2>
-                                    <h2>Northern Coalfields Limited</h2>
-                                    <p>A Subsidiary of Coal India Limited</p>
-                                </div>
-                            </div>
-            
-                            <div className="header-preferences">
-                                <div className="font-controls">
-                                    <button className="minus">A-</button>
-                                    <button className="normal">A</button>
-                                    <button className="plus">A+</button>
-                                    <button className="contrast-btn">◐</button>
-                                </div>
-            
-                                <div className="language-controls">
-                                    <button>हिन्दी</button>
-                                    <span>|</span>
-                                    <button>English</button>
-                                </div>
-                            </div>
-                        </header>
+                style={{ backgroundImage: `url(${headerBg})` }}>
+                <div className="brand">
+                    <img src={nclLogo} alt="NCL Logo" />
+
+                    <div className="brand-text">
+                        <h2>नॉर्दर्न कोलफील्ड्स लिमिटेड</h2>
+                        <h2>Northern Coalfields Limited</h2>
+                        <p>A Subsidiary of Coal India Limited</p>
+                    </div>
+                </div>
+
+                <div className="header-preferences">
+                    <div className="font-controls">
+
+                        <button
+                            className="minus"
+                            onClick={decreaseFont}
+                            title="Decrease font size"
+                        >
+                            A-
+                        </button>
+
+                        <button
+                            className="normal"
+                            onClick={resetFont}
+                            title="Reset font size"
+                        >
+                            A
+                        </button>
+
+                        <button
+                            className="plus"
+                            onClick={increaseFont}
+                            title="Increase font size"
+                        >
+                            A+
+                        </button>
+
+                        <button
+                            className="contrast-btn"
+                            onClick={toggleContrast}
+                            title="Toggle high contrast"
+                            aria-pressed={highContrast}
+                        >
+                            ◐
+                        </button>
+
+                    </div>
+
+                    <div className="language-controls">
+
+                        <button
+                            onClick={() => {
+                                setLanguage('hi');
+                                localStorage.setItem('portalLanguage', 'hi');
+                            }}
+                            className={language === 'hi' ? 'active-language' : ''}
+                        >
+                            हिन्दी
+                        </button>
+
+                        <span>|</span>
+
+                        <button
+                            onClick={() => {
+                                setLanguage('en');
+                                localStorage.setItem('portalLanguage', 'en');
+                            }}
+                            className={language === 'en' ? 'active-language' : ''}
+                        >
+                            English
+                        </button>
+
+                    </div>
+
+                </div>
+            </header>
 
             <header
                 className="portal-header">
@@ -48,7 +174,7 @@ function EmployeeLayout(){
 
                 <div className="portal-divider"></div>
 
-                <p className="portal-title">IT Service Management System
+                <p className="portal-title">{t('portalTitle')}
                 </p>
 
                 <div className="portal-actions">
@@ -84,32 +210,32 @@ function EmployeeLayout(){
 
                         <NavLink to="/employee" className="nav-link">
                             <span className="nav-icon">⌂</span>
-                            <span>Dashboard</span>
+                            <span>{t('dashboard')}</span>
                         </NavLink>
 
                         <NavLink to="/my-tickets" className="nav-link">
                             <span className="nav-icon">▱</span>
-                            <span>My Tickets</span>
+                            <span>{t('myTickets')}</span>
                         </NavLink>
 
                         <NavLink to="/create-request" className="nav-link">
-                            <Plus />
-                            <span>Create Request</span>
+                            <Plus className="nav-icon" />
+                            <span>{t('createRequest')}</span>
                         </NavLink>
 
                         <NavLink to="/my-assets" className="nav-link">
                             <span className="nav-icon">▱</span>
-                            <span>My Assets</span>
+                            <span>{t('myAssets')}</span>
                         </NavLink>
 
                         <NavLink to="/knowledge-base" className="nav-link">
                             <span className="nav-icon">◫</span>
-                            <span>Knowledge Base</span>
+                            <span>{t('knowledgeBase')}</span>
                         </NavLink>
 
                         <NavLink to="announcements" className="nav-link">
                             <span className="nav-icon">♧</span>
-                            <span>Announcements</span>
+                            <span>{t('announcements')}</span>
                         </NavLink>
 
                     </div>
@@ -118,7 +244,7 @@ function EmployeeLayout(){
 
                     <NavLink to="help-support" className="nav-link help-link">
                         <span className="nav-icon">♧</span>
-                        <span>Help &amp; Support</span>
+                        <span>{t('helpSupport')}</span>
                     </NavLink>
 
                 </nav>
@@ -133,7 +259,7 @@ function EmployeeLayout(){
 
                 <div className="footer-support">
                     <Headset size={19} />
-                    <span>IT Support: </span>
+                    <span>{t('itSupport')} </span>
                     <span>0120-1234567 </span>
                     <span className="footer-separator">| </span>
                     <span>itsupport@ncl.co.in </span>
@@ -146,7 +272,7 @@ function EmployeeLayout(){
                 </div>
 
                 <div className="footer-terms">
-                    <a href="#">Terms & Conditions</a>
+                    <a href="#">{t('terms')}</a>
                 </div>
 
             </footer>

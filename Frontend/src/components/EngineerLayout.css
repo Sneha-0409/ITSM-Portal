@@ -104,3 +104,45 @@
         white-space: nowrap;
     }
 }
+
+/* Accessibility font scaling */
+.employee-dashboard {
+    font-size: calc(16px * var(--font-scale, 1));
+}
+
+/* High contrast mode */
+.employee-dashboard.high-contrast {
+    background-color: #000000;
+    color: #FFFFFF;
+}
+
+.employee-dashboard.high-contrast .dashboard-content {
+    background-color: #000000;
+    color: #FFFFFF;
+}
+
+.employee-dashboard.high-contrast .sidebar {
+    background-color: #111111;
+    color: #FFFFFF;
+}
+
+.employee-dashboard.high-contrast .nav-link {
+    color: #FFFFFF;
+}
+
+.employee-dashboard.high-contrast .nav-link.active {
+    background-color: #FFFF00;
+    color: #000000;
+}
+
+.employee-dashboard.high-contrast .portal-footer {
+    background-color: #000000;
+    color: #FFFFFF;
+}
+
+/* Active language */
+.language-controls button.active-language {
+    background-color: #176B45;
+    color: #FFFFFF;
+    font-weight: 700;
+}
