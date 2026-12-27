@@ -6,7 +6,7 @@
 
 .engineer-eyebrow {
     color: #16845b;
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
     font-weight: 800;
     letter-spacing: 1.3px;
     margin: 0 0 8px;
@@ -22,13 +22,13 @@
 
 .engineer-page-heading h1 {
     color: #102b4e;
-    font-size: 25px;
+    font-size: calc(25px * var(--font-scale, 1));
     margin: 0 0 7px;
 }
 
 .engineer-page-heading p:not(.engineer-eyebrow) {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -40,15 +40,16 @@
     border-radius: 9px;
     background: #eaf3fc;
     color: #1768ad;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 .engineer-kb-count strong {
-    font-size: 18px;
+    font-size: calc(18px * var(--font-scale, 1));
 }
 
 .engineer-kb-count span {
     color: #64748b;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 .engineer-kb-search {
@@ -70,7 +71,7 @@
     background: transparent;
     padding: 15px 0;
     color: #334155;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
 }
 
 .engineer-kb-categories {
@@ -86,7 +87,7 @@
     color: #64748b;
     border-radius: 20px;
     padding: 8px 14px;
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
     cursor: pointer;
 }
 
@@ -105,13 +106,13 @@
 
 .engineer-kb-results-heading h2 {
     color: #102b4e;
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
     margin: 0;
 }
 
 .engineer-kb-results-heading span {
     color: #94a3b8;
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
 }
 
 .engineer-articles-grid {
@@ -142,7 +143,7 @@
 
 .engineer-article-top>span {
     color: #94a3b8;
-    font-size: 10px;
+    font-size: calc(10px * var(--font-scale, 1));
     font-weight: 700;
 }
 
@@ -162,19 +163,19 @@
     color: #16845b;
     border-radius: 20px;
     padding: 5px 9px;
-    font-size: 10px;
+    font-size: calc(10px * var(--font-scale, 1));
     font-weight: 700;
 }
 
 .engineer-article-card h3 {
     color: #203b59;
-    font-size: 15px;
+    font-size: calc(15px * var(--font-scale, 1));
     margin: 13px 0 8px;
 }
 
 .engineer-article-card>p {
     color: #64748b;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     line-height: 1.6;
     min-height: 38px;
     margin: 0 0 17px;
@@ -187,7 +188,7 @@
     border: 0;
     background: transparent;
     color: #1768ad;
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
     font-weight: 700;
     padding: 0;
     cursor: pointer;
@@ -204,11 +205,11 @@
 
 .engineer-kb-empty h3 {
     color: #334155;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
 }
 
 .engineer-kb-empty p {
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 .engineer-modal-overlay {
@@ -242,13 +243,13 @@
 
 .engineer-modal-header p {
     color: #94a3b8;
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
     margin: 0 0 7px;
 }
 
 .engineer-modal-header h2 {
     color: #102b4e;
-    font-size: 17px;
+    font-size: calc(17px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -267,14 +268,14 @@
 
 .engineer-kb-summary {
     color: #64748b;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     line-height: 1.6;
     margin: 0 0 22px;
 }
 
 .engineer-modal-body>h3 {
     color: #203b59;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin: 0 0 13px;
 }
 
@@ -285,7 +286,7 @@
 
 .engineer-kb-steps li {
     color: #475569;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     line-height: 1.6;
     padding: 0 0 11px 5px;
 }
@@ -300,19 +301,19 @@
 
 .engineer-kb-contact strong {
     color: #203b59;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 .engineer-kb-contact p {
     color: #1768ad;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     margin: 7px 0;
 }
 
 .engineer-kb-contact small {
     display: block;
     color: #94a3b8;
-    font-size: 10px;
+    font-size: calc(10px * var(--font-scale, 1));
     line-height: 1.5;
 }
 
@@ -329,7 +330,7 @@
     color: #fff;
     border-radius: 7px;
     padding: 9px 17px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     cursor: pointer;
 }
 
@@ -344,7 +345,7 @@
     }
 
     .engineer-page-heading h1 {
-        font-size: 21px;
+        font-size: calc(21px * var(--font-scale, 1));
     }
 
     .engineer-articles-grid {

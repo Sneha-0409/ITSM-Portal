@@ -6,7 +6,7 @@
 
 .engineer-eyebrow {
     color: #16845b;
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
     font-weight: 800;
     letter-spacing: 1.3px;
     margin: 0 0 8px;
@@ -22,13 +22,13 @@
 
 .engineer-page-heading h1 {
     color: #102b4e;
-    font-size: 25px;
+    font-size: calc(25px * var(--font-scale, 1));
     margin: 0 0 7px;
 }
 
 .engineer-page-heading p:not(.engineer-eyebrow) {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -40,15 +40,16 @@
     color: #1768ad;
     padding: 12px 15px;
     border-radius: 9px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 .engineer-heading-count strong {
-    font-size: 18px;
+    font-size: calc(18px * var(--font-scale, 1));
 }
 
 .engineer-heading-count span {
     color: #64748b;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 .engineer-history-info {
@@ -64,7 +65,7 @@
 }
 
 .engineer-history-info p {
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
     line-height: 1.5;
     margin: 0;
 }
@@ -93,7 +94,7 @@
     outline: none;
     padding: 11px 0;
     color: #334155;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     background: transparent;
 }
 
@@ -103,7 +104,7 @@
     background: #fff;
     color: #475569;
     padding: 0 13px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     outline: none;
 }
 
@@ -123,19 +124,19 @@
 
 .engineer-history-panel-heading h2 {
     color: #102b4e;
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
     margin: 0 0 5px;
 }
 
 .engineer-history-panel-heading p {
     color: #94a3b8;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     margin: 0;
 }
 
 .engineer-history-panel-heading>span {
     color: #94a3b8;
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
 }
 
 .engineer-history-table-wrap {
@@ -153,7 +154,7 @@
     background: #f8fafc;
     color: #8492a6;
     padding: 13px 11px;
-    font-size: 10px;
+    font-size: calc(10px * var(--font-scale, 1));
     text-transform: uppercase;
     letter-spacing: .4px;
 }
@@ -162,7 +163,7 @@
     padding: 15px 11px;
     border-bottom: 1px solid #eef2f6;
     color: #475569;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 .engineer-history-ticket-id {
@@ -176,7 +177,7 @@
     border-radius: 20px;
     background: #e0f2fe;
     color: #0369a1;
-    font-size: 10px;
+    font-size: calc(10px * var(--font-scale, 1));
     font-weight: 700;
 }
 
@@ -203,12 +204,12 @@
 
 .engineer-history-empty h3 {
     color: #334155;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     margin: 10px 0 6px;
 }
 
 .engineer-history-empty p {
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -223,7 +224,7 @@
     }
 
     .engineer-page-heading h1 {
-        font-size: 21px;
+        font-size: calc(21px * var(--font-scale, 1));
     }
 
     .engineer-history-filters {

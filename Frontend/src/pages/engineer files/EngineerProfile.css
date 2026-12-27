@@ -6,7 +6,7 @@
 
 .engineer-eyebrow {
     color: #16845b;
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
     font-weight: 800;
     letter-spacing: 1.3px;
     margin: 0 0 8px;
@@ -18,13 +18,13 @@
 
 .engineer-page-heading h1 {
     color: #102b4e;
-    font-size: 25px;
+    font-size: calc(25px * var(--font-scale, 1));
     margin: 0 0 7px;
 }
 
 .engineer-page-heading p:not(.engineer-eyebrow) {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -56,12 +56,12 @@
 }
 
 .engineer-profile-banner h2 {
-    font-size: 20px;
+    font-size: calc(20px * var(--font-scale, 1));
     margin: 0 0 5px;
 }
 
 .engineer-profile-banner p {
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     color: #dbeafe;
     margin: 0 0 9px;
 }
@@ -72,7 +72,7 @@
     border-radius: 20px;
     background: rgba(255, 255, 255, .15);
     color: #fff;
-    font-size: 10px;
+    font-size: calc(10px * var(--font-scale, 1));
 }
 
 .engineer-profile-content {
@@ -90,7 +90,7 @@
 
 .engineer-profile-section-title h3 {
     color: #102b4e;
-    font-size: 15px;
+    font-size: calc(15px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -115,12 +115,12 @@
 
 .engineer-profile-info-item span {
     color: #94a3b8;
-    font-size: 10px;
+    font-size: calc(10px * var(--font-scale, 1));
 }
 
 .engineer-profile-info-item strong {
     color: #334155;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
     overflow-wrap: anywhere;
 }
@@ -165,19 +165,19 @@
 
 .engineer-availability-current strong {
     color: #243b53;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
 }
 
 .engineer-availability-current p {
     color: #94a3b8;
-    font-size: 10px;
+    font-size: calc(10px * var(--font-scale, 1));
     margin: 5px 0 0;
 }
 
 .engineer-availability-card label {
     display: block;
     color: #64748b;
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
     font-weight: 600;
     margin-bottom: 8px;
 }
@@ -189,13 +189,13 @@
     border-radius: 7px;
     background: #fff;
     color: #334155;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     outline: none;
 }
 
 .engineer-profile-note {
     color: #94a3b8;
-    font-size: 10px;
+    font-size: calc(10px * var(--font-scale, 1));
     line-height: 1.5;
     margin: 12px 0 0;
 }
@@ -218,7 +218,7 @@
     align-items: center;
     gap: 9px;
     color: #64748b;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 .engineer-summary-row span svg {
@@ -227,7 +227,7 @@
 
 .engineer-summary-row strong {
     color: #102b4e;
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
 }
 
 .engineer-profile-not-found {
@@ -241,11 +241,11 @@
 
 .engineer-profile-not-found h2 {
     color: #243b53;
-    font-size: 17px;
+    font-size: calc(17px * var(--font-scale, 1));
 }
 
 .engineer-profile-not-found p {
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 @media (max-width: 750px) {
@@ -254,7 +254,7 @@
     }
 
     .engineer-page-heading h1 {
-        font-size: 21px;
+        font-size: calc(21px * var(--font-scale, 1));
     }
 
     .engineer-profile-info-grid,
@@ -274,7 +274,7 @@
     }
 
     .engineer-profile-banner h2 {
-        font-size: 17px;
+        font-size: calc(17px * var(--font-scale, 1));
     }
 
     .engineer-profile-content {

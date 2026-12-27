@@ -1,4 +1,8 @@
+/* Main Engineer Dashboard */
+
 .engineer-dashboard {
+    --font-scale: 1;
+
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -36,7 +40,7 @@
     color: #172b4d;
     text-decoration: none;
     border-radius: 10px;
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
     font-weight: 600;
     transition: 0.2s ease;
 }
@@ -50,11 +54,31 @@
     color: #ffffff;
 }
 
+/* Sidebar Text and Icons */
+
+.engineer-nav-link>span {
+    min-width: 0;
+    flex: 1;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    line-height: 1.25;
+}
+
+.engineer-nav-link>svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+/* Engineer Page Content */
+
 .engineer-content {
     flex: 1;
     min-width: 0;
     padding: 25px 27px;
     background: #f5f7fa;
+    font-size: calc(16px * var(--font-scale, 1));
 }
 
 /* Engineer Profile in Header */
@@ -63,6 +87,45 @@
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+/* High Contrast Mode */
+
+.engineer-dashboard.high-contrast {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.engineer-dashboard.high-contrast .engineer-content {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.engineer-dashboard.high-contrast .engineer-sidebar {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.engineer-dashboard.high-contrast .engineer-nav-link {
+    color: #ffffff;
+}
+
+.engineer-dashboard.high-contrast .engineer-nav-link:hover {
+    background-color: #333333;
+}
+
+.engineer-dashboard.high-contrast .engineer-nav-link.active {
+    background-color: #ffff00;
+    color: #000000;
+}
+
+.engineer-dashboard.high-contrast .portal-footer {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.engineer-dashboard.high-contrast .portal-footer a {
+    color: #ffff00;
 }
 
 /* Responsive Design */
@@ -79,7 +142,7 @@
     }
 
     .engineer-nav-link {
-        font-size: 14px;
+        font-size: calc(14px * var(--font-scale, 1));
         gap: 9px;
     }
 }
@@ -103,46 +166,4 @@
     .engineer-nav-link {
         white-space: nowrap;
     }
-}
-
-/* Accessibility font scaling */
-.employee-dashboard {
-    font-size: calc(16px * var(--font-scale, 1));
-}
-
-/* High contrast mode */
-.employee-dashboard.high-contrast {
-    background-color: #000000;
-    color: #FFFFFF;
-}
-
-.employee-dashboard.high-contrast .dashboard-content {
-    background-color: #000000;
-    color: #FFFFFF;
-}
-
-.employee-dashboard.high-contrast .sidebar {
-    background-color: #111111;
-    color: #FFFFFF;
-}
-
-.employee-dashboard.high-contrast .nav-link {
-    color: #FFFFFF;
-}
-
-.employee-dashboard.high-contrast .nav-link.active {
-    background-color: #FFFF00;
-    color: #000000;
-}
-
-.employee-dashboard.high-contrast .portal-footer {
-    background-color: #000000;
-    color: #FFFFFF;
-}
-
-/* Active language */
-.language-controls button.active-language {
-    background-color: #176B45;
-    color: #FFFFFF;
-    font-weight: 700;
 }
