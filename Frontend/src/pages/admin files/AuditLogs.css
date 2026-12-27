@@ -4,13 +4,13 @@
 
 .admin-audit-logs-header h1 {
     color: #17365d;
-    font-size: 26px;
+    font-size: calc(26px * var(--font-scale, 1));
     margin-bottom: 5px;
 }
 
 .admin-audit-logs-header p {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin-top: 0;
 }
 
@@ -31,13 +31,13 @@
 
 .audit-summary-card p {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin: 0 0 10px;
 }
 
 .audit-summary-card h2 {
     color: #17365d;
-    font-size: 25px;
+    font-size: calc(25px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -55,13 +55,13 @@
 
 .audit-logs-section-header h2 {
     color: #17365d;
-    font-size: 19px;
+    font-size: calc(19px * var(--font-scale, 1));
     margin: 0 0 5px;
 }
 
 .audit-logs-section-header p {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -74,7 +74,7 @@
     width: 100%;
     border-collapse: collapse;
     text-align: left;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
 }
 
 .audit-logs-table th {
@@ -99,7 +99,7 @@
     display: inline-block;
     padding: 5px 9px;
     border-radius: 5px;
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
     font-weight: 600;
 }
 
@@ -132,7 +132,7 @@
     border-radius: 7px;
     background: #ffffff;
     color: #334155;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     outline: none;
 }
 

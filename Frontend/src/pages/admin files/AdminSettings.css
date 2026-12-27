@@ -4,13 +4,13 @@
 
 .admin-settings-header h1 {
     color: #17365d;
-    font-size: 26px;
+    font-size: calc(26px * var(--font-scale, 1));
     margin-bottom: 5px;
 }
 
 .admin-settings-header p {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin-top: 0;
 }
 
@@ -28,13 +28,13 @@
 
 .settings-section-header h2 {
     color: #17365d;
-    font-size: 19px;
+    font-size: calc(19px * var(--font-scale, 1));
     margin: 0 0 6px;
 }
 
 .settings-section-header p {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -52,7 +52,7 @@
 
 .settings-field label {
     color: #334155;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     font-weight: 600;
 }
 
@@ -60,7 +60,7 @@
     padding: 11px 12px;
     border: 1px solid #dce2ea;
     border-radius: 7px;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     outline: none;
 }
 
@@ -80,7 +80,7 @@
     border: none;
     padding: 10px 18px;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     font-weight: 600;
     cursor: pointer;
 }
@@ -109,13 +109,13 @@
 
 .notification-setting h3 {
     color: #334155;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     margin: 0 0 5px;
 }
 
 .notification-setting p {
     color: #64748b;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -132,7 +132,7 @@
     padding: 11px 12px;
     border: 1px solid #dce2ea;
     border-radius: 7px;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     outline: none;
     background: #ffffff;
 }

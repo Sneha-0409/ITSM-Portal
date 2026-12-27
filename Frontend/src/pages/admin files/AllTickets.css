@@ -1,3 +1,7 @@
+/* ================================
+   All Tickets Page
+================================ */
+
 .admin-all-tickets-page {
     width: 100%;
     padding: 8px 28px 25px;
@@ -5,16 +9,20 @@
 }
 
 .admin-all-tickets-page h1 {
-    font-size: 30px;
+    font-size: calc(30px * var(--font-scale, 1));
     color: #102D50;
     margin: 0 0 8px;
 }
 
 .admin-all-tickets-page>p {
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     color: #64748b;
     margin: 0 0 25px;
 }
+
+/* ================================
+   Ticket Statistics
+================================ */
 
 .all-tickets-stats {
     display: grid;
@@ -45,16 +53,18 @@
 }
 
 .all-tickets-stat-card p {
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     color: #64748b;
     margin: 0 0 6px;
 }
 
 .all-tickets-stat-card h2 {
-    font-size: 23px;
+    font-size: calc(23px * var(--font-scale, 1));
     color: #102D50;
     margin: 0;
 }
+
+/* Statistics Colours */
 
 .total {
     background: #e8f3eb;
@@ -76,13 +86,56 @@
     color: #15803d;
 }
 
+/* ================================
+   Status Labels
+================================ */
+
 .status-on-hold {
     background: #f3e8ff;
     color: #9215a5;
     padding: 5px 10px;
     border-radius: 6px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
 }
+
+.status-reopened {
+    background: #fff7ed;
+    color: #c2410c;
+    font-size: calc(12px * var(--font-scale, 1));
+}
+
+.status-awaiting-confirmation {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: calc(12px * var(--font-scale, 1));
+}
+
+.status-closed {
+    background: #e5e7eb;
+    color: #4b5563;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: calc(12px * var(--font-scale, 1));
+    font-weight: 600;
+    display: inline-block;
+    line-height: 1.4;
+}
+
+.pending {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: calc(12px * var(--font-scale, 1));
+    font-weight: 600;
+    display: inline-block;
+    line-height: 1.4;
+}
+
+/* ================================
+   Responsive Statistics
+================================ */
 
 @media (max-width: 1100px) {
     .all-tickets-stats {
@@ -95,6 +148,10 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ================================
+   Search and Filters
+================================ */
 
 .all-tickets-filters {
     display: flex;
@@ -121,7 +178,7 @@
     border-radius: 6px;
     background: #ffffff;
     color: #334155;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     outline: none;
 }
 
@@ -135,6 +192,8 @@
     width: 175px;
     cursor: pointer;
 }
+
+/* Responsive Filters */
 
 @media (max-width: 850px) {
     .all-tickets-filters {
@@ -150,6 +209,10 @@
         min-width: 140px;
     }
 }
+
+/* ================================
+   All Tickets Table Card
+================================ */
 
 .admin-all-tickets-table-card {
     background: #ffffff;
@@ -167,15 +230,19 @@
 }
 
 .all-tickets-table-header h2 {
-    font-size: 19px;
+    font-size: calc(19px * var(--font-scale, 1));
     color: #102D50;
     margin: 0;
 }
 
 .all-tickets-table-header span {
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     color: #64748b;
 }
+
+/* ================================
+   Tickets Table
+================================ */
 
 .all-tickets-table-container {
     width: 100%;
@@ -191,7 +258,7 @@
 .all-tickets-table th {
     background: #f1f5f9;
     color: #475569;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     font-weight: 600;
     padding: 14px 12px;
     white-space: nowrap;
@@ -201,8 +268,9 @@
     padding: 15px 12px;
     border-bottom: 1px solid #e2e8f0;
     color: #334155;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     white-space: nowrap;
+    vertical-align: middle;
 }
 
 .all-tickets-table tbody tr:last-child td {
@@ -213,13 +281,18 @@
     background: #f8fafc;
 }
 
+.all-tickets-table th,
+.all-tickets-table td {
+    white-space: nowrap;
+}
+
 .ticket-view-btn {
     background: #176B35;
     color: #ffffff;
     border: none;
     padding: 7px 13px;
     border-radius: 5px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     cursor: pointer;
 }
 
@@ -232,6 +305,10 @@
     padding: 30px !important;
     color: #64748b !important;
 }
+
+/* ================================
+   Ticket Details Modal
+================================ */
 
 .ticket-details-overlay {
     position: fixed;
@@ -260,9 +337,14 @@
     color: #102D50;
 }
 
+.ticket-details-header h2 {
+    font-size: calc(20px * var(--font-scale, 1));
+}
+
 .ticket-details-panel p {
     margin: 14px 0;
     color: #334155;
+    font-size: calc(14px * var(--font-scale, 1));
 }
 
 .close-details-btn {
@@ -273,6 +355,10 @@
     color: #64748b;
 }
 
+/* ================================
+   Assign Engineer Section
+================================ */
+
 .assign-engineer-section {
     margin-top: 22px;
 }
@@ -282,6 +368,7 @@
     margin-bottom: 9px;
     font-weight: 600;
     color: #102D50;
+    font-size: calc(14px * var(--font-scale, 1));
 }
 
 .assign-engineer-section select {
@@ -289,7 +376,7 @@
     padding: 11px 12px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     color: #334155;
     background: #fff;
     outline: none;
@@ -307,7 +394,7 @@
     color: #FFFFFF;
     border: none;
     border-radius: 6px;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s ease;
@@ -321,43 +408,4 @@
     background-color: #A0A0A0;
     cursor: not-allowed;
     opacity: 0.7;
-}
-
-.all-tickets-table th,
-.all-tickets-table td {
-    white-space: nowrap;
-}
-
-.all-tickets-table td {
-    vertical-align: middle;
-}
-
-.status-reopened {
-    background: #fff7ed;
-    color: #c2410c;
-}
-
-.status-awaiting-confirmation {
-    background: #eff6ff;
-    color: #1d4ed8;
-}
-
-.status-closed {
-    background: #e5e7eb;
-    color: #4b5563;
-    padding: 3px 10px;
-    border-radius: 6px;
-    font-weight: 600;
-    display: inline-block;
-    line-height: 1.4;
-}
-
-.pending {
-    background: #eff6ff;
-    color: #1d4ed8;
-    padding: 3px 10px;
-    border-radius: 6px;
-    font-weight: 600;
-    display: inline-block;
-    line-height: 1.4;
 }

@@ -1,3 +1,7 @@
+/* ================================
+   Technical Engineers Page
+================================ */
+
 .admin-engineers-page {
     padding: 10px 0 25px;
     width: 100%;
@@ -9,15 +13,19 @@
 
 .engineers-heading h1 {
     color: #102d50;
-    font-size: 26px;
+    font-size: calc(26px * var(--font-scale, 1));
     margin: 0 0 7px;
 }
 
 .engineers-heading p {
     color: #64748b;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     margin: 0;
 }
+
+/* ================================
+   Engineer Statistics
+================================ */
 
 .engineers-stats {
     display: grid;
@@ -74,15 +82,17 @@
 
 .engineer-stat-card p {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin: 0 0 6px;
 }
 
 .engineer-stat-card h2 {
     color: #102d50;
-    font-size: 25px;
+    font-size: calc(25px * var(--font-scale, 1));
     margin: 0;
 }
+
+/* Responsive Statistics */
 
 @media (max-width: 1000px) {
     .engineers-stats {
@@ -95,6 +105,10 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ================================
+   Search and Filters
+================================ */
 
 .engineers-filters {
     display: grid;
@@ -123,7 +137,7 @@
     border: none;
     outline: none;
     padding: 12px 0;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     color: #102d50;
     background: transparent;
 }
@@ -135,7 +149,7 @@
     border-radius: 7px;
     color: #334155;
     background: #ffffff;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     cursor: pointer;
 }
 
@@ -144,6 +158,10 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ================================
+   Engineers Table
+================================ */
 
 .engineers-table-card {
     background: #ffffff;
@@ -162,13 +180,13 @@
 
 .engineers-table-header h2 {
     color: #102d50;
-    font-size: 19px;
+    font-size: calc(19px * var(--font-scale, 1));
     margin: 0;
 }
 
 .engineers-table-header span {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
 }
 
 .engineers-table-wrapper {
@@ -187,7 +205,7 @@
     color: #344b67;
     padding: 15px 13px;
     text-align: left;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     font-weight: 600;
     white-space: nowrap;
 }
@@ -196,7 +214,7 @@
     padding: 17px 13px;
     border-bottom: 1px solid #edf0f4;
     color: #334155;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     white-space: nowrap;
 }
 
@@ -209,11 +227,15 @@
     font-weight: 600;
 }
 
+/* ================================
+   Availability Badges
+================================ */
+
 .availability-badge {
     display: inline-block;
     padding: 6px 11px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
 }
 
@@ -227,6 +249,10 @@
     color: #c05621;
 }
 
+/* ================================
+   View Engineer Button
+================================ */
+
 .view-engineer-btn {
     background: #eaf1f9;
     color: #102d50;
@@ -234,7 +260,7 @@
     padding: 7px 15px;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
 }
 
@@ -248,6 +274,10 @@
     padding: 30px !important;
     color: #64748b !important;
 }
+
+/* ================================
+   Engineer Details Modal
+================================ */
 
 .engineer-modal-overlay {
     position: fixed;
@@ -278,13 +308,13 @@
 
 .engineer-modal-header h2 {
     color: #102d50;
-    font-size: 21px;
+    font-size: calc(21px * var(--font-scale, 1));
     margin: 0 0 6px;
 }
 
 .engineer-modal-header p {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -310,12 +340,12 @@
 
 .engineer-modal-details span {
     color: #64748b;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 .engineer-modal-details strong {
     color: #102d50;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     overflow-wrap: anywhere;
 }
 
@@ -324,6 +354,10 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ================================
+   Engineer Availability Controls
+================================ */
 
 .engineer-availability-control {
     display: flex;
@@ -337,7 +371,7 @@
     padding: 10px 16px;
     border-radius: 6px;
     color: #ffffff;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     font-weight: 600;
     cursor: pointer;
 }
@@ -358,7 +392,9 @@
     background: #12572b;
 }
 
-/* Engineer Ticket Assignment History */
+/* ================================
+   Engineer Ticket Assignment History
+================================ */
 
 .engineer-ticket-history {
     margin-top: 25px;
@@ -374,13 +410,13 @@
 }
 
 .engineer-history-header h3 {
-    font-size: 18px;
+    font-size: calc(18px * var(--font-scale, 1));
     color: #17365d;
     margin: 0;
 }
 
 .engineer-history-header span {
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     color: #64748b;
 }
 
@@ -393,7 +429,7 @@
     width: 100%;
     min-width: 1050px;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     text-align: left;
 }
 
@@ -402,12 +438,14 @@
     color: #344b68;
     padding: 12px;
     white-space: nowrap;
+    font-size: calc(13px * var(--font-scale, 1));
 }
 
 .engineer-history-table td {
     padding: 13px 12px;
     border-bottom: 1px solid #edf0f4;
     color: #34445c;
+    font-size: calc(13px * var(--font-scale, 1));
 }
 
 .engineer-history-table tbody tr:hover {

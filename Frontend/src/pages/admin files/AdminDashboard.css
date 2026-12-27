@@ -1,10 +1,17 @@
+/* ================================
+   Admin Dashboard Page
+================================ */
+
 .admin-dashboard-page {
     width: 100%;
     min-height: 100%;
     padding: 8px 28px 25px;
     box-sizing: border-box;
-    /* background: #f5f7fa; */
 }
+
+/* ================================
+   Welcome Section
+================================ */
 
 .admin-welcome-section {
     display: flex;
@@ -14,7 +21,7 @@
 }
 
 .admin-welcome-text h1 {
-    font-size: 30px;
+    font-size: calc(30px * var(--font-scale, 1));
     color: #102D50;
     margin: 0 0 12px;
     font-weight: 700;
@@ -31,11 +38,12 @@
     height: 25px;
     background: #55B985;
     border-radius: 4px;
+    flex-shrink: 0;
 }
 
 .admin-subtitle p {
     color: #263B55;
-    font-size: 15px;
+    font-size: calc(15px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -48,7 +56,7 @@
     border-radius: 10px;
     padding: 10px 14px;
     color: #102D50;
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
     width: 196px;
     height: 44px;
     box-sizing: border-box;
@@ -62,7 +70,7 @@
     background: transparent;
     color: #102D50;
     font-family: inherit;
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
     cursor: pointer;
     width: 125px;
     padding: 0;
@@ -73,7 +81,9 @@
     -webkit-appearance: none;
 }
 
-/* KPI Cards */
+/* ================================
+   KPI Cards
+================================ */
 
 .admin-stats-grid {
     display: grid;
@@ -112,25 +122,27 @@
 }
 
 .admin-stat-content h3 {
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
     color: #102D50;
     margin: 0 0 5px;
     font-weight: 700;
 }
 
 .admin-stat-content h2 {
-    font-size: 27px;
+    font-size: calc(27px * var(--font-scale, 1));
     color: #102D50;
     margin: 0 0 4px;
 }
 
 .admin-stat-content p {
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     color: #64748b;
     margin: 0;
 }
 
-/* Individual card colours */
+/* ================================
+   Individual Card Colours
+================================ */
 
 .total-tickets {
     border-left-color: #16a34a;
@@ -164,6 +176,10 @@
     color: #9215a5;
 }
 
+/* ================================
+   Recent Tickets Section
+================================ */
+
 .admin-recent-tickets {
     background: #ffffff;
     padding: 22px;
@@ -180,7 +196,7 @@
 }
 
 .admin-section-header h2 {
-    font-size: 19px;
+    font-size: calc(19px * var(--font-scale, 1));
     color: #102D50;
     margin: 0;
 }
@@ -192,8 +208,12 @@
     padding: 9px 16px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
 }
+
+/* ================================
+   Tickets Table
+================================ */
 
 .admin-table-container {
     width: 100%;
@@ -209,7 +229,7 @@
 .admin-tickets-table th {
     background: #f1f5f9;
     color: #475569;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     font-weight: 600;
     padding: 13px;
 }
@@ -218,14 +238,16 @@
     padding: 15px 13px;
     border-bottom: 1px solid #e2e8f0;
     color: #334155;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
 }
 
 .admin-tickets-table tr:last-child td {
     border-bottom: none;
 }
 
-/* Priority labels */
+/* ================================
+   Priority and Status Labels
+================================ */
 
 .priority-high,
 .priority-medium,
@@ -235,7 +257,7 @@
 .status-progress {
     padding: 5px 9px;
     border-radius: 5px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
     white-space: nowrap;
 }
@@ -255,7 +277,7 @@
     color: #b91c1c;
 }
 
-/* Status labels */
+/* Status Labels */
 
 .status-open {
     background: #dbeafe;
@@ -272,9 +294,18 @@
     color: #a16207;
 }
 
-/* Main two-column dashboard layout */
+.status-on-hold {
+    background: #f3e8ff;
+    color: #9215a5;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: calc(12px * var(--font-scale, 1));
+    font-weight: 600;
+}
 
-/* Main two-column dashboard layout */
+/* ================================
+   Main Two-Column Dashboard Layout
+================================ */
 
 .admin-main-grid {
     display: grid;
@@ -318,18 +349,14 @@
     align-items: center;
     min-height: 130px;
     color: #64748b;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     background: #f8fafc;
     border-radius: 8px;
 }
 
-@media (max-width: 1050px) {
-    .admin-main-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Ticket Status Overview */
+/* ================================
+   Ticket Status Overview
+================================ */
 
 .admin-status-overview {
     background: #ffffff;
@@ -355,18 +382,18 @@
     margin-top: 25px;
 }
 
-/* Donut chart */
+/* ================================
+   Donut Chart
+================================ */
 
 .admin-donut-chart {
     width: 160px;
     height: 160px;
     border-radius: 50%;
-
     background: conic-gradient(#16a34a 0deg 150deg,
             #2680dc 150deg 210deg,
             #eab308 210deg 300deg,
             #9215a5 300deg 360deg);
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -378,7 +405,6 @@
     height: 105px;
     background: #ffffff;
     border-radius: 50%;
-
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -387,19 +413,21 @@
 }
 
 .admin-donut-hole h2 {
-    font-size: 27px;
+    font-size: calc(27px * var(--font-scale, 1));
     color: #102D50;
     margin: 0 0 3px;
 }
 
 .admin-donut-hole p {
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     color: #102D50;
     margin: 0;
     line-height: 1.4;
 }
 
-/* Chart Legend */
+/* ================================
+   Chart Legend
+================================ */
 
 .admin-chart-legend {
     display: flex;
@@ -413,7 +441,7 @@
     grid-template-columns: 14px 1fr auto;
     align-items: center;
     gap: 9px;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     color: #334155;
 }
 
@@ -441,8 +469,12 @@
 
 .legend-item strong {
     color: #102D50;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
+
+/* ================================
+   SLA Overview
+================================ */
 
 .admin-sla-overview {
     background: #ffffff;
@@ -495,14 +527,14 @@
 
 .sla-within h2,
 .sla-breach h2 {
-    font-size: 27px;
+    font-size: calc(27px * var(--font-scale, 1));
     color: #102D50;
     margin: 0 0 4px;
 }
 
 .sla-within p,
 .sla-breach p {
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     color: #102D50;
     margin: 0;
     font-weight: 600;
@@ -512,6 +544,10 @@
     padding-right: 25px;
     border-right: 2px solid #cbded1;
 }
+
+/* ================================
+   Responsive Layout
+================================ */
 
 @media (max-width: 1050px) {
     .admin-main-grid {
@@ -527,12 +563,14 @@
     .admin-chart-legend {
         width: 100%;
     }
-}
 
-.status-on-hold {
-    background: #f3e8ff;
-    color: #9215a5;
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-weight: 600;
+    .admin-welcome-section {
+        align-items: flex-start;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }

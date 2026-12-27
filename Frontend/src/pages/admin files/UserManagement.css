@@ -1,3 +1,7 @@
+/* ================================
+   User Management Page
+================================ */
+
 .admin-user-management-page {
     width: 100%;
     padding: 10px 0 25px;
@@ -11,16 +15,18 @@
 .user-management-heading h1 {
     margin: 0;
     color: #102D50;
-    font-size: 30px;
+    font-size: calc(30px * var(--font-scale, 1));
 }
 
 .user-management-heading p {
     margin: 8px 0 0;
     color: #64748b;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
 }
 
-/* User Management Summary Cards */
+/* ================================
+   User Management Summary Cards
+================================ */
 
 .user-management-stats {
     display: grid;
@@ -74,14 +80,16 @@
 .user-stat-info p {
     margin: 0 0 5px;
     color: #64748B;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
 }
 
 .user-stat-info h2 {
     margin: 0;
     color: #102D50;
-    font-size: 25px;
+    font-size: calc(25px * var(--font-scale, 1));
 }
+
+/* Responsive Summary Cards */
 
 @media (max-width: 900px) {
     .user-management-stats {
@@ -95,7 +103,9 @@
     }
 }
 
-/* User Management Search and Filters */
+/* ================================
+   User Management Search and Filters
+================================ */
 
 .user-management-filters {
     display: grid;
@@ -118,7 +128,7 @@
     border-radius: 7px;
     background-color: #FFFFFF;
     color: #334155;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     outline: none;
     box-sizing: border-box;
 }
@@ -135,7 +145,9 @@
     }
 }
 
-/* User Management Table */
+/* ================================
+   User Management Table
+================================ */
 
 .user-management-table-card {
     background-color: #FFFFFF;
@@ -155,12 +167,12 @@
 .user-table-header h2 {
     margin: 0;
     color: #102D50;
-    font-size: 20px;
+    font-size: calc(20px * var(--font-scale, 1));
 }
 
 .user-table-header span {
     color: #64748B;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
 }
 
 .user-table-container {
@@ -178,7 +190,7 @@
 .user-management-table th {
     background-color: #F0F4F8;
     color: #40536B;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     font-weight: 600;
     padding: 15px 12px;
 }
@@ -187,15 +199,19 @@
     padding: 16px 12px;
     border-bottom: 1px solid #E8EDF3;
     color: #334155;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
 }
+
+/* ================================
+   User Status Labels
+================================ */
 
 .user-status-active,
 .user-status-inactive {
     display: inline-block;
     padding: 5px 10px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
 }
 
@@ -209,13 +225,17 @@
     color: #B91C1C;
 }
 
+/* ================================
+   View User Button
+================================ */
+
 .user-view-btn {
     background-color: #176B35;
     color: #FFFFFF;
     border: none;
     border-radius: 6px;
     padding: 7px 15px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
     cursor: pointer;
 }
@@ -229,6 +249,10 @@
     padding: 30px !important;
     color: #64748B !important;
 }
+
+/* ================================
+   User Details Modal
+================================ */
 
 .user-modal-overlay {
     position: fixed;
@@ -260,12 +284,12 @@
 .user-modal-header h2 {
     color: #102d50;
     margin: 0 0 6px;
-    font-size: 21px;
+    font-size: calc(21px * var(--font-scale, 1));
 }
 
 .user-modal-header p {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -276,6 +300,10 @@
     cursor: pointer;
     color: #64748b;
 }
+
+/* ================================
+   User Details
+================================ */
 
 .user-modal-details {
     display: grid;
@@ -291,14 +319,18 @@
 
 .user-modal-details span {
     color: #64748b;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 .user-modal-details strong {
     color: #102d50;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     overflow-wrap: anywhere;
 }
+
+/* ================================
+   Account Access Section
+================================ */
 
 .account-access-section {
     margin-top: 28px;
@@ -308,13 +340,13 @@
 
 .account-access-section h3 {
     color: #102d50;
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
     margin: 0 0 12px;
 }
 
 .account-access-section p {
     color: #475569;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
 }
 
 .disable-account-btn,
@@ -323,6 +355,7 @@
     padding: 10px 18px;
     border-radius: 6px;
     color: white;
+    font-size: calc(14px * var(--font-scale, 1));
     font-weight: 600;
     cursor: pointer;
     margin-top: 8px;
@@ -335,6 +368,10 @@
 .enable-account-btn {
     background: #176b35;
 }
+
+/* ================================
+   Responsive Modal
+================================ */
 
 @media (max-width: 600px) {
     .user-modal-details {

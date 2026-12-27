@@ -8,13 +8,13 @@
 
 .sla-page-header h1 {
     color: #102D50;
-    font-size: 26px;
+    font-size: calc(26px * var(--font-scale, 1));
     margin-bottom: 6px;
 }
 
 .sla-page-header p {
     color: #64748b;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
 }
 
 .sla-summary-cards {
@@ -33,14 +33,14 @@
 
 .sla-card h3 {
     color: #64748b;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     font-weight: 500;
     margin-bottom: 12px;
 }
 
 .sla-card h2 {
     color: #102D50;
-    font-size: 28px;
+    font-size: calc(28px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -50,13 +50,13 @@
 
 .sla-policies-section h2 {
     color: #102D50;
-    font-size: 19px;
+    font-size: calc(19px * var(--font-scale, 1));
     margin-bottom: 6px;
 }
 
 .sla-policies-section>p {
     color: #64748b;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     margin-bottom: 18px;
 }
 
@@ -78,7 +78,7 @@
     display: inline-block;
     padding: 5px 10px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
 }
 
@@ -104,13 +104,13 @@
 
 .sla-policy-card h3 {
     color: #102D50;
-    font-size: 23px;
+    font-size: calc(23px * var(--font-scale, 1));
     margin: 16px 0 5px;
 }
 
 .sla-policy-card p {
     color: #64748b;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 .sla-monitoring-section {
@@ -119,13 +119,13 @@
 
 .sla-monitoring-section h2 {
     color: #102D50;
-    font-size: 19px;
+    font-size: calc(19px * var(--font-scale, 1));
     margin-bottom: 6px;
 }
 
 .sla-monitoring-section>p {
     color: #64748b;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     margin-bottom: 18px;
 }
 
@@ -145,7 +145,7 @@
 .sla-table th {
     background: #f8fafc;
     color: #475569;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     font-weight: 600;
     padding: 15px 18px;
     border-bottom: 1px solid #e2e8f0;
@@ -153,7 +153,7 @@
 
 .sla-table td {
     color: #334155;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     padding: 16px 18px;
     border-bottom: 1px solid #eef2f7;
 }
@@ -166,7 +166,7 @@
     display: inline-block;
     padding: 5px 10px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
 }
 
@@ -191,6 +191,6 @@
     display: inline-block;
     padding: 5px 10px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
 }

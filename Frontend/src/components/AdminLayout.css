@@ -4,6 +4,7 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    --font-scale: 1;
 }
 
 .government-header {
@@ -45,13 +46,13 @@
 
 .brand-text h2 {
     margin: 2px 0;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     color: #172C49;
 }
 
 .brand-text p {
     margin: 5px 0 0;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     color: #58677A;
 }
 
@@ -146,7 +147,7 @@
 
 .portal-brand h1 {
     margin: 0;
-    font-size: 23px;
+    font-size: calc(23px * var(--font-scale, 1));
     font-weight: 700;
     color: #FFFFFF;
     white-space: nowrap;
@@ -165,7 +166,7 @@
 
 .portal-title {
     margin: 0;
-    font-size: 18px;
+    font-size: calc(18px * var(--font-scale, 1));
     white-space: nowrap;
 }
 
@@ -242,13 +243,13 @@
 
 .profile-details h3 {
     margin: 0;
-    font-size: 15px;
+    font-size: calc(15px * var(--font-scale, 1));
     white-space: nowrap;
 }
 
 .profile-details p {
     margin: 4px 0 0;
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
     color: #E0E8F1;
     white-space: nowrap;
 }
@@ -292,17 +293,35 @@
     padding: 0 12px;
     text-decoration: none;
     color: #172235;
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
     font-weight: 500;
     border-radius: 9px;
     box-sizing: border-box;
     transition: background-color 0.2s ease, color 0.2s ease;
-    white-space: nowrap;
+}
+
+/* Admin Sidebar Navigation Text */
+.admin-nav-link>span {
+    min-width: 0;
+    flex: 1;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    line-height: 1.25;
+}
+
+/* Keep Sidebar Icons at a Fixed Size */
+.admin-nav-link>svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
 }
 
 .admin-nav-link span {
-    white-space: nowrap;
-    flex-shrink: 0;
+    min-width: 0;
+    flex: 1;
+    white-space: normal;
+    overflow-wrap: normal;
 }
 
 .admin-nav-link.active {
@@ -322,7 +341,7 @@
     flex: 1;
     min-width: 0;
     padding: 10px 25px 25px;
-    font-size: 15px;
+    font-size: calc(15px * var(--font-scale, 1));
     background-color: #f5f7fa;
     box-sizing: border-box;
 }
@@ -348,7 +367,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     font-weight: 500;
 }
 
@@ -361,7 +380,7 @@
     display: flex;
     align-items: center;
     gap: 18px;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     font-weight: 500;
     color: #DCE6F2;
 }
@@ -369,7 +388,7 @@
 .footer-terms a {
     color: #FFFFFF;
     text-decoration: none;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     font-weight: 500;
 }
 

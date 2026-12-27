@@ -4,13 +4,13 @@
 
 .admin-announcements-header h1 {
     color: #17365d;
-    font-size: 27px;
+    font-size: calc(27px * var(--font-scale, 1));
     margin: 0 0 5px;
 }
 
 .admin-announcements-header p {
     color: #64748b;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -31,14 +31,14 @@
 
 .announcement-summary-card h3 {
     color: #64748b;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     font-weight: 500;
     margin: 0 0 12px;
 }
 
 .announcement-summary-card h2 {
     color: #17365d;
-    font-size: 27px;
+    font-size: calc(27px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -48,13 +48,13 @@
 
 .announcements-section-header h2 {
     color: #17365d;
-    font-size: 19px;
+    font-size: calc(19px * var(--font-scale, 1));
     margin: 0 0 5px;
 }
 
 .announcements-section-header p {
     color: #64748b;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -70,7 +70,7 @@
     border: 1px solid #dce2ea;
     border-radius: 8px;
     background: white;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     outline: none;
 }
 
@@ -100,20 +100,20 @@
     background: #f7f9fc;
     color: #475569;
     padding: 15px;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
 }
 
 .announcements-table td {
     padding: 15px;
     border-top: 1px solid #edf0f4;
     color: #334155;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
 }
 
 .announcement-status {
     padding: 5px 10px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
 }
 
@@ -144,6 +144,7 @@
     border: none;
     padding: 11px 16px;
     border-radius: 7px;
+    font-size: calc(14px * var(--font-scale, 1));
     font-weight: 600;
     cursor: pointer;
 }
@@ -165,7 +166,7 @@
     display: block;
     margin: 14px 0 7px;
     color: #334155;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     font-weight: 600;
 }
 
@@ -176,6 +177,7 @@
     border: 1px solid #dce2ea;
     border-radius: 7px;
     box-sizing: border-box;
+    font-size: calc(14px * var(--font-scale, 1));
 }
 
 .announcement-form-actions {
@@ -190,6 +192,7 @@
     border: none;
     border-radius: 7px;
     cursor: pointer;
+    font-size: calc(14px * var(--font-scale, 1));
     font-weight: 600;
 }
 
@@ -209,7 +212,7 @@
     padding: 6px 12px;
     border: none;
     border-radius: 5px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
     cursor: pointer;
 }
