@@ -1,12 +1,14 @@
 
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAdminData } from '../../context/AdminDataContext.jsx';
 import './TicketDetails.css';
 
 function TicketDetails() {
     const navigate = useNavigate();
     const { ticketId } = useParams();
+    const { t, i18n } = useTranslation();
 
     const {
         tickets,
@@ -20,22 +22,67 @@ function TicketDetails() {
 
     const ticket = tickets.find((item) => item.id === ticketId);
 
+    const language = i18n.resolvedLanguage || i18n.language;
+
     const formatAssignmentDate = (date) => {
-        if (!date) return 'Historical date unavailable';
+        if (!date) return t('employee.historicalDateUnavailable');
 
         const parsedDate = new Date(date);
 
         if (Number.isNaN(parsedDate.getTime())) {
-            return 'Date unavailable';
+            return t('employee.dateUnavailable');
         }
 
-        return parsedDate.toLocaleString('en-IN', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true
+        return parsedDate.toLocaleString(
+            language === 'hi' ? 'hi-IN' : 'en-IN',
+            {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            }
+        );
+    };
+
+    const getStatusLabel = (status) => {
+        const statusKeys = {
+            'Open': 'common.open',
+            'In Progress': 'common.inProgress',
+            'Awaiting Confirmation': 'common.awaitingConfirmation',
+            'On Hold': 'common.onHold',
+            'Closed': 'common.closed',
+            'Pending': 'common.pending'
+        };
+
+        return t(statusKeys[status] || status, {
+            defaultValue: status
+        });
+    };
+
+    const getCategoryLabel = (category) => {
+        const categoryKeys = {
+            Hardware: 'common.hardware',
+            Software: 'common.software',
+            Others: 'common.others'
+        };
+
+        return t(categoryKeys[category] || category, {
+            defaultValue: category
+        });
+    };
+
+    const getPriorityLabel = (priority) => {
+        const priorityKeys = {
+            Low: 'common.low',
+            Medium: 'common.medium',
+            High: 'common.high',
+            Critical: 'common.critical'
+        };
+
+        return t(priorityKeys[priority] || priority, {
+            defaultValue: priority
         });
     };
 
@@ -43,13 +90,13 @@ function TicketDetails() {
         const success = confirmTicket(ticket.id);
 
         if (success) {
-            setActionMessage('Ticket successfully confirmed and closed.');
+            setActionMessage(t('employee.ticketConfirmedClosed'));
         }
     };
 
     const handleReopenTicket = () => {
         if (!reopenReason.trim()) {
-            setReopenError('Please provide a reason for reopening this ticket.');
+            setReopenError(t('employee.reopenReasonRequired'));
             return;
         }
 
@@ -58,11 +105,57 @@ function TicketDetails() {
         if (success) {
             setReopenReason('');
             setReopenError('');
-            setActionMessage('Ticket has been reopened successfully.');
+            setActionMessage(t('employee.ticketReopened'));
         } else {
-            setReopenError('Unable to reopen this ticket. Please try again.');
+            setReopenError(t('employee.reopenFailed'));
         }
     };
+
+
+    const getActivityAction = (action) => {
+        const activityKeys = {
+            'Ticket Created': 'employee.activityActions.ticketCreated',
+            'Ticket Assigned': 'employee.activityActions.ticketAssigned',
+            'Ticket Resolved': 'employee.activityActions.ticketResolved',
+            'Work in Progress': 'employee.activityActions.workInProgress',
+            'Ticket Reopened': 'employee.activityActions.ticketReopened',
+            'Ticket Closed': 'employee.activityActions.ticketClosed'
+        };
+
+        return t(activityKeys[action] || action, {
+            defaultValue: action
+        });
+    };
+
+    const getActivityDescription = (description) => {
+        const activityKeys = {
+            'Your ticket has been successfully submitted.':
+                'employee.activityDescriptions.ticketSubmitted',
+
+            'Ticket submitted by employee.':
+                'employee.activityDescriptions.ticketSubmittedByEmployee',
+
+            'Your ticket has been assigned to the Network Support Team.':
+                'employee.activityDescriptions.networkAssigned',
+
+            'Your ticket has been assigned to the Hardware Support Team.':
+                'employee.activityDescriptions.hardwareAssigned',
+
+            'Your ticket has been assigned to the Software Support Team.':
+                'employee.activityDescriptions.softwareAssigned',
+
+            'The printer issue has been resolved after technical inspection.':
+                'employee.activityDescriptions.printerResolved',
+
+            'The technical engineer is investigating the email authentication issue.':
+                'employee.activityDescriptions.emailInvestigation'
+        };
+
+        return t(activityKeys[description] || description, {
+            defaultValue: description
+        });
+    };
+
 
     if (!ticket) {
         return (
@@ -71,11 +164,11 @@ function TicketDetails() {
                     className="back-to-tickets"
                     onClick={() => navigate('/my-tickets')}
                 >
-                    ← Back to My Tickets
+                    ← {t('employee.backToMyTickets')}
                 </button>
 
-                <h2>Ticket not found</h2>
-                <p>The requested ticket could not be found.</p>
+                <h2>{t('employee.ticketNotFound')}</h2>
+                <p>{t('employee.requestedTicketNotFound')}</p>
             </div>
         );
     }
@@ -88,10 +181,10 @@ function TicketDetails() {
                     className="back-to-tickets"
                     onClick={() => navigate('/my-tickets')}
                 >
-                    ← Back to My Tickets
+                    ← {t('employee.backToMyTickets')}
                 </button>
 
-                <h1>Ticket Details</h1>
+                <h1>{t('employee.ticketDetails')}</h1>
                 <span>{ticket.id}</span>
             </div>
 
@@ -101,29 +194,29 @@ function TicketDetails() {
                 <div className="ticket-info-grid">
 
                     <div>
-                        <label>Ticket ID</label>
+                        <label>{t('employee.ticketId')}</label>
                         <p>{ticket.id}</p>
                     </div>
 
                     <div>
-                        <label>Category</label>
-                        <p>{ticket.category}</p>
+                        <label>{t('common.category')}</label>
+                        <p>{getCategoryLabel(ticket.category)}</p>
                     </div>
 
                     <div>
-                        <label>Priority</label>
-                        <p>{ticket.priority}</p>
+                        <label>{t('common.priority')}</label>
+                        <p>{getPriorityLabel(ticket.priority)}</p>
                     </div>
 
                     <div>
-                        <label>Status</label>
+                        <label>{t('common.status')}</label>
                         <p className={`status-badge ${ticket.status.toLowerCase().replace(/\s+/g, '-')}`}>
-                            {ticket.status}
+                            {getStatusLabel(ticket.status)}
                         </p>
                     </div>
 
                     <div>
-                        <label>Created On</label>
+                        <label>{t('employee.createdOn')}</label>
                         <p>{ticket.createdOn}</p>
                     </div>
 
@@ -131,52 +224,63 @@ function TicketDetails() {
             </div>
 
             <div className="ticket-description-card">
-                <h2>Issue Description</h2>
+                <h2>{t('employee.issueDescription')}</h2>
                 <p>{ticket.description}</p>
             </div>
 
             {ticket.resolutionNote && (
                 <div className="ticket-resolution-card">
-                    <h2>Resolution Details</h2>
+                    <h2>{t('employee.resolutionDetails')}</h2>
 
                     <div>
-                        <label>Resolution Note</label>
+                        <label>{t('employee.resolutionNote')}</label>
                         <p>{ticket.resolutionNote}</p>
                     </div>
 
                     <div>
-                        <label>Resolved By</label>
-                        <p>{ticket.resolvedBy || ticket.engineer || 'Technical Engineer'}</p>
+                        <label>{t('employee.resolvedBy')}</label>
+                        <p>
+                            {ticket.resolvedBy ||
+                                ticket.engineer ||
+                                t('employee.technicalEngineer')}
+                        </p>
                     </div>
 
                     <div>
-                        <label>Resolved On</label>
+                        <label>{t('employee.resolvedOn')}</label>
                         <p>{formatAssignmentDate(ticket.resolvedAt)}</p>
                     </div>
                 </div>
             )}
 
             <div className="ticket-assignment-card">
-                <h2>Assignment Details</h2>
+                <h2>{t('employee.assignmentDetails')}</h2>
 
                 <div className="assignment-grid">
 
                     <div>
-                        <label>Assigned Technical Engineer</label>
-                        <p>{ticket.engineer || ticket.assignedTo || 'Not assigned'}</p>
+                        <label>{t('employee.assignedTechnicalEngineer')}</label>
+                        <p>
+                            {ticket.engineer ||
+                                ticket.assignedTo ||
+                                t('employee.notAssigned')}
+                        </p>
                     </div>
 
                     <div>
-                        <label>Assigned Team</label>
-                        <p>{ticket.assignedTeam || 'Not specified'}</p>
+                        <label>{t('employee.assignedTeam')}</label>
+                        <p>
+                            {ticket.assignedTeam ||
+                                t('employee.notSpecified')}
+                        </p>
                     </div>
 
                     <div>
-                        <label>Assigned On</label>
+                        <label>{t('employee.assignedOn')}</label>
                         <p>
                             {ticket.engineer || ticket.assignedTo
                                 ? formatAssignmentDate(ticket.assignedAt)
-                                : 'Not assigned'}
+                                : t('employee.notAssigned')}
                         </p>
                     </div>
 
@@ -185,29 +289,23 @@ function TicketDetails() {
 
             {ticket.status === 'Awaiting Confirmation' && (
                 <div className="employee-confirmation-card">
-                    <h2>Verify Resolution</h2>
+                    <h2>{t('employee.verifyResolution')}</h2>
 
-                    <p>
-                        The Technical Engineer has marked this ticket as resolved.
-                        Please verify whether the issue has actually been fixed.
-                    </p>
+                    <p>{t('employee.verifyResolutionDescription')}</p>
 
                     <div className="employee-confirmation-actions">
                         <button
                             className="confirm-close-button"
                             onClick={handleConfirmClose}
                         >
-                            Confirm & Close
+                            {t('employee.confirmAndClose')}
                         </button>
                     </div>
 
                     <div className="employee-reopen-section">
-                        <h3>Issue still not resolved?</h3>
+                        <h3>{t('employee.issueStillNotResolved')}</h3>
 
-                        <p>
-                            Provide a reason to reopen the ticket and send it
-                            back for further investigation.
-                        </p>
+                        <p>{t('employee.reopenTicketDescription')}</p>
 
                         <textarea
                             value={reopenReason}
@@ -215,7 +313,7 @@ function TicketDetails() {
                                 setReopenReason(event.target.value);
                                 setReopenError('');
                             }}
-                            placeholder="Explain why the issue is still unresolved..."
+                            placeholder={t('employee.reopenReasonPlaceholder')}
                             rows={4}
                         />
 
@@ -229,7 +327,7 @@ function TicketDetails() {
                             className="reopen-ticket-button"
                             onClick={handleReopenTicket}
                         >
-                            Reopen Ticket
+                            {t('employee.reopenTicket')}
                         </button>
                     </div>
                 </div>
@@ -242,7 +340,7 @@ function TicketDetails() {
             )}
 
             <div className="ticket-activity-card">
-                <h2>Ticket Activity</h2>
+                <h2>{t('employee.ticketActivity')}</h2>
 
                 <div className="activity-timeline">
                     {(ticket.activity || []).map((item, index) => (
@@ -251,13 +349,13 @@ function TicketDetails() {
                             <div className="activity-marker"></div>
 
                             <div className="activity-content">
-                                <h3>{item.action}</h3>
+                                <h3>{getActivityAction(item.action)}</h3>
 
                                 <span>
                                     {item.date} | {item.time}
                                 </span>
 
-                                <p>{item.description}</p>
+                                <p>{getActivityDescription(item.description)}</p>
                             </div>
 
                         </div>

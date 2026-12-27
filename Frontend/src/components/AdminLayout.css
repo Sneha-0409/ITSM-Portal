@@ -112,10 +112,18 @@
     cursor: pointer;
 }
 
+/* Hover effect */
 .language-controls button:hover {
     background-color: #176B45;
     color: #FFFFFF;
     cursor: pointer;
+}
+
+/* Keep selected language green */
+.language-controls button.active-language {
+    background-color: #176B45;
+    color: #FFFFFF;
+    font-weight: 600;
 }
 
 .language-controls {

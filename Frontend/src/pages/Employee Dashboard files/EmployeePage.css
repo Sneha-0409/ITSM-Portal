@@ -132,6 +132,11 @@
      cursor: pointer;
  }
 
+ .language-controls button.active {
+     font-weight: 800;
+     color: #1768ad;
+ }
+
  .language-controls {
      display: flex;
      flex-direction: row;
@@ -415,6 +420,9 @@
 
      cursor: default;
      transition: background-color 0.2s ease;
+
+     height: 105px;
+     min-width: 0;
  }
 
  .summary-icon {
@@ -427,9 +435,11 @@
 
  .summary-details h3 {
      margin: 0 0 5px;
-     font-size: calc(19px * var(--font-scale));
+     font-size: calc(17px * var(--font-scale, 1));
      color: #172C49;
      font-weight: 600;
+     line-height: 1.3;
+     overflow-wrap: break-word;
  }
 
  .summary-details p {

@@ -1,0 +1,307 @@
+{
+    "common": {
+        "dashboard": "Dashboard",
+        "home": "Home",
+        "search": "Search",
+        "notifications": "Notifications",
+        "profile": "Profile",
+        "settings": "Settings",
+        "logout": "Logout",
+        "language": "Language",
+        "english": "English",
+        "hindi": "Hindi",
+        "save": "Save",
+        "cancel": "Cancel",
+        "submit": "Submit",
+        "viewAll": "View All",
+        "resetDate": "Reset Date",
+        "status": "Status",
+        "category": "Category",
+        "open": "Open",
+        "inProgress": "In Progress",
+        "awaitingConfirmation": "Awaiting Confirmation",
+        "hardware": "Hardware",
+        "software": "Software",
+        "others": "Others",
+        "terms": "Terms & Conditions",
+        "onHold": "On Hold",
+        "closed": "Closed",
+        "pending": "Pending",
+        "low": "Low",
+        "medium": "Medium",
+        "critical": "Critical",
+        "priority": "Priority",
+        "actions": "Actions",
+        "view": "View",
+        "remove": "Remove",
+        "high": "High",
+        "important": "Important",
+        "normal": "Normal"
+    },
+    "employee": {
+        "dashboard": "Employee Dashboard",
+        "welcomeBack": "Welcome Back",
+        "myRecentTickets": "My Recent Tickets",
+        "viewAllTickets": "View All Tickets",
+        "ticketId": "Ticket ID",
+        "subject": "Subject",
+        "lastUpdated": "Last Updated",
+        "noTicketsCreated": "No tickets were created on this date.",
+        "exploreITServices": "Explore IT Services",
+        "raiseServiceRequests": "Raise Service Requests",
+        "submitITRequests": "Submit requests for IT services and requirements.",
+        "reportITIssues": "Report IT Issues",
+        "reportTechnicalProblems": "Report technical problems and track their resolution.",
+        "manageITAssets": "Manage IT Assets",
+        "viewAssignedAssets": "View your assigned IT assets and their details.",
+        "knowledgeAndSupport": "Knowledge & Support",
+        "exploreFAQs": "Explore FAQs, troubleshooting guides and support.",
+        "myTickets": "My Tickets",
+        "createRequest": "Create Request",
+        "myAssets": "My Assets",
+        "knowledgeBase": "Knowledge Base",
+        "announcements": "Announcements",
+        "helpSupport": "Help & Support",
+        "itSupport": "IT Support:",
+        "allTickets": "All Tickets",
+        "trackManageRequests": "View, track and manage your service requests",
+        "createNewRequest": "Create New Request",
+        "searchTickets": "Search by Ticket ID, Subject or Keyword",
+        "allCategories": "All Categories",
+        "allPriorities": "All Priorities",
+        "allTime": "All Time",
+        "last7Days": "Last 7 Days",
+        "last30Days": "Last 30 Days",
+        "last90Days": "Last 90 Days",
+        "createdOn": "Created On",
+        "assignedOn": "Assigned On",
+        "noTicketsFound": "No tickets found.",
+        "notAssigned": "Not assigned",
+        "showing": "Showing",
+        "of": "of",
+        "tickets": "tickets",
+        "requestPageSubtitle": "Submit an IT incident or request for assistance.",
+        "requestInformation": "Request Information",
+        "loginRequired": "Please log in as an employee to submit a request.",
+        "fillRequiredFields": "Please fill in all the required fields.",
+        "submitFailed": "Unable to submit your request. Please try again.",
+        "requestSubmitted": "Request submitted successfully!",
+        "requestType": "Request Type",
+        "incident": "Incident",
+        "reportITIssue": "Report an IT issue",
+        "serviceRequest": "Service Request",
+        "requestITService": "Request an IT service",
+        "selectCategory": "Select a category",
+        "subjectPlaceholder": "Enter a brief subject for your request",
+        "description": "Description",
+        "descriptionPlaceholder": "Describe your issue or request in detail...",
+        "selectPriority": "Select",
+        "attachmentOptional": "Attachment (Optional)",
+        "submitRequest": "Submit Request",
+        "myAssetsSubtitle": "View and manage IT assets assigned to you.",
+        "totalAssets": "Total Assets",
+        "activeAssets": "Active Assets",
+        "underMaintenance": "Under Maintenance",
+        "assignedAssets": "Assigned Assets",
+        "assignedAssetsSubtitle": "Details of IT equipment assigned to you.",
+        "assetId": "Asset ID",
+        "assetName": "Asset Name",
+        "serialNumber": "Serial Number",
+        "assignedDate": "Assigned Date",
+        "viewAssetDetails": "View Details",
+        "active": "Active",
+        "knowledgeBaseSubtitle": "Find solutions, guides and helpful resources for common IT issues.",
+        "searchKnowledgeBase": "Search for IT guides, solutions and articles...",
+        "network": "Network",
+        "emailCommunication": "Email & Communication",
+        "accessSecurity": "Access & Security",
+        "generalITSupport": "General IT Support",
+        "hardwareDescription": "Guides related to laptops, desktops, printers and other IT equipment.",
+        "softwareDescription": "Installation, configuration and troubleshooting of software.",
+        "networkDescription": "Network connectivity, internet and VPN-related solutions.",
+        "emailDescription": "Official email configuration and communication tools.",
+        "securityDescription": "Password resets, account access and security guidelines.",
+        "generalSupportDescription": "Frequently asked questions and general IT assistance.",
+        "popularArticles": "Popular Articles",
+        "viewAllArticles": "View All Articles",
+        "noArticlesFound": "No articles found.",
+        "articleNotFound": "Article Not Found",
+        "backToKnowledgeBase": "Back to Knowledge Base",
+        "solutionInstructions": "Solution / Instructions",
+        "contactConcernedOfficer": "Contact the Concerned Officer",
+        "officerName": "Officer Name",
+        "designation": "Designation",
+"articles": {
+    "KB-001": {
+        "title": "SAP Password Reset",
+        "description": "Guidance for resetting your SAP account password.",
+        "content": "Employees who need to reset their SAP password should contact the designated SAP password management officer.",
+        "designation": "SAP Password Management"
+    },
+    "KB-002": {
+        "title": "Troubleshooting Network Connectivity",
+        "description": "Resolve common network connectivity issues.",
+        "content": "Check your network connection and restart your system. If the issue persists, contact the designated IT support officer.",
+        "designation": "Network Support"
+    },
+    "KB-003": {
+        "title": "Printer Troubleshooting Guide",
+        "description": "Solutions for common printer problems.",
+        "content": "Check the printer power supply, cable connections and print queue. If the problem continues, contact the designated hardware support officer.",
+        "designation": "Hardware Support"
+    },
+    "KB-004": {
+        "title": "Official Email Configuration",
+        "description": "Guidance for configuring official email.",
+        "content": "For official email configuration and related issues, contact the designated software support officer.",
+        "designation": "Software Support"
+    },
+    "KB-005": {
+        "title": "Software Installation Request",
+        "description": "Learn how to request software installation.",
+        "content": "Employees requiring software installation should contact the designated software support officer and follow the applicable approval process.",
+        "designation": "Software Support"
+    },
+    "KB-006": {
+        "title": "Cybersecurity Guidelines",
+        "description": "Important cybersecurity practices for employees.",
+        "content": "Avoid suspicious links, protect your login credentials and report suspected security incidents through the appropriate NCL reporting channel.",
+        "designation": "Cybersecurity Support"
+    }
+},
+        "announcementsSubtitle": "Stay updated with the latest IT notifications and important updates.",
+        "published": "Published",
+        "general": "General",
+        "maintenance": "Maintenance",
+        "security": "Security",
+
+"announcementItems": {
+    "ANN-001": {
+        "title": "Scheduled IT System Maintenance",
+        "description": "Scheduled maintenance of IT systems may temporarily affect access to certain services."
+    },
+    "ANN-002": {
+        "title": "Cybersecurity Awareness Advisory",
+        "description": "Employees are advised to remain cautious of suspicious emails, links and attachments."
+    },
+    "ANN-003": {
+        "title": "IT Support Service Update",
+        "description": "Please use the ITSM Portal to report IT issues and track your service requests."
+    }
+},
+
+"helpSupportSubtitle": "Find assistance and guidance for using the IT Service Management Portal.",
+"contactITSupport": "Contact IT Support",
+"contactITSupportDescription": "Reach out to the IT support team for assistance with technical issues and service-related queries.",
+"phoneSupport": "Phone Support",
+"phoneSupportDescription": "Available for technical assistance",
+"emailSupport": "Email Support",
+"emailSupportDescription": "For queries and support requests",
+"howToRaiseTicket": "How to Raise a Ticket",
+"ticketGuideSubtitle": "Follow these simple steps to report an IT issue.",
+"ticketGuide": {
+    "step1": {
+        "title": "Open Create Request",
+        "description": "Navigate to the Create Request section from the sidebar."
+    },
+    "step2": {
+        "title": "Enter Issue Details",
+        "description": "Select the request type, category and provide a clear description."
+    },
+    "step3": {
+        "title": "Submit Request",
+        "description": "Review the information and submit your request."
+    },
+    "step4": {
+        "title": "Track Your Ticket",
+        "description": "Visit My Tickets to monitor the status and progress of your request."
+    }
+},
+"frequentlyAskedQuestions": "Frequently Asked Questions",
+"faqSubtitle": "Find answers to common questions about the ITSM Portal.",
+"faq": {
+    "1": {
+        "question": "How can I check the status of my ticket?",
+        "answer": "Navigate to My Tickets from the sidebar to view the current status and progress of your submitted tickets."
+    },
+    "2": {
+        "question": "Can I update a submitted ticket?",
+        "answer": "You can check your ticket details and contact the assigned support team if additional information is required."
+    },
+    "3": {
+        "question": "What should I do if my issue is not resolved?",
+        "answer": "Contact the concerned IT support team and refer to your ticket ID when requesting further assistance."
+    },
+    "4": {
+        "question": "Where can I find solutions to common IT problems?",
+        "answer": "Visit the Knowledge Base section for troubleshooting guides and useful IT-related information."
+    }
+},
+"gettingFurtherHelp": "Getting Further Help",
+"furtherHelpSubtitle": "If your IT issue remains unresolved, follow the appropriate steps to get further assistance.",
+"furtherHelp": {
+    "1": {
+        "title": "Contact the Assigned Technical Engineer",
+        "description": "Reach out to the technical engineer assigned to your ticket for an update on the resolution."
+    },
+    "2": {
+        "title": "Request Further Assistance",
+        "description": "If the issue persists, request further assistance through the designated IT support channel."
+    },
+    "3": {
+        "title": "Refer to the Ticket ID",
+        "description": "Always mention your ticket ID when following up so the support team can track the issue."
+    }
+},
+
+        "assetNotFound": "Asset Not Found",
+        "backToMyAssets": "Back to My Assets",
+        "assetInformation": "Asset Information",
+        "assetStatus": "Asset Status",
+        "ticketDetails": "Ticket Details",
+        "ticketNotFound": "Ticket not found",
+        "requestedTicketNotFound": "The requested ticket could not be found.",
+        "backToMyTickets": "Back to My Tickets",
+        "issueDescription": "Issue Description",
+        "resolutionDetails": "Resolution Details",
+        "resolutionNote": "Resolution Note",
+        "resolvedBy": "Resolved By",
+        "resolvedOn": "Resolved On",
+        "assignmentDetails": "Assignment Details",
+        "assignedTechnicalEngineer": "Assigned Technical Engineer",
+        "assignedTeam": "Assigned Team",
+        "notSpecified": "Not specified",
+        "technicalEngineer": "Technical Engineer",
+        "historicalDateUnavailable": "Historical date unavailable",
+        "dateUnavailable": "Date unavailable",
+        "verifyResolution": "Verify Resolution",
+        "verifyResolutionDescription": "The Technical Engineer has marked this ticket as resolved. Please verify whether the issue has actually been fixed.",
+        "confirmAndClose": "Confirm & Close",
+        "issueStillNotResolved": "Issue still not resolved?",
+        "reopenTicketDescription": "Provide a reason to reopen the ticket and send it back for further investigation.",
+        "reopenReasonPlaceholder": "Explain why the issue is still unresolved...",
+        "reopenTicket": "Reopen Ticket",
+        "reopenReasonRequired": "Please provide a reason for reopening this ticket.",
+        "ticketConfirmedClosed": "Ticket successfully confirmed and closed.",
+        "ticketReopened": "Ticket has been reopened successfully.",
+        "reopenFailed": "Unable to reopen this ticket. Please try again.",
+        "ticketActivity": "Ticket Activity",
+        "activityActions": {
+            "ticketCreated": "Ticket Created",
+            "ticketAssigned": "Ticket Assigned",
+            "ticketResolved": "Ticket Resolved",
+            "workInProgress": "Work in Progress",
+            "ticketReopened": "Ticket Reopened",
+            "ticketClosed": "Ticket Closed"
+        },
+        "activityDescriptions": {
+            "ticketSubmitted": "Your ticket has been successfully submitted.",
+            "ticketSubmittedByEmployee": "Ticket submitted by employee.",
+            "networkAssigned": "Your ticket has been assigned to the Network Support Team.",
+            "hardwareAssigned": "Your ticket has been assigned to the Hardware Support Team.",
+            "softwareAssigned": "Your ticket has been assigned to the Software Support Team.",
+            "printerResolved": "The printer issue has been resolved after technical inspection.",
+            "emailInvestigation": "The technical engineer is investigating the email authentication issue."
+        }
+    }
+}

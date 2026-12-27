@@ -1,45 +1,54 @@
+
 import './MyAssets.css';
 import { assets } from '../../data/assets.js';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 function MyAssets() {
     const navigate = useNavigate();
+    const { t } = useTranslation();
+
+    const getAssetStatus = (status) => {
+        const statusKeys = {
+            Active: 'employee.active',
+            'Under Maintenance': 'employee.underMaintenance'
+        };
+
+        return t(statusKeys[status] || status);
+    };
 
     return (
         <div className="my-assets-page">
 
-            {/* Page Heading */}
             <div className="my-assets-heading">
-                <h1>My Assets</h1>
-                <p>View and manage IT assets assigned to you.</p>
+                <h1>{t('employee.myAssets')}</h1>
+                <p>{t('employee.myAssetsSubtitle')}</p>
             </div>
 
-            {/* Asset Summary */}
             <div className="asset-summary">
 
                 <div className="asset-summary-card">
-                    <h3>Total Assets</h3>
+                    <h3>{t('employee.totalAssets')}</h3>
                     <h2>4</h2>
                 </div>
 
                 <div className="asset-summary-card">
-                    <h3>Active Assets</h3>
+                    <h3>{t('employee.activeAssets')}</h3>
                     <h2>3</h2>
                 </div>
 
                 <div className="asset-summary-card">
-                    <h3>Under Maintenance</h3>
+                    <h3>{t('employee.underMaintenance')}</h3>
                     <h2>1</h2>
                 </div>
 
             </div>
 
-            {/* Assigned Assets */}
             <div className="assigned-assets-card">
 
                 <div className="assigned-assets-heading">
-                    <h2>Assigned Assets</h2>
-                    <p>Details of IT equipment assigned to you.</p>
+                    <h2>{t('employee.assignedAssets')}</h2>
+                    <p>{t('employee.assignedAssetsSubtitle')}</p>
                 </div>
 
                 <div className="assets-table-container">
@@ -47,12 +56,12 @@ function MyAssets() {
 
                         <thead>
                             <tr>
-                                <th>Asset ID</th>
-                                <th>Asset Name</th>
-                                <th>Serial Number</th>
-                                <th>Assigned Date</th>
-                                <th>Status</th>
-                                <th>Actions</th>
+                                <th>{t('employee.assetId')}</th>
+                                <th>{t('employee.assetName')}</th>
+                                <th>{t('employee.serialNumber')}</th>
+                                <th>{t('employee.assignedDate')}</th>
+                                <th>{t('common.status')}</th>
+                                <th>{t('common.actions')}</th>
                             </tr>
                         </thead>
 
@@ -63,17 +72,23 @@ function MyAssets() {
                                     <td>{asset.name}</td>
                                     <td>{asset.serialNumber}</td>
                                     <td>{asset.assignedDate}</td>
+
                                     <td>
-                                        <span className={`asset-status ${asset.status.toLowerCase().replace(' ', '-')}`}>
-                                            {asset.status}
+                                        <span
+                                            className={`asset-status ${asset.status.toLowerCase().replace(' ', '-')}`}
+                                        >
+                                            {getAssetStatus(asset.status)}
                                         </span>
                                     </td>
+
                                     <td>
                                         <button
                                             className="view-asset-btn"
-                                            onClick={() => navigate(`/my-assets/${asset.id}`)}
+                                            onClick={() =>
+                                                navigate(`/my-assets/${asset.id}`)
+                                            }
                                         >
-                                            View Details
+                                            {t('employee.viewAssetDetails')}
                                         </button>
                                     </td>
                                 </tr>

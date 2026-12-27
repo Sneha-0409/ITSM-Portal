@@ -1,5 +1,6 @@
 import { Outlet, NavLink } from 'react-router-dom';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import nclLogo from '../assets/nclLogo.png';
 import headerBg from '../assets/header.png';
 import './EmployeeLayout.css';
@@ -17,9 +18,9 @@ function EmployeeLayout() {
         return localStorage.getItem('highContrast') === 'true';
     });
 
-    const [language, setLanguage] = useState(() => {
-        return localStorage.getItem('portalLanguage') || 'en';
-    });
+    // const [language, setLanguage] = useState(() => {
+    //     return localStorage.getItem('portalLanguage') || 'en';
+    // });
 
     // Change font size
     const decreaseFont = () => {
@@ -46,35 +47,14 @@ function EmployeeLayout() {
         localStorage.setItem('highContrast', newValue);
     };
 
-    // Translation dictionary for shared layout
-    const translations = {
-        en: {
-            dashboard: 'Dashboard',
-            myTickets: 'My Tickets',
-            createRequest: 'Create Request',
-            myAssets: 'My Assets',
-            knowledgeBase: 'Knowledge Base',
-            announcements: 'Announcements',
-            helpSupport: 'Help & Support',
-            portalTitle: 'IT Service Management System',
-            itSupport: 'IT Support:',
-            terms: 'Terms & Conditions'
-        },
-        hi: {
-            dashboard: 'डैशबोर्ड',
-            myTickets: 'मेरे टिकट',
-            createRequest: 'अनुरोध बनाएँ',
-            myAssets: 'मेरी संपत्तियाँ',
-            knowledgeBase: 'ज्ञान केंद्र',
-            announcements: 'घोषणाएँ',
-            helpSupport: 'सहायता और समर्थन',
-            portalTitle: 'आईटी सेवा प्रबंधन प्रणाली',
-            itSupport: 'आईटी सहायता:',
-            terms: 'नियम और शर्तें'
-        }
-    };
+    const { t, i18n } = useTranslation();
 
-    const t = (key) => translations[language][key] || key;
+    const language = i18n.resolvedLanguage || i18n.language;
+
+
+    const changeLanguage = (lang) => {
+        i18n.changeLanguage(lang);
+    };
 
     return (
         <div
@@ -136,12 +116,9 @@ function EmployeeLayout() {
                     </div>
 
                     <div className="language-controls">
-
                         <button
-                            onClick={() => {
-                                setLanguage('hi');
-                                localStorage.setItem('portalLanguage', 'hi');
-                            }}
+                            type="button"
+                            onClick={() => changeLanguage('hi')}
                             className={language === 'hi' ? 'active-language' : ''}
                         >
                             हिन्दी
@@ -150,15 +127,12 @@ function EmployeeLayout() {
                         <span>|</span>
 
                         <button
-                            onClick={() => {
-                                setLanguage('en');
-                                localStorage.setItem('portalLanguage', 'en');
-                            }}
+                            type="button"
+                            onClick={() => changeLanguage('en')}
                             className={language === 'en' ? 'active-language' : ''}
                         >
                             English
                         </button>
-
                     </div>
 
                 </div>
@@ -174,7 +148,7 @@ function EmployeeLayout() {
 
                 <div className="portal-divider"></div>
 
-                <p className="portal-title">{t('portalTitle')}
+                <p className="portal-title">IT Service Management System
                 </p>
 
                 <div className="portal-actions">
@@ -210,32 +184,32 @@ function EmployeeLayout() {
 
                         <NavLink to="/employee" className="nav-link">
                             <span className="nav-icon">⌂</span>
-                            <span>{t('dashboard')}</span>
+                            <span>{t('common.dashboard')}</span>
                         </NavLink>
 
                         <NavLink to="/my-tickets" className="nav-link">
                             <span className="nav-icon">▱</span>
-                            <span>{t('myTickets')}</span>
+                            <span>{t('employee.myTickets')}</span>
                         </NavLink>
 
                         <NavLink to="/create-request" className="nav-link">
                             <Plus className="nav-icon" />
-                            <span>{t('createRequest')}</span>
+                            <span>{t('employee.createRequest')}</span>
                         </NavLink>
 
                         <NavLink to="/my-assets" className="nav-link">
                             <span className="nav-icon">▱</span>
-                            <span>{t('myAssets')}</span>
+                            <span>{t('employee.myAssets')}</span>
                         </NavLink>
 
                         <NavLink to="/knowledge-base" className="nav-link">
                             <span className="nav-icon">◫</span>
-                            <span>{t('knowledgeBase')}</span>
+                            <span>{t('employee.knowledgeBase')}</span>
                         </NavLink>
 
                         <NavLink to="announcements" className="nav-link">
                             <span className="nav-icon">♧</span>
-                            <span>{t('announcements')}</span>
+                            <span>{t('employee.announcements')}</span>
                         </NavLink>
 
                     </div>
@@ -244,7 +218,7 @@ function EmployeeLayout() {
 
                     <NavLink to="help-support" className="nav-link help-link">
                         <span className="nav-icon">♧</span>
-                        <span>{t('helpSupport')}</span>
+                        <span>{t('employee.helpSupport')}</span>
                     </NavLink>
 
                 </nav>
@@ -259,7 +233,7 @@ function EmployeeLayout() {
 
                 <div className="footer-support">
                     <Headset size={19} />
-                    <span>{t('itSupport')} </span>
+                    <span>{t('employee.itSupport')} </span>
                     <span>0120-1234567 </span>
                     <span className="footer-separator">| </span>
                     <span>itsupport@ncl.co.in </span>
@@ -272,7 +246,7 @@ function EmployeeLayout() {
                 </div>
 
                 <div className="footer-terms">
-                    <a href="#">{t('terms')}</a>
+                    <a href="#">{t('common.terms')}</a>
                 </div>
 
             </footer>

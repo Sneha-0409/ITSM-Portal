@@ -1,9 +1,13 @@
+
 import './CreateRequest.css';
+
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAdminData } from '../../context/AdminDataContext.jsx';
+import { useTranslation } from 'react-i18next';
 
 function CreateRequest() {
+    const { t } = useTranslation();
 
     const [requestType, setRequestType] = useState('Incident');
     const [category, setCategory] = useState('');
@@ -12,12 +16,14 @@ function CreateRequest() {
     const [priority, setPriority] = useState('Select');
     const [attachment, setAttachment] = useState(null);
     const [attachmentUrl, setAttachmentUrl] = useState(null);
+
     const navigate = useNavigate();
     const { createTicket } = useAdminData();
 
     const currentUser = JSON.parse(
         localStorage.getItem('currentUser') || 'null'
     );
+
     const [formError, setFormError] = useState('');
     const [submissionSuccess, setSubmissionSuccess] = useState(false);
 
@@ -49,31 +55,27 @@ function CreateRequest() {
         }
     };
 
-
     const handleSubmit = (e) => {
         e.preventDefault();
 
         setFormError('');
         setSubmissionSuccess(false);
 
-        // Validate employee session.
         if (!currentUser || currentUser.role !== 'Employee') {
-            setFormError('Please log in as an employee to submit a request.');
+            setFormError(t('employee.loginRequired'));
             return;
         }
 
-        // Validate required form fields.
         if (
             !category ||
             !subject.trim() ||
             !description.trim() ||
             priority === 'Select'
         ) {
-            setFormError('Please fill in all the required fields.');
+            setFormError(t('employee.fillRequiredFields'));
             return;
         }
 
-        // Create the ticket in shared context.
         const newTicketId = createTicket({
             requestType,
             category,
@@ -87,21 +89,18 @@ function CreateRequest() {
         });
 
         if (!newTicketId) {
-            setFormError('Unable to submit your request. Please try again.');
+            setFormError(t('employee.submitFailed'));
             return;
         }
 
-        // Display success message.
         setSubmissionSuccess(true);
 
-        // Reset form fields.
         setRequestType('Incident');
         setCategory('');
         setSubject('');
         setDescription('');
         setPriority('Select');
 
-        // Reset attachment.
         setAttachment(null);
         setAttachmentUrl(null);
 
@@ -114,13 +113,13 @@ function CreateRequest() {
         <div className="create-request-page">
 
             <div className="create-request-heading">
-                <h1>Create New Request</h1>
-                <p>Submit an IT incident or request for assistance.</p>
+                <h1>{t('employee.createNewRequest')}</h1>
+                <p>{t('employee.requestPageSubtitle')}</p>
             </div>
 
             <form className="request-form-card" onSubmit={handleSubmit}>
 
-                <h2>Request Information</h2>
+                <h2>{t('employee.requestInformation')}</h2>
 
                 {formError && (
                     <div className="form-error">
@@ -130,12 +129,12 @@ function CreateRequest() {
 
                 {submissionSuccess && (
                     <div className="form-success">
-                        Request submitted successfully!
+                        {t('employee.requestSubmitted')}
                     </div>
                 )}
 
                 <div className="form-group">
-                    <label>Request Type</label>
+                    <label>{t('employee.requestType')}</label>
 
                     <div className="request-type-options">
 
@@ -144,8 +143,8 @@ function CreateRequest() {
                             className={`request-type-btn ${requestType === 'Incident' ? 'active' : ''}`}
                             onClick={() => setRequestType('Incident')}
                         >
-                            <h3>Incident</h3>
-                            <p>Report an IT issue</p>
+                            <h3>{t('employee.incident')}</h3>
+                            <p>{t('employee.reportITIssue')}</p>
                         </button>
 
                         <button
@@ -153,73 +152,95 @@ function CreateRequest() {
                             className={`request-type-btn ${requestType === 'Service Request' ? 'active' : ''}`}
                             onClick={() => setRequestType('Service Request')}
                         >
-                            <h3>Service Request</h3>
-                            <p>Request an IT service</p>
+                            <h3>{t('employee.serviceRequest')}</h3>
+                            <p>{t('employee.requestITService')}</p>
                         </button>
 
                     </div>
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="category">Category</label>
+                    <label htmlFor="category">
+                        {t('common.category')}
+                    </label>
 
                     <select
                         id="category"
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
                     >
-                        <option value="">Select a category</option>
-                        <option value="Hardware">Hardware</option>
-                        <option value="Software">Software</option>
-                        <option value="Others">Others</option>
+                        <option value="">
+                            {t('employee.selectCategory')}
+                        </option>
+                        <option value="Hardware">
+                            {t('common.hardware')}
+                        </option>
+                        <option value="Software">
+                            {t('common.software')}
+                        </option>
+                        <option value="Others">
+                            {t('common.others')}
+                        </option>
                     </select>
                 </div>
 
-                {/* Subject */}
                 <div className="form-group">
-                    <label htmlFor="subject">Subject</label>
+                    <label htmlFor="subject">
+                        {t('employee.subject')}
+                    </label>
 
                     <input
                         type="text"
                         id="subject"
-                        placeholder="Enter a brief subject for your request"
+                        placeholder={t('employee.subjectPlaceholder')}
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
                     />
                 </div>
 
-                {/* Description */}
                 <div className="form-group">
-                    <label htmlFor="description">Description</label>
+                    <label htmlFor="description">
+                        {t('employee.description')}
+                    </label>
 
                     <textarea
                         id="description"
-                        placeholder="Describe your issue or request in detail..."
+                        placeholder={t('employee.descriptionPlaceholder')}
                         rows="5"
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
                     />
                 </div>
 
-                {/* Priority */}
                 <div className="form-group">
-                    <label htmlFor="priority">Priority</label>
+                    <label htmlFor="priority">
+                        {t('common.priority')}
+                    </label>
 
                     <select
                         id="priority"
                         value={priority}
                         onChange={(e) => setPriority(e.target.value)}
                     >
-                        <option value="Select">Select</option>
-                        <option value="Low">Low</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Critical">Critical</option>
+                        <option value="Select">
+                            {t('employee.selectPriority')}
+                        </option>
+                        <option value="Low">
+                            {t('common.low')}
+                        </option>
+                        <option value="Medium">
+                            {t('common.medium')}
+                        </option>
+                        <option value="Critical">
+                            {t('common.critical')}
+                        </option>
                     </select>
                 </div>
 
-                {/* Attachment */}
                 <div className="form-group">
-                    <label htmlFor="attachment">Attachment (Optional)</label>
+                    <label htmlFor="attachment">
+                        {t('employee.attachmentOptional')}
+                    </label>
 
                     <input
                         type="file"
@@ -238,36 +259,37 @@ function CreateRequest() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    View
+                                    {t('common.view')}
                                 </a>
 
                                 <button
                                     type="button"
                                     onClick={handleRemoveAttachment}
                                 >
-                                    Remove
+                                    {t('common.remove')}
                                 </button>
                             </div>
                         </div>
                     )}
                 </div>
 
-                {/* Form Actions */}
                 <div className="form-actions">
+
                     <button
                         type="button"
                         className="cancel-btn"
                         onClick={() => navigate('/employee')}
                     >
-                        Cancel
+                        {t('common.cancel')}
                     </button>
 
                     <button
                         type="submit"
                         className="submit-btn"
                     >
-                        Submit Request
+                        {t('employee.submitRequest')}
                     </button>
+
                 </div>
 
             </form>

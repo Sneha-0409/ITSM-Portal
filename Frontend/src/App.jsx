@@ -31,6 +31,7 @@ import AuditLogs from './pages/admin files/AuditLogs.jsx';
 import AdminSettings from './pages/admin files/AdminSettings.jsx';
 
 import { AdminDataProvider } from './context/AdminDataContext.jsx';
+// import { LanguageProvider } from './context/LanguageContext.jsx';
 
 import EngineerLayout from './components/EngineerLayout.jsx';
 
@@ -58,43 +59,43 @@ function App() {
     <BrowserRouter>
       <AdminDataProvider>
         <Routes>
-        <Route path="/" element={<Login />} />
+            <Route path="/" element={<Login />} />
 
-        <Route element={<EmployeeLayout />}>
-          <Route path="/employee" element={<Employee />} />
-          <Route path="/my-tickets" element={<MyTickets />} />
-          <Route path="/my-tickets/:ticketId" element={<TicketDetails />} />
-          <Route path="/create-request" element={<CreateRequest />} />
-          <Route path="/my-assets" element={<MyAssets />} />
-          <Route path="/my-assets/:assetId" element={<AssetDetails />} />
-          <Route path="/knowledge-base" element={<KnowledgeBase />} />
-          <Route
-            path="/knowledge-base/:articleId"
-            element={<KnowledgeArticleDetails />}
-          />
-          <Route path="/announcements" element={<Announcements />} />
-          <Route path="/help-support" element={<HelpSupport />} />
-        </Route>
+            <Route element={<EmployeeLayout />}>
+              <Route path="/employee" element={<Employee />} />
+              <Route path="/my-tickets" element={<MyTickets />} />
+              <Route path="/my-tickets/:ticketId" element={<TicketDetails />} />
+              <Route path="/create-request" element={<CreateRequest />} />
+              <Route path="/my-assets" element={<MyAssets />} />
+              <Route path="/my-assets/:assetId" element={<AssetDetails />} />
+              <Route path="/knowledge-base" element={<KnowledgeBase />} />
+              <Route
+                path="/knowledge-base/:articleId"
+                element={<KnowledgeArticleDetails />}
+              />
+              <Route path="/announcements" element={<Announcements />} />
+              <Route path="/help-support" element={<HelpSupport />} />
+            </Route>
 
-          <Route element={<AdminLayout />}>
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/tickets" element={<AllTickets />} />
-          <Route path="/admin/users" element={<UserManagement />} />
-          <Route path="/admin/engineers" element={<TechnicalEngineers />} />
-          <Route path="/admin/sla" element={<SLAManagement />} />
-          <Route path="/admin/knowledge-base" element={<AdminKnowledgeBase />} />
-          <Route path="/admin/announcements" element={<AdminAnnouncements />} />
-          <Route path="/admin/audit-logs" element={<AuditLogs />} />
-          <Route path="/admin/settings" element={<AdminSettings />} />
-        </Route>
+            <Route element={<AdminLayout />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin/tickets" element={<AllTickets />} />
+              <Route path="/admin/users" element={<UserManagement />} />
+              <Route path="/admin/engineers" element={<TechnicalEngineers />} />
+              <Route path="/admin/sla" element={<SLAManagement />} />
+              <Route path="/admin/knowledge-base" element={<AdminKnowledgeBase />} />
+              <Route path="/admin/announcements" element={<AdminAnnouncements />} />
+              <Route path="/admin/audit-logs" element={<AuditLogs />} />
+              <Route path="/admin/settings" element={<AdminSettings />} />
+            </Route>
 
-          <Route path="/engineer" element={<EngineerLayout />}>
-          <Route index element={<EngineerDashboard />} />
-          <Route path="tickets" element={<EngineerTickets />} />
-          <Route path="history" element={<EngineerHistory />} />
-          <Route path="knowledge-base" element={<EngineerKnowledgeBase />} />
-          <Route path="profile" element={<EngineerProfile />} />
-        </Route>
+            <Route path="/engineer" element={<EngineerLayout />}>
+              <Route index element={<EngineerDashboard />} />
+              <Route path="tickets" element={<EngineerTickets />} />
+              <Route path="history" element={<EngineerHistory />} />
+              <Route path="knowledge-base" element={<EngineerKnowledgeBase />} />
+              <Route path="profile" element={<EngineerProfile />} />
+            </Route>
 
         </Routes>
       </AdminDataProvider>

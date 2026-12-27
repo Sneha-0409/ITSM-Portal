@@ -1,11 +1,13 @@
+
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { assets } from '../../data/assets.js';
 import './AssetDetails.css';
 
 function AssetDetails() {
-
     const { assetId } = useParams();
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
     // Find the asset matching the ID in the URL
     const asset = assets.find((item) => item.id === assetId);
@@ -13,13 +15,24 @@ function AssetDetails() {
     if (!asset) {
         return (
             <div className="asset-not-found">
-                <h2>Asset Not Found</h2>
+                <h2>{t('employee.assetNotFound')}</h2>
                 <button onClick={() => navigate('/my-assets')}>
-                    Back to My Assets
+                    {t('employee.backToMyAssets')}
                 </button>
             </div>
         );
     }
+
+    const getAssetStatus = (status) => {
+        const statusKeys = {
+            Active: 'employee.active',
+            'Under Maintenance': 'employee.underMaintenance'
+        };
+
+        return t(statusKeys[status] || status, {
+            defaultValue: status
+        });
+    };
 
     return (
         <div className="asset-details-page">
@@ -27,45 +40,45 @@ function AssetDetails() {
             <div className="asset-details-heading">
                 <div>
                     <h1>{asset.name}</h1>
-                    <p>Asset ID: {asset.id}</p>
+                    <p>{t('employee.assetId')}: {asset.id}</p>
                 </div>
 
                 <button
                     onClick={() => navigate('/my-assets')}
                     className="back-assets-btn"
                 >
-                    Back to My Assets
+                    {t('employee.backToMyAssets')}
                 </button>
             </div>
 
             <div className="asset-information-card">
-                <h2>Asset Information</h2>
+                <h2>{t('employee.assetInformation')}</h2>
 
                 <div className="asset-info-grid">
 
                     <div className="asset-info-item">
-                        <label>Asset ID</label>
+                        <label>{t('employee.assetId')}</label>
                         <p>{asset.id}</p>
                     </div>
 
                     <div className="asset-info-item">
-                        <label>Asset Name</label>
+                        <label>{t('employee.assetName')}</label>
                         <p>{asset.name}</p>
                     </div>
 
                     <div className="asset-info-item">
-                        <label>Serial Number</label>
+                        <label>{t('employee.serialNumber')}</label>
                         <p>{asset.serialNumber}</p>
                     </div>
 
                     <div className="asset-info-item">
-                        <label>Assigned Date</label>
+                        <label>{t('employee.assignedDate')}</label>
                         <p>{asset.assignedDate}</p>
                     </div>
 
                     <div className="asset-info-item">
-                        <label>Asset Status</label>
-                        <p>{asset.status}</p>
+                        <label>{t('employee.assetStatus')}</label>
+                        <p>{getAssetStatus(asset.status)}</p>
                     </div>
 
                 </div>

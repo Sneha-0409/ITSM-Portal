@@ -1,7 +1,9 @@
+
 import './MyTickets.css';
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAdminData } from '../../context/AdminDataContext.jsx';
+import { useTranslation } from 'react-i18next';
 
 const formatAssignmentDate = (date) => {
     if (!date) return 'Historical date unavailable';
@@ -25,10 +27,11 @@ const formatAssignmentDate = (date) => {
 const parseTicketDate = (dateValue) => {
     if (!dateValue) return null;
 
-    //DD/MM/YYYY format
-    if (typeof dateValue === 'string' && /^\d{2}\/\d{2}\/\d{4}$/.test(dateValue)) {
+    if (
+        typeof dateValue === 'string' &&
+        /^\d{2}\/\d{2}\/\d{4}$/.test(dateValue)
+    ) {
         const [day, month, year] = dateValue.split('/').map(Number);
-
         return new Date(year, month - 1, day);
     }
 
@@ -48,41 +51,50 @@ const parseTicketDate = (dateValue) => {
 function MyTickets() {
     const navigate = useNavigate();
     const location = useLocation();
-
     const { tickets } = useAdminData();
+    const { t } = useTranslation();
 
     const currentUser = JSON.parse(
         localStorage.getItem('currentUser') || 'null'
     );
 
-    // Show only tickets created by the logged-in employee.
     const employeeTickets = tickets.filter(
         (ticket) => ticket.employeeEid === currentUser?.eid
     );
 
+    // Keep original English values for filtering.
     const ticketTabs = [
         { label: 'All Tickets', count: employeeTickets.length },
         {
             label: 'Open',
-            count: employeeTickets.filter((ticket) => ticket.status === 'Open').length
+            count: employeeTickets.filter(
+                (ticket) => ticket.status === 'Open'
+            ).length
         },
         {
             label: 'In Progress',
-            count: employeeTickets.filter((ticket) => ticket.status === 'In Progress').length
+            count: employeeTickets.filter(
+                (ticket) => ticket.status === 'In Progress'
+            ).length
         },
         {
             label: 'On Hold',
-            count: employeeTickets.filter((ticket) => ticket.status === 'On Hold').length
+            count: employeeTickets.filter(
+                (ticket) => ticket.status === 'On Hold'
+            ).length
         },
         {
             label: 'Awaiting Confirmation',
-            count: employeeTickets.filter((ticket) => ticket.status === 'Awaiting Confirmation').length
+            count: employeeTickets.filter(
+                (ticket) => ticket.status === 'Awaiting Confirmation'
+            ).length
         },
         {
             label: 'Closed',
-            count: employeeTickets.filter((ticket) => ticket.status === 'Closed').length
+            count: employeeTickets.filter(
+                (ticket) => ticket.status === 'Closed'
+            ).length
         }
-
     ];
 
     const [activeTab, setActiveTab] = useState(
@@ -90,19 +102,13 @@ function MyTickets() {
     );
 
     const [searchTerm, setSearchTerm] = useState('');
-
     const [selectedCategory, setSelectedCategory] = useState('All Categories');
-
     const [selectedPriority, setSelectedPriority] = useState('All Priorities');
-
     const [selectedStatus, setSelectedStatus] = useState('All Statuses');
-
     const [selectedDateRange, setSelectedDateRange] = useState('All Time');
-
     const [currentPage, setCurrentPage] = useState(1);
 
     const filteredTickets = employeeTickets.filter((ticket) => {
-
         const matchesTab =
             activeTab === 'All Tickets' ||
             ticket.status === activeTab;
@@ -123,14 +129,10 @@ function MyTickets() {
             selectedStatus === 'All Statuses' ||
             ticket.status === selectedStatus;
 
-        // console.log('Selected date range:', selectedDateRange);
-
-
         const matchesDateRange =
             selectedDateRange === 'All Time' ||
             (() => {
                 const today = new Date();
-
                 today.setHours(0, 0, 0, 0);
 
                 const ticketDate = parseTicketDate(ticket.createdOn);
@@ -145,22 +147,6 @@ function MyTickets() {
                 return ticketDate >= startDate && ticketDate <= today;
             })();
 
-        // const matchesDateRange = (() => {
-        //     if (selectedDateRange === 'All Time') {
-        //         return true;
-        //     }
-
-        //     const today = new Date();
-        //     const ticketDate = new Date(ticket.createdOn);
-
-        //     const days = Number(selectedDateRange.split(' ')[1]);
-
-        //     const differenceInTime = today - ticketDate;
-        //     const differenceInDays = differenceInTime / (1000 * 60 * 60 * 24);
-
-        //     return differenceInDays <= days && differenceInDays >= 0;
-        // })();
-
         return (
             matchesTab &&
             matchesSearch &&
@@ -171,9 +157,7 @@ function MyTickets() {
         );
     });
 
-    // Pagination configuration
     const ticketsPerPage = 3;
-
     const totalTickets = filteredTickets.length;
 
     const totalPages = Math.max(
@@ -181,9 +165,7 @@ function MyTickets() {
         Math.ceil(totalTickets / ticketsPerPage)
     );
 
-    // Keep the current page within the valid range
     const effectivePage = Math.min(currentPage, totalPages);
-
     const startIndex = (effectivePage - 1) * ticketsPerPage;
 
     const endIndex = Math.min(
@@ -191,21 +173,58 @@ function MyTickets() {
         totalTickets
     );
 
-    // Tickets displayed on the current page
     const paginatedTickets = filteredTickets.slice(
         startIndex,
         endIndex
     );
+
+    // Translation labels for tab values.
+    const getTabLabel = (label) => {
+        const keys = {
+            'All Tickets': 'employee.allTickets',
+            'Open': 'common.open',
+            'In Progress': 'common.inProgress',
+            'On Hold': 'common.onHold',
+            'Awaiting Confirmation': 'common.awaitingConfirmation',
+            'Closed': 'common.closed'
+        };
+
+        return t(keys[label] || label);
+    };
+
+    const getCategoryLabel = (category) => {
+        const keys = {
+            Hardware: 'common.hardware',
+            Software: 'common.software',
+            Others: 'common.others'
+        };
+
+        return t(keys[category] || category);
+    };
+
+    const getStatusLabel = (status) => {
+        const keys = {
+            Open: 'common.open',
+            'In Progress': 'common.inProgress',
+            'On Hold': 'common.onHold',
+            'Awaiting Confirmation': 'common.awaitingConfirmation',
+            Closed: 'common.closed',
+            Pending: 'common.pending'
+        };
+
+        return t(keys[status] || status);
+    };
 
     return (
         <div className="my-tickets-page">
 
             <div className="tickets-heading">
                 <div>
-                    <h1>My Tickets</h1>
+                    <h1>{t('employee.myTickets')}</h1>
+
                     <div className="tickets-welcome">
                         <div className="tickets-divider"></div>
-                        <p>View, track and manage your service requests</p>
+                        <p>{t('employee.trackManageRequests')}</p>
                     </div>
                 </div>
 
@@ -213,9 +232,8 @@ function MyTickets() {
                     className="create-request-btn"
                     onClick={() => navigate('/create-request')}
                 >
-                    + Create New Request
+                    + {t('employee.createNewRequest')}
                 </button>
-
             </div>
 
             <div className="tickets-panel">
@@ -225,177 +243,233 @@ function MyTickets() {
                         {ticketTabs.map((tab) => (
                             <button
                                 key={tab.label}
-                                className={activeTab === tab.label ? 'active' : ''}
-                                // onClick={() => setActiveTab(tab.label)}
+                                className={
+                                    activeTab === tab.label ? 'active' : ''
+                                }
                                 onClick={() => {
                                     setActiveTab(tab.label);
+                                    setCurrentPage(1);
                                 }}
                             >
-                                {tab.label}
-                                <span className="count">({tab.count})</span>
+                                {getTabLabel(tab.label)}
+                                <span className="count">
+                                    ({tab.count})
+                                </span>
                             </button>
                         ))}
                     </div>
 
                     <div className="ticket-filters">
+
                         <div className="search-box">
-                            <input type="text"
-                                placeholder="Search by Ticket ID, Subject or Keyword"
+                            <input
+                                type="text"
+                                placeholder={t('employee.searchTickets')}
                                 value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
+                                onChange={(e) => {
+                                    setSearchTerm(e.target.value);
+                                    setCurrentPage(1);
+                                }}
                             />
                         </div>
 
-                        <select className="search-optn"
+                        <select
+                            className="search-optn"
                             value={selectedCategory}
-                            onChange={(e) => setSelectedCategory(e.target.value)}
+                            onChange={(e) => {
+                                setSelectedCategory(e.target.value);
+                                setCurrentPage(1);
+                            }}
                         >
-                            <option value="All Categories">All Categories</option>
-                            <option value="Hardware">Hardware</option>
-                            <option value="Software">Software</option>
-                            <option value="Others">Others</option>
+                            <option value="All Categories">
+                                {t('employee.allCategories')}
+                            </option>
+                            <option value="Hardware">
+                                {t('common.hardware')}
+                            </option>
+                            <option value="Software">
+                                {t('common.software')}
+                            </option>
+                            <option value="Others">
+                                {t('common.others')}
+                            </option>
                         </select>
 
-                        <select className="search-optn"
+                        <select
+                            className="search-optn"
                             value={selectedPriority}
-                            onChange={(e) => setSelectedPriority(e.target.value)}
+                            onChange={(e) => {
+                                setSelectedPriority(e.target.value);
+                                setCurrentPage(1);
+                            }}
                         >
-                            <option value="All Priorities">All Priorities</option>
-                            <option value="Low">Low</option>
-                            <option value="Medium">Medium</option>
-                            <option value="Critical">Critical</option>
+                            <option value="All Priorities">
+                                {t('employee.allPriorities')}
+                            </option>
+                            <option value="Low">
+                                {t('common.low')}
+                            </option>
+                            <option value="Medium">
+                                {t('common.medium')}
+                            </option>
+                            <option value="Critical">
+                                {t('common.critical')}
+                            </option>
                         </select>
 
-                        {/* <select className="search-optn"
-                            value={selectedStatus}
-                            onChange={(e) => setSelectedStatus(e.target.value)}
-                        >
-                            <option value="All Statuses">All Statuses</option>
-                            <option value="Open">Open</option>
-                            <option value="In Progress">In Progress</option>
-                            <option value="On Hold">On Hold</option>
-                            <option value="Awaiting Confirmation">Awaiting Confirmation</option>
-                            <option value="Closed">Closed</option>
-                        </select> */}
-
-                        <select className="search-optn"
+                        <select
+                            className="search-optn"
                             value={selectedDateRange}
-                            onChange={(e) => setSelectedDateRange(e.target.value)}
+                            onChange={(e) => {
+                                setSelectedDateRange(e.target.value);
+                                setCurrentPage(1);
+                            }}
                         >
-                            <option value="All Time">All Time</option>
-                            <option value="Last 7 Days">Last 7 Days</option>
-                            <option value="Last 30 Days">Last 30 Days</option>
-                            <option value="Last 90 Days">Last 90 Days</option>
+                            <option value="All Time">
+                                {t('employee.allTime')}
+                            </option>
+                            <option value="Last 7 Days">
+                                {t('employee.last7Days')}
+                            </option>
+                            <option value="Last 30 Days">
+                                {t('employee.last30Days')}
+                            </option>
+                            <option value="Last 90 Days">
+                                {t('employee.last90Days')}
+                            </option>
                         </select>
 
                     </div>
+                </div>
 
-                    <div className="tickets-table-container">
-                        <table className="tickets-table">
+                <div className="tickets-table-container">
+                    <table className="tickets-table">
 
-                            <thead>
+                        <thead>
+                            <tr>
+                                <th>{t('employee.ticketId')}</th>
+                                <th>{t('employee.subject')}</th>
+                                <th>{t('common.category')}</th>
+                                <th>{t('common.priority')}</th>
+                                <th>{t('common.status')}</th>
+                                <th>{t('employee.createdOn')}</th>
+                                <th>{t('employee.assignedOn')}</th>
+                                <th>{t('employee.lastUpdated')}</th>
+                                <th>{t('common.actions')}</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {paginatedTickets.length === 0 ? (
                                 <tr>
-                                    <th>Ticket ID</th>
-                                    <th>Subject</th>
-                                    <th>Category</th>
-                                    <th>Priority</th>
-                                    <th>Status</th>
-                                    <th>Created On</th>
-                                    <th>Assigned On</th>
-                                    <th>Last Updated</th>
-                                    <th>Actions</th>
+                                    <td
+                                        colSpan="9"
+                                        style={{
+                                            textAlign: 'center',
+                                            padding: '25px'
+                                        }}
+                                    >
+                                        {t('employee.noTicketsFound')}
+                                    </td>
                                 </tr>
-                            </thead>
+                            ) : (
+                                paginatedTickets.map((ticket) => (
+                                    <tr key={ticket.id}>
+                                        <td>{ticket.id}</td>
+                                        <td>{ticket.subject}</td>
+                                        <td>
+                                            {getCategoryLabel(ticket.category)}
+                                        </td>
+                                        <td>
+                                            {t(
+                                                `common.${String(ticket.priority).toLowerCase()}`
+                                            )}
+                                        </td>
+                                        <td>
+                                            {getStatusLabel(ticket.status)}
+                                        </td>
+                                        <td>{ticket.createdOn}</td>
 
-                            <tbody>
-                                {paginatedTickets.length === 0 ? (
-                                    <tr>
-                                        <td
-                                            colSpan="9"
-                                            style={{ textAlign: 'center', padding: '25px' }}
-                                        >
-                                            No tickets found.
+                                        <td>
+                                            {ticket.engineer
+                                                ? formatAssignmentDate(
+                                                    ticket.assignedAt
+                                                )
+                                                : t('employee.notAssigned')}
+                                        </td>
+
+                                        <td>{ticket.createdOn}</td>
+
+                                        <td>
+                                            <button
+                                                onClick={() =>
+                                                    navigate(
+                                                        `/my-tickets/${ticket.id}`
+                                                    )
+                                                }
+                                            >
+                                                {t('common.view')}
+                                            </button>
                                         </td>
                                     </tr>
-                                ) : (
-                                    paginatedTickets.map((ticket) => (
-                                        <tr key={ticket.id}>
-                                            <td>{ticket.id}</td>
-                                            <td>{ticket.subject}</td>
-                                            <td>{ticket.category}</td>
-                                            <td>{ticket.priority}</td>
-                                            <td>{ticket.status}</td>
-                                            <td>{ticket.createdOn}</td>
+                                ))
+                            )}
+                        </tbody>
 
-                                            <td>
-                                                {ticket.engineer
-                                                    ? formatAssignmentDate(ticket.assignedAt)
-                                                    : 'Not assigned'}
-                                            </td>
-
-                                            <td>{ticket.createdOn}</td>
-
-                                            <td>
-                                                <button
-                                                    onClick={() => navigate(`/my-tickets/${ticket.id}`)}
-                                                >
-                                                    View
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))
-                                )}
-                            </tbody>
-
-                        </table>
-                    </div>
-
-                    <div className="tickets-pagination">
-
-                        <span>
-                            Showing {totalTickets === 0 ? 0 : startIndex + 1}
-                            {' – '}
-                            {endIndex} of {totalTickets} tickets
-                        </span>
-
-                        <div className="pagination-controls">
-
-                            <button
-                                className="page-btn"
-                                disabled={effectivePage === 1}
-                                onClick={() => setCurrentPage(effectivePage - 1)}
-                            >
-                                ‹
-                            </button>
-
-                            {Array.from(
-                                { length: totalPages },
-                                (_, index) => index + 1
-                            ).map((page) => (
-                                <button
-                                    key={page}
-                                    className={`page-btn ${effectivePage === page ? 'active' : ''}`}
-                                    onClick={() => setCurrentPage(page)}
-                                >
-                                    {page}
-                                </button>
-                            ))}
-
-                            <button
-                                className="page-btn"
-                                disabled={effectivePage === totalPages}
-                                onClick={() => setCurrentPage(effectivePage + 1)}
-                            >
-                                ›
-                            </button>
-
-                        </div>
-                    </div>
-
+                    </table>
                 </div>
+
+                <div className="tickets-pagination">
+
+                    <span>
+                        {t('employee.showing')}{' '}
+                        {totalTickets === 0 ? 0 : startIndex + 1}
+                        {' – '}
+                        {endIndex} {t('employee.of')}{' '}
+                        {totalTickets} {t('employee.tickets')}
+                    </span>
+
+                    <div className="pagination-controls">
+
+                        <button
+                            className="page-btn"
+                            disabled={effectivePage === 1}
+                            onClick={() =>
+                                setCurrentPage(effectivePage - 1)
+                            }
+                        >
+                            ‹
+                        </button>
+
+                        {Array.from(
+                            { length: totalPages },
+                            (_, index) => index + 1
+                        ).map((page) => (
+                            <button
+                                key={page}
+                                className={`page-btn ${effectivePage === page ? 'active' : ''
+                                    }`}
+                                onClick={() => setCurrentPage(page)}
+                            >
+                                {page}
+                            </button>
+                        ))}
+
+                        <button
+                            className="page-btn"
+                            disabled={effectivePage === totalPages}
+                            onClick={() =>
+                                setCurrentPage(effectivePage + 1)
+                            }
+                        >
+                            ›
+                        </button>
+
+                    </div>
+                </div>
+
             </div>
         </div>
-
     );
 }
 

@@ -178,6 +178,15 @@ function EngineerLayout() {
         return localStorage.getItem('engineerHighContrast') === 'true';
     });
 
+    const [language, setLanguage] = useState(() => {
+        return localStorage.getItem('engineerLanguage') || 'en';
+    });
+
+    const changeLanguage = (lang) => {
+        setLanguage(lang);
+        localStorage.setItem('engineerLanguage', lang);
+    };
+
     const decreaseFont = () => {
         const newSize = Math.max(0.7, fontScale - 0.15);
         setFontScale(newSize);
@@ -247,9 +256,21 @@ function EngineerLayout() {
                     </div>
 
                     <div className="language-controls">
-                        <button>हिन्दी</button>
+                        <button
+                            className={language === 'hi' ? 'active' : ''}
+                            onClick={() => changeLanguage('hi')}
+                        >
+                            हिन्दी
+                        </button>
+
                         <span>|</span>
-                        <button>English</button>
+
+                        <button
+                            className={language === 'en' ? 'active' : ''}
+                            onClick={() => changeLanguage('en')}
+                        >
+                            English
+                        </button>
                     </div>
                 </div>
             </header>
