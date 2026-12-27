@@ -4,6 +4,7 @@ import {
     Search, BookOpen, Network, Monitor, KeyRound,
     Printer, X, ArrowRight
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import './EngineerKnowledgeBase.css';
 
 const articles = [
@@ -69,9 +70,17 @@ const articles = [
     }
 ];
 
-const categories = ['All', 'Network', 'Hardware', 'Software', 'Access Management'];
+const categories = [
+    'All',
+    'Network',
+    'Hardware',
+    'Software',
+    'Access Management'
+];
 
 function EngineerKnowledgeBase() {
+    const { t } = useTranslation();
+
     const [search, setSearch] = useState('');
     const [category, setCategory] = useState('All');
     const [selectedArticle, setSelectedArticle] = useState(null);
@@ -81,25 +90,37 @@ function EngineerKnowledgeBase() {
             const matchesCategory =
                 category === 'All' || article.category === category;
 
-            const text = `${article.title} ${article.summary} ${article.id}`.toLowerCase();
+            const translatedTitle = t(
+                `engineer.knowledgeBase.articleData.${article.id}.title`
+            );
+
+            const translatedSummary = t(
+                `engineer.knowledgeBase.articleData.${article.id}.summary`
+            );
+
+            const text = `${translatedTitle} ${translatedSummary} ${article.id}`.toLowerCase();
+
             const matchesSearch = text.includes(search.toLowerCase());
 
             return matchesCategory && matchesSearch;
         });
-    }, [search, category]);
+    }, [search, category, t]);
 
     return (
         <div className="engineer-page">
             <div className="engineer-page-heading">
                 <div>
-                    <p className="engineer-eyebrow">ENGINEER WORKSPACE</p>
-                    <h1>Knowledge Base</h1>
-                    <p>Find troubleshooting guidance and technical support references.</p>
+                    <p className="engineer-eyebrow">
+                        {t('engineer.knowledgeBase.eyebrow')}
+                    </p>
+                    <h1>{t('engineer.knowledgeBase.title')}</h1>
+                    <p>{t('engineer.knowledgeBase.description')}</p>
                 </div>
+
                 <div className="engineer-kb-count">
                     <BookOpen size={19} />
                     <strong>{articles.length}</strong>
-                    <span>Articles</span>
+                    <span>{t('engineer.knowledgeBase.articles')}</span>
                 </div>
             </div>
 
@@ -107,7 +128,7 @@ function EngineerKnowledgeBase() {
                 <Search size={19} />
                 <input
                     type="text"
-                    placeholder="Search articles, topics or keywords..."
+                    placeholder={t('engineer.knowledgeBase.searchPlaceholder')}
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                 />
@@ -120,21 +141,25 @@ function EngineerKnowledgeBase() {
                         className={category === item ? 'active' : ''}
                         onClick={() => setCategory(item)}
                     >
-                        {item}
+                        {t(`engineer.knowledgeBase.categories.${item}`)}
                     </button>
                 ))}
             </div>
 
             <div className="engineer-kb-results-heading">
-                <h2>Technical Articles</h2>
-                <span>{filteredArticles.length} article(s)</span>
+                <h2>{t('engineer.knowledgeBase.technicalArticles')}</h2>
+                <span>
+                    {t('engineer.knowledgeBase.articleCount', {
+                        count: filteredArticles.length
+                    })}
+                </span>
             </div>
 
             {filteredArticles.length === 0 ? (
                 <div className="engineer-kb-empty">
                     <BookOpen size={35} />
-                    <h3>No articles found</h3>
-                    <p>Try another keyword or category.</p>
+                    <h3>{t('engineer.knowledgeBase.noArticles')}</h3>
+                    <p>{t('engineer.knowledgeBase.noArticlesHint')}</p>
                 </div>
             ) : (
                 <div className="engineer-articles-grid">
@@ -142,7 +167,10 @@ function EngineerKnowledgeBase() {
                         const Icon = article.icon;
 
                         return (
-                            <article className="engineer-article-card" key={article.id}>
+                            <article
+                                className="engineer-article-card"
+                                key={article.id}
+                            >
                                 <div className="engineer-article-top">
                                     <div className="engineer-article-icon">
                                         <Icon size={22} />
@@ -151,14 +179,19 @@ function EngineerKnowledgeBase() {
                                 </div>
 
                                 <span className="engineer-article-category">
-                                    {article.category}
+                                    {t(`engineer.knowledgeBase.categories.${article.category}`)}
                                 </span>
 
-                                <h3>{article.title}</h3>
-                                <p>{article.summary}</p>
+                                <h3>
+                                    {t(`engineer.knowledgeBase.articleData.${article.id}.title`)}
+                                </h3>
+                                <p>
+                                    {t(`engineer.knowledgeBase.articleData.${article.id}.summary`)}
+                                </p>
 
                                 <button onClick={() => setSelectedArticle(article)}>
-                                    Read article <ArrowRight size={15} />
+                                    {t('engineer.knowledgeBase.readArticle')}
+                                    <ArrowRight size={15} />
                                 </button>
                             </article>
                         );
@@ -177,34 +210,47 @@ function EngineerKnowledgeBase() {
                     >
                         <div className="engineer-modal-header">
                             <div>
-                                <p>{selectedArticle.id} · {selectedArticle.category}</p>
-                                <h2>{selectedArticle.title}</h2>
+                                <p>
+                                    {selectedArticle.id} · {t(`engineer.knowledgeBase.categories.${selectedArticle.category}`)}
+                                </p>
+                                <h2>
+                                    {t(`engineer.knowledgeBase.articleData.${selectedArticle.id}.title`)}
+                                </h2>
                             </div>
+
                             <button
                                 className="engineer-modal-close"
                                 onClick={() => setSelectedArticle(null)}
-                                aria-label="Close article"
+                                aria-label={t('engineer.knowledgeBase.closeArticle')}
                             >
                                 <X size={19} />
                             </button>
                         </div>
 
                         <div className="engineer-modal-body">
-                            <p className="engineer-kb-summary">{selectedArticle.summary}</p>
+                            <p className="engineer-kb-summary">
+                                {t(`engineer.knowledgeBase.articleData.${selectedArticle.id}.summary`)}
+                            </p>
 
-                            <h3>Recommended Troubleshooting Steps</h3>
+                            <h3>
+                                {t('engineer.knowledgeBase.troubleshootingSteps')}
+                            </h3>
+
                             <ol className="engineer-kb-steps">
                                 {selectedArticle.steps.map((step, index) => (
-                                    <li key={index}>{step}</li>
+                                    <li key={index}>
+                                        {t(`engineer.knowledgeBase.articleData.${selectedArticle.id}.steps.${index}`)}
+                                    </li>
                                 ))}
                             </ol>
 
                             <div className="engineer-kb-contact">
-                                <strong>Designated NCL contact</strong>
+                                <strong>
+                                    {t('engineer.knowledgeBase.designatedContact')}
+                                </strong>
                                 <p>{selectedArticle.officer}</p>
                                 <small>
-                                    Placeholder contact. Confirm the responsible NCL officer
-                                    before using this information operationally.
+                                    {t('engineer.knowledgeBase.contactDisclaimer')}
                                 </small>
                             </div>
                         </div>
@@ -214,7 +260,7 @@ function EngineerKnowledgeBase() {
                                 className="engineer-kb-close-button"
                                 onClick={() => setSelectedArticle(null)}
                             >
-                                Close article
+                                {t('engineer.knowledgeBase.closeArticle')}
                             </button>
                         </div>
                     </div>

@@ -5,11 +5,13 @@ import {
     CheckCircle, Clock, Ticket, Activity
 } from 'lucide-react';
 import { useAdminData } from '../../context/AdminDataContext';
+import { useTranslation } from 'react-i18next';
 import './EngineerProfile.css';
 
 const CURRENT_ENGINEER_NAME = 'Amit Verma';
 
 function EngineerProfile() {
+    const { t } = useTranslation();
     const { engineers, setEngineers, tickets } = useAdminData();
 
     const engineer = engineers.find(
@@ -46,9 +48,9 @@ function EngineerProfile() {
             <div className="engineer-page">
                 <div className="engineer-profile-not-found">
                     <User size={35} />
-                    <h2>Engineer profile not found</h2>
+                    <h2>{t('engineer.profile.notFound')}</h2>
                     <p>
-                        The engineer record could not be found in the current portal data.
+                        {t('engineer.profile.notFoundDescription')}
                     </p>
                 </div>
             </div>
@@ -61,9 +63,11 @@ function EngineerProfile() {
         <div className="engineer-page">
             <div className="engineer-page-heading">
                 <div>
-                    <p className="engineer-eyebrow">ENGINEER WORKSPACE</p>
-                    <h1>My Profile</h1>
-                    <p>View your registered information and work summary.</p>
+                    <p className="engineer-eyebrow">
+                        {t('engineer.profile.eyebrow')}
+                    </p>
+                    <h1>{t('engineer.profile.title')}</h1>
+                    <p>{t('engineer.profile.description')}</p>
                 </div>
             </div>
 
@@ -74,14 +78,18 @@ function EngineerProfile() {
                     </div>
                     <div>
                         <h2>{engineer.name}</h2>
-                        <p>Technical Engineer</p>
-                        <span className="engineer-profile-id">{engineer.id}</span>
+                        <p>{t('engineer.profile.role')}</p>
+                        <span className="engineer-profile-id">
+                            {engineer.id}
+                        </span>
                     </div>
                 </div>
 
                 <div className="engineer-profile-content">
                     <div className="engineer-profile-section-title">
-                        <h3>Personal & Professional Information</h3>
+                        <h3>
+                            {t('engineer.profile.personalProfessionalInfo')}
+                        </h3>
                         <ShieldCheck size={19} />
                     </div>
 
@@ -89,7 +97,7 @@ function EngineerProfile() {
                         <div className="engineer-profile-info-item">
                             <User size={18} />
                             <div>
-                                <span>Full Name</span>
+                                <span>{t('engineer.profile.fullName')}</span>
                                 <strong>{engineer.name || '—'}</strong>
                             </div>
                         </div>
@@ -97,7 +105,7 @@ function EngineerProfile() {
                         <div className="engineer-profile-info-item">
                             <Briefcase size={18} />
                             <div>
-                                <span>Employee ID</span>
+                                <span>{t('engineer.profile.employeeId')}</span>
                                 <strong>{engineer.eid || '—'}</strong>
                             </div>
                         </div>
@@ -105,32 +113,38 @@ function EngineerProfile() {
                         <div className="engineer-profile-info-item">
                             <Mail size={18} />
                             <div>
-                                <span>Email Address</span>
-                                <strong>{engineer.email || 'Not provided'}</strong>
+                                <span>{t('engineer.profile.email')}</span>
+                                <strong>
+                                    {engineer.email || t('engineer.profile.notProvided')}
+                                </strong>
                             </div>
                         </div>
 
                         <div className="engineer-profile-info-item">
                             <Building2 size={18} />
                             <div>
-                                <span>Department</span>
-                                <strong>{engineer.department || 'Not specified'}</strong>
+                                <span>{t('engineer.profile.department')}</span>
+                                <strong>
+                                    {engineer.department || t('engineer.profile.notSpecified')}
+                                </strong>
                             </div>
                         </div>
 
                         <div className="engineer-profile-info-item">
                             <Briefcase size={18} />
                             <div>
-                                <span>Specialization</span>
-                                <strong>{engineer.specialization || 'Not specified'}</strong>
+                                <span>{t('engineer.profile.specialization')}</span>
+                                <strong>
+                                    {engineer.specialization || t('engineer.profile.notSpecified')}
+                                </strong>
                             </div>
                         </div>
 
                         <div className="engineer-profile-info-item">
                             <ShieldCheck size={18} />
                             <div>
-                                <span>System Role</span>
-                                <strong>Technical Engineer</strong>
+                                <span>{t('engineer.profile.systemRole')}</span>
+                                <strong>{t('engineer.profile.role')}</strong>
                             </div>
                         </div>
                     </div>
@@ -140,51 +154,76 @@ function EngineerProfile() {
             <div className="engineer-profile-lower-grid">
                 <section className="engineer-profile-card engineer-availability-card">
                     <div className="engineer-profile-section-title">
-                        <h3>Availability Status</h3>
+                        <h3>{t('engineer.profile.availabilityStatus')}</h3>
                         <Activity size={19} />
                     </div>
 
                     <div className="engineer-availability-current">
-                        <span className={`engineer-availability-dot ${availability.toLowerCase().replace(/\s+/g, '-')
-                            }`} />
+                        <span
+                            className={`engineer-availability-dot ${availability.toLowerCase().replace(/\s+/g, '-')}`}
+                        />
                         <div>
-                            <strong>{availability}</strong>
-                            <p>Your current availability in the ITSM portal</p>
+                            <strong>
+                                {t(`engineer.profile.availability.${availability}`)}
+                            </strong>
+                            <p>
+                                {t('engineer.profile.currentAvailabilityDescription')}
+                            </p>
                         </div>
                     </div>
 
-                    <label htmlFor="engineer-availability">Update availability</label>
+                    <label htmlFor="engineer-availability">
+                        {t('engineer.profile.updateAvailability')}
+                    </label>
+
                     <select
                         id="engineer-availability"
                         value={availability}
                         onChange={(event) => updateAvailability(event.target.value)}
                     >
-                        <option value="Available">Available</option>
-                        <option value="Busy">Busy</option>
-                        <option value="On Leave">On Leave</option>
+                        <option value="Available">
+                            {t('engineer.profile.availability.Available')}
+                        </option>
+                        <option value="Busy">
+                            {t('engineer.profile.availability.Busy')}
+                        </option>
+                        <option value="On Leave">
+                            {t('engineer.profile.availability.On Leave')}
+                        </option>
                     </select>
 
                     <p className="engineer-profile-note">
-                        Availability is used by the Admin when assigning tickets.
+                        {t('engineer.profile.availabilityNote')}
                     </p>
                 </section>
 
                 <section className="engineer-profile-card engineer-work-summary">
                     <div className="engineer-profile-section-title">
-                        <h3>Work Summary</h3>
+                        <h3>{t('engineer.profile.workSummary')}</h3>
                         <Ticket size={19} />
                     </div>
 
                     <div className="engineer-summary-row">
-                        <span><Ticket size={16} /> Total Assigned</span>
+                        <span>
+                            <Ticket size={16} />
+                            {t('engineer.profile.totalAssigned')}
+                        </span>
                         <strong>{myTickets.length}</strong>
                     </div>
+
                     <div className="engineer-summary-row">
-                        <span><Clock size={16} /> Active Tickets</span>
+                        <span>
+                            <Clock size={16} />
+                            {t('engineer.profile.activeTickets')}
+                        </span>
                         <strong>{activeCount}</strong>
                     </div>
+
                     <div className="engineer-summary-row">
-                        <span><CheckCircle size={16} /> Resolved / Closed</span>
+                        <span>
+                            <CheckCircle size={16} />
+                            {t('engineer.profile.resolvedClosed')}
+                        </span>
                         <strong>{resolvedCount}</strong>
                     </div>
                 </section>

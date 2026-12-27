@@ -1,10 +1,13 @@
 
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+
 import {
     Ticket, Clock, CheckCircle, AlertTriangle,
     ArrowRight, CalendarDays, Activity
 } from 'lucide-react';
+
 import { useAdminData } from '../../context/AdminDataContext';
 import './EngineerDashboard.css';
 
@@ -12,6 +15,8 @@ const CURRENT_ENGINEER_NAME = 'Amit Verma';
 
 function EngineerDashboard() {
     const navigate = useNavigate();
+    const { t, i18n } = useTranslation();
+
     const { tickets, engineers } = useAdminData();
 
     const engineer = engineers.find(
@@ -47,25 +52,25 @@ function EngineerDashboard() {
 
     const stats = [
         {
-            label: 'Total Assigned',
+            label: t('engineer.dashboard.totalAssigned'),
             value: myTickets.length,
             icon: Ticket,
             color: 'blue'
         },
         {
-            label: 'Active Tickets',
+            label: t('engineer.dashboard.activeTickets'),
             value: activeTickets.length,
             icon: Clock,
             color: 'orange'
         },
         {
-            label: 'Resolved Tickets',
+            label: t('engineer.dashboard.resolvedTickets'),
             value: resolvedTickets.length,
             icon: CheckCircle,
             color: 'green'
         },
         {
-            label: 'Critical Priority',
+            label: t('engineer.dashboard.criticalPriority'),
             value: criticalTickets.length,
             icon: AlertTriangle,
             color: 'red'
@@ -78,22 +83,52 @@ function EngineerDashboard() {
     const getStatusClass = (status) =>
         (status || 'open').toLowerCase().replace(/\s+/g, '-');
 
+    const getPriorityLabel = (priority) => {
+        const key = (priority || '').toLowerCase();
+        return t(`engineer.dashboard.priorities.${key}`, {
+            defaultValue: priority
+        });
+    };
+
+    const getStatusLabel = (status) => {
+        const key = (status || '').toLowerCase().replace(/\s+/g, '');
+        return t(`engineer.dashboard.statuses.${key}`, {
+            defaultValue: status
+        });
+    };
+
+    const formattedDate = new Date().toLocaleDateString(
+        i18n.language?.startsWith('hi') ? 'hi-IN' : 'en-IN',
+        {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+        }
+    );
+
     return (
         <div className="engineer-page">
+
             <div className="engineer-welcome">
                 <div>
-                    <p className="engineer-eyebrow">ENGINEER WORKSPACE</p>
-                    <h1>Welcome back, {CURRENT_ENGINEER_NAME}</h1>
-                    <p>Here is an overview of your assigned IT service tickets.</p>
+                    <p className="engineer-eyebrow">
+                        {t('engineer.dashboard.workspace')}
+                    </p>
+
+                    <h1>
+                        {t('engineer.dashboard.welcome', {
+                            name: CURRENT_ENGINEER_NAME
+                        })}
+                    </h1>
+
+                    <p>
+                        {t('engineer.dashboard.overview')}
+                    </p>
                 </div>
 
                 <div className="engineer-date">
                     <CalendarDays size={17} />
-                    {new Date().toLocaleDateString('en-IN', {
-                        day: '2-digit',
-                        month: 'short',
-                        year: 'numeric'
-                    })}
+                    {formattedDate}
                 </div>
             </div>
 
@@ -106,6 +141,7 @@ function EngineerDashboard() {
                             <div className={`engineer-stat-icon ${stat.color}`}>
                                 <Icon size={21} />
                             </div>
+
                             <div>
                                 <p>{stat.label}</p>
                                 <h2>{stat.value}</h2>
@@ -116,37 +152,53 @@ function EngineerDashboard() {
             </section>
 
             <section className="engineer-dashboard-grid">
+
                 <div className="engineer-panel engineer-recent-panel">
+
                     <div className="engineer-panel-header">
                         <div>
-                            <h2>Recently Assigned Tickets</h2>
-                            <p>Your latest assigned service requests</p>
+                            <h2>
+                                {t('engineer.dashboard.recentlyAssigned')}
+                            </h2>
+
+                            <p>
+                                {t('engineer.dashboard.latestRequests')}
+                            </p>
                         </div>
+
                         <button
                             className="engineer-link-button"
                             onClick={() => navigate('/engineer/tickets')}
                         >
-                            View all <ArrowRight size={15} />
+                            {t('engineer.dashboard.viewAll')}
+                            <ArrowRight size={15} />
                         </button>
                     </div>
 
                     {recentTickets.length === 0 ? (
                         <div className="engineer-empty-state">
                             <Ticket size={32} />
-                            <h3>No tickets assigned</h3>
-                            <p>Tickets assigned to you by the Admin will appear here.</p>
+
+                            <h3>
+                                {t('engineer.dashboard.noTickets')}
+                            </h3>
+
+                            <p>
+                                {t('engineer.dashboard.noTicketsDescription')}
+                            </p>
                         </div>
                     ) : (
                         <div className="engineer-table-wrapper">
                             <table className="engineer-table">
                                 <thead>
                                     <tr>
-                                        <th>Ticket ID</th>
-                                        <th>Subject</th>
-                                        <th>Priority</th>
-                                        <th>Status</th>
+                                        <th>{t('engineer.dashboard.ticketId')}</th>
+                                        <th>{t('engineer.dashboard.subject')}</th>
+                                        <th>{t('engineer.dashboard.priority')}</th>
+                                        <th>{t('engineer.dashboard.status')}</th>
                                     </tr>
                                 </thead>
+
                                 <tbody>
                                     {recentTickets.map((ticket) => (
                                         <tr
@@ -154,16 +206,25 @@ function EngineerDashboard() {
                                             onClick={() => navigate('/engineer/tickets')}
                                             className="engineer-clickable-row"
                                         >
-                                            <td className="engineer-ticket-id">{ticket.id}</td>
+                                            <td className="engineer-ticket-id">
+                                                {ticket.id}
+                                            </td>
+
                                             <td>{ticket.subject}</td>
+
                                             <td>
-                                                <span className={`engineer-priority ${getPriorityClass(ticket.priority)}`}>
-                                                    {ticket.priority}
+                                                <span
+                                                    className={`engineer-priority ${getPriorityClass(ticket.priority)}`}
+                                                >
+                                                    {getPriorityLabel(ticket.priority)}
                                                 </span>
                                             </td>
+
                                             <td>
-                                                <span className={`engineer-status ${getStatusClass(ticket.status)}`}>
-                                                    {ticket.status}
+                                                <span
+                                                    className={`engineer-status ${getStatusClass(ticket.status)}`}
+                                                >
+                                                    {getStatusLabel(ticket.status)}
                                                 </span>
                                             </td>
                                         </tr>
@@ -172,20 +233,28 @@ function EngineerDashboard() {
                             </table>
                         </div>
                     )}
+
                 </div>
 
                 <div className="engineer-panel engineer-workload-panel">
+
                     <div className="engineer-panel-header">
                         <div>
-                            <h2>Workload Overview</h2>
-                            <p>Your current ticket distribution</p>
+                            <h2>
+                                {t('engineer.dashboard.workloadOverview')}
+                            </h2>
+
+                            <p>
+                                {t('engineer.dashboard.ticketDistribution')}
+                            </p>
                         </div>
+
                         <Activity size={19} />
                     </div>
 
                     <div className="engineer-workload-number">
                         <strong>{activeTickets.length}</strong>
-                        <span>Active tickets</span>
+                        <span>{t('engineer.dashboard.activeTickets')}</span>
                     </div>
 
                     <div className="engineer-progress-track">
@@ -200,73 +269,139 @@ function EngineerDashboard() {
                     </div>
 
                     <div className="engineer-workload-legend">
-                        <span><i className="legend-blue" /> Active</span>
-                        <span><i className="legend-green" /> Resolved</span>
+                        <span>
+                            <i className="legend-blue" />
+                            {t('engineer.dashboard.active')}
+                        </span>
+
+                        <span>
+                            <i className="legend-green" />
+                            {t('engineer.dashboard.resolved')}
+                        </span>
                     </div>
 
                     <div className="engineer-workload-breakdown">
+
                         <div>
-                            <span>Active tickets</span>
+                            <span>
+                                {t('engineer.dashboard.activeTickets')}
+                            </span>
                             <strong>{activeTickets.length}</strong>
                         </div>
+
                         <div>
-                            <span>Resolved / Closed</span>
+                            <span>
+                                {t('engineer.dashboard.resolvedClosed')}
+                            </span>
                             <strong>{resolvedTickets.length}</strong>
                         </div>
+
                         <div>
-                            <span>Critical priority</span>
+                            <span>
+                                {t('engineer.dashboard.criticalPriority')}
+                            </span>
                             <strong>{criticalTickets.length}</strong>
                         </div>
+
                     </div>
 
                     <p className="engineer-workload-note">
-                        Workload is calculated from tickets currently assigned to your account.
+                        {t('engineer.dashboard.workloadNote')}
                     </p>
+
                 </div>
+
             </section>
 
             {criticalTickets.length > 0 && (
                 <div className="engineer-alert">
                     <AlertTriangle size={20} />
+
                     <div>
-                        <strong>Critical tickets require attention</strong>
+                        <strong>
+                            {t('engineer.dashboard.criticalAlertTitle')}
+                        </strong>
+
                         <p>
-                            You currently have {criticalTickets.length} critical-priority
-                            ticket(s) assigned to you.
+                            {t('engineer.dashboard.criticalAlertDescription', {
+                                count: criticalTickets.length
+                            })}
                         </p>
                     </div>
+
                     <button onClick={() => navigate('/engineer/tickets')}>
-                        Review tickets <ArrowRight size={15} />
+                        {t('engineer.dashboard.reviewTickets')}
+                        <ArrowRight size={15} />
                     </button>
                 </div>
             )}
 
             <section className="engineer-quick-section">
-                <h2>Quick Access</h2>
+
+                <h2>{t('engineer.dashboard.quickAccess')}</h2>
+
                 <div className="engineer-quick-grid">
+
                     <button onClick={() => navigate('/engineer/tickets')}>
                         <Ticket size={20} />
-                        <span><strong>My Assigned Tickets</strong><small>View and investigate tickets</small></span>
+
+                        <span>
+                            <strong>
+                                {t('engineer.dashboard.myAssignedTickets')}
+                            </strong>
+
+                            <small>
+                                {t('engineer.dashboard.viewInvestigateTickets')}
+                            </small>
+                        </span>
+
                         <ArrowRight size={17} />
                     </button>
+
                     <button onClick={() => navigate('/engineer/history')}>
                         <Clock size={20} />
-                        <span><strong>Ticket History</strong><small>Review assignment history</small></span>
+
+                        <span>
+                            <strong>
+                                {t('engineer.dashboard.ticketHistory')}
+                            </strong>
+
+                            <small>
+                                {t('engineer.dashboard.reviewAssignmentHistory')}
+                            </small>
+                        </span>
+
                         <ArrowRight size={17} />
                     </button>
+
                     <button onClick={() => navigate('/engineer/knowledge-base')}>
                         <Activity size={20} />
-                        <span><strong>Knowledge Base</strong><small>Find troubleshooting guidance</small></span>
+
+                        <span>
+                            <strong>
+                                {t('engineer.dashboard.knowledgeBase')}
+                            </strong>
+
+                            <small>
+                                {t('engineer.dashboard.troubleshootingGuidance')}
+                            </small>
+                        </span>
+
                         <ArrowRight size={17} />
                     </button>
+
                 </div>
             </section>
 
             {engineer && (
                 <p className="engineer-dashboard-footnote">
-                    Signed in as {engineer.name} · {engineer.id}
+                    {t('engineer.dashboard.signedInAs', {
+                        name: engineer.name,
+                        id: engineer.id
+                    })}
                 </p>
             )}
+
         </div>
     );
 }

@@ -619,5 +619,248 @@
     "notificationSaved": "Notification settings saved successfully!",
     "securitySaved": "Security settings saved successfully!"
 }
+    },
+    "engineer": {
+        "layout": {
+            "toggleContrast": "Toggle high contrast",
+            "notifications": "Notifications",
+            "help": "Help",
+            "itDepartment": "IT Department",
+            "dashboard": "Dashboard",
+            "myAssignedTickets": "My Assigned Tickets",
+            "ticketHistory": "Ticket History",
+            "knowledgeBase": "Knowledge Base",
+            "myProfile": "My Profile",
+            "itSupport": "IT Support",
+            "termsAndConditions": "Terms & Conditions"
+        },
+        "dashboard": {
+            "workspace": "ENGINEER WORKSPACE",
+            "welcome": "Welcome back, {{name}}",
+            "overview": "Here is an overview of your assigned IT service tickets.",
+            "totalAssigned": "Total Assigned",
+            "activeTickets": "Active Tickets",
+            "resolvedTickets": "Resolved Tickets",
+            "criticalPriority": "Critical Priority",
+            "recentlyAssigned": "Recently Assigned Tickets",
+            "latestRequests": "Your latest assigned service requests",
+            "viewAll": "View all",
+            "noTickets": "No tickets assigned",
+            "noTicketsDescription": "Tickets assigned to you by the Admin will appear here.",
+            "ticketId": "Ticket ID",
+            "subject": "Subject",
+            "priority": "Priority",
+            "status": "Status",
+            "workloadOverview": "Workload Overview",
+            "ticketDistribution": "Your current ticket distribution",
+            "active": "Active",
+            "resolved": "Resolved",
+            "resolvedClosed": "Resolved / Closed",
+            "workloadNote": "Workload is calculated from tickets currently assigned to your account.",
+            "criticalAlertTitle": "Critical tickets require attention",
+            "criticalAlertDescription": "You currently have {{count}} critical-priority ticket(s) assigned to you.",
+            "reviewTickets": "Review tickets",
+            "quickAccess": "Quick Access",
+            "myAssignedTickets": "My Assigned Tickets",
+            "viewInvestigateTickets": "View and investigate tickets",
+            "ticketHistory": "Ticket History",
+            "reviewAssignmentHistory": "Review assignment history",
+            "knowledgeBase": "Knowledge Base",
+            "troubleshootingGuidance": "Find troubleshooting guidance",
+            "signedInAs": "Signed in as {{name}} · {{id}}",
+            "priorities": {
+                "low": "Low",
+                "medium": "Medium",
+                "high": "High",
+                "critical": "Critical"
+            },
+            "statuses": {
+                "open": "Open",
+                "inprogress": "In Progress",
+                "resolved": "Resolved",
+                "closed": "Closed"
+            }
+        },
+        "tickets": {
+            "workspace": "ENGINEER WORKSPACE",
+            "title": "My Assigned Tickets",
+            "subtitle": "View and investigate the service tickets assigned to you.",
+            "assigned": "Assigned",
+            "searchPlaceholder": "Search by ticket ID, subject or category...",
+            "allStatuses": "All Statuses",
+            "allPriorities": "All Priorities",
+            "assignedTicketList": "Assigned Ticket List",
+            "resultCount": "{{count}} result(s)",
+            "noTicketsFound": "No tickets found",
+            "noTicketsDescription": "Try changing your search or filter criteria.",
+            "ticketId": "Ticket ID",
+            "subject": "Subject",
+            "category": "Category",
+            "priority": "Priority",
+            "status": "Status",
+            "createdOn": "Created On",
+            "action": "Action",
+            "view": "View",
+            "ticketDetails": "Ticket Details",
+            "closeTicketDetails": "Close ticket details",
+            "assignedEngineer": "Assigned Engineer",
+            "assignedOn": "ASSIGNED ON",
+            "resolvedOn": "Resolved On",
+            "description": "Description",
+            "noDescription": "No additional description is available for this ticket.",
+            "historicalDateUnavailable": "Historical date unavailable",
+            "notAssigned": "Not assigned",
+            "resolveTicket": "Resolve Ticket",
+            "resolutionInstructions": "After completing the technical work, provide a short explanation of how the issue was resolved.",
+            "resolutionPlaceholder": "Enter resolution details...",
+            "resolutionNoteRequired": "Please enter a resolution note.",
+            "resolveError": "Unable to resolve this ticket. Please check its current status and assignment.",
+            "resolveSuccess": "Ticket successfully marked as resolved.",
+            "markAsResolved": "Mark as Resolved",
+            "close": "Close",
+            "dismiss": "Dismiss",
+            "priorities": {
+                "critical": "Critical",
+                "high": "High",
+                "medium": "Medium",
+                "low": "Low"
+            },
+            "statuses": {
+                "open": "Open",
+                "inprogress": "In Progress",
+                "awaitingconfirmation": "Awaiting Confirmation",
+                "resolved": "Resolved",
+                "closed": "Closed"
+            },
+            "categories": {
+                "hardware": "Hardware",
+                "software": "Software",
+                "others": "Others"
+            }
+        },
+        "history": {
+            "workspace": "ENGINEER WORKSPACE",
+            "title": "Ticket History",
+            "subtitle": "Review the assignment activity associated with your account.",
+            "records": "Records",
+            "info": "This page displays assignment records available in the portal. Older records may not contain an exact assignment timestamp.",
+            "searchPlaceholder": "Search by ticket ID or subject...",
+            "allActivities": "All Activities",
+            "assignmentActivity": "Assignment Activity",
+            "assignmentDescription": "Ticket assignment records linked to you",
+            "resultCount": "{{count}} record(s)",
+            "noRecords": "No history records found",
+            "noRecordsDescription": "Assignment activity associated with your account will appear here.",
+            "ticketId": "Ticket ID",
+            "ticketSubject": "Ticket Subject",
+            "activity": "Activity",
+            "assignmentDate": "Assignment Date",
+            "historicalDateUnavailable": "Historical date unavailable",
+            "actions": {
+                "current": "Current",
+                "reassigned": "Reassigned",
+                "unassigned": "Unassigned",
+                "assignmentUpdated": "Assignment updated"
+            }
+        },
+        "knowledgeBase": {
+            "eyebrow": "ENGINEER WORKSPACE",
+            "title": "Knowledge Base",
+            "description": "Find troubleshooting guidance and technical support references.",
+            "articles": "Articles",
+            "searchPlaceholder": "Search articles, topics or keywords...",
+            "categories": {
+                "All": "All",
+                "Network": "Network",
+                "Hardware": "Hardware",
+                "Software": "Software",
+                "Access Management": "Access Management"
+            },
+            "technicalArticles": "Technical Articles",
+            "articleCount": "{{count}} article(s)",
+            "noArticles": "No articles found",
+            "noArticlesHint": "Try another keyword or category.",
+            "readArticle": "Read article",
+            "closeArticle": "Close article",
+            "troubleshootingSteps": "Recommended Troubleshooting Steps",
+            "designatedContact": "Designated NCL contact",
+            "contactDisclaimer": "Placeholder contact. Confirm the responsible NCL officer before using this information operationally.",
+            "articleData": {
+                "KB-001": {
+                    "title": "Network Connectivity Troubleshooting",
+                    "summary": "Basic checks for network connectivity issues.",
+                    "steps": [
+                        "Check whether the network cable is securely connected.",
+                        "Verify that the network adapter is enabled.",
+                        "Check whether other users in the same area are experiencing the issue.",
+                        "Record the error message and affected system details.",
+                        "Escalate persistent connectivity issues to the designated network team."
+                    ]
+                },
+                "KB-002": {
+                    "title": "Printer Troubleshooting",
+                    "summary": "Initial checks for printer and printing problems.",
+                    "steps": [
+                        "Verify that the printer is powered on.",
+                        "Check paper availability and printer error indicators.",
+                        "Verify the printer connection.",
+                        "Check whether the correct printer is selected.",
+                        "Escalate hardware faults to the designated support team."
+                    ]
+                },
+                "KB-003": {
+                    "title": "Software Not Responding",
+                    "summary": "Initial diagnosis for unresponsive applications.",
+                    "steps": [
+                        "Record the application name and version.",
+                        "Note the exact error message, if available.",
+                        "Check whether the issue affects one user or multiple users.",
+                        "Follow the approved application restart procedure.",
+                        "Escalate recurring failures with the collected diagnostic details."
+                    ]
+                },
+                "KB-004": {
+                    "title": "Password and Account Access",
+                    "summary": "Guidance for account access and authentication issues.",
+                    "steps": [
+                        "Confirm the employee ID and affected application.",
+                        "Record the exact authentication error.",
+                        "Check whether the account is locked, if authorized to do so.",
+                        "Follow the organization-approved password reset process.",
+                        "Never ask users to share their passwords."
+                    ]
+                }
+            }
+        },
+        "profile": {
+            "notFound": "Engineer profile not found",
+            "notFoundDescription": "The engineer record could not be found in the current portal data.",
+            "eyebrow": "ENGINEER WORKSPACE",
+            "title": "My Profile",
+            "description": "View your registered information and work summary.",
+            "role": "Technical Engineer",
+            "personalProfessionalInfo": "Personal & Professional Information",
+            "fullName": "Full Name",
+            "employeeId": "Employee ID",
+            "email": "Email Address",
+            "department": "Department",
+            "specialization": "Specialization",
+            "systemRole": "System Role",
+            "notProvided": "Not provided",
+            "notSpecified": "Not specified",
+            "availabilityStatus": "Availability Status",
+            "currentAvailabilityDescription": "Your current availability in the ITSM portal",
+            "updateAvailability": "Update availability",
+            "availabilityNote": "Availability is used by the Admin when assigning tickets.",
+            "availability": {
+                "Available": "Available",
+                "Busy": "Busy",
+                "On Leave": "On Leave"
+            },
+            "workSummary": "Work Summary",
+            "totalAssigned": "Total Assigned",
+            "activeTickets": "Active Tickets",
+            "resolvedClosed": "Resolved / Closed"
+        }
     }
 }

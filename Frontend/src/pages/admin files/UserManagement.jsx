@@ -74,9 +74,9 @@ function UserManagement() {
 
     const getRoleLabel = (role) => {
         const roleKeys = {
-            'Employee': 'admin.userManagement.employee',
-            'Technical Engineer': 'admin.userManagement.technicalEngineer',
-            'Admin': 'admin.userManagement.admin'
+            Employee: 'admin.userManagement.employee',
+            'Technical Engineer': 'admin.userManagement.technicalEngineers',
+            Admin: 'admin.userManagement.admin'
         };
 
         return t(roleKeys[role] || role, { defaultValue: role });
