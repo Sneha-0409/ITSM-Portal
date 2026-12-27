@@ -467,3 +467,12 @@
     color: #FFFFFF;
     border-top: 1px solid #FFFFFF;
 }
+
+.nav-link.active {
+    min-width: 0;
+}
+
+.nav-link>span:not(.nav-icon) {
+    overflow-wrap: break-word;
+    line-height: 1.25;
+}

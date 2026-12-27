@@ -5,13 +5,14 @@
 
 .my-assets-heading h1 {
     color: #102C50;
-    font-size: 28px;
+    font-size: calc(28px * var(--font-scale, 1));
     margin: 0;
 }
 
 .my-assets-heading p {
     color: #475569;
     margin-top: 8px;
+    font-size: calc(16px * var(--font-scale, 1));
 }
 
 .asset-summary {
@@ -30,14 +31,14 @@
 
 .asset-summary-card h3 {
     color: #64748B;
-    font-size: 15px;
+    font-size: calc(15px * var(--font-scale, 1));
     font-weight: 500;
     margin: 0 0 12px;
 }
 
 .asset-summary-card h2 {
     color: #142F50;
-    font-size: 28px;
+    font-size: calc(28px * var(--font-scale, 1));
     margin: 0;
 }
 
@@ -57,13 +58,13 @@
 
 .assigned-assets-heading h2 {
     color: #142F50;
-    font-size: 20px;
+    font-size: calc(20px * var(--font-scale, 1));
     margin: 0;
 }
 
 .assigned-assets-heading p {
     color: #64748B;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     margin-top: 8px;
 }
 
@@ -82,7 +83,7 @@
 .assets-table th {
     background: #F1F5F9;
     color: #263B56;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     font-weight: 600;
     padding: 14px;
     white-space: nowrap;
@@ -92,7 +93,7 @@
     padding: 15px 14px;
     border-bottom: 1px solid #E2E8F0;
     color: #475569;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     white-space: nowrap;
 }
 
@@ -100,7 +101,7 @@
     display: inline-block;
     padding: 5px 10px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
 }
 
@@ -120,7 +121,7 @@
     color: #1D4ED8;
     border: 1px solid #BFDBFE;
     border-radius: 5px;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
     cursor: pointer;
 }

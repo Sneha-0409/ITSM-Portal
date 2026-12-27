@@ -9,14 +9,14 @@
 
 .help-support-heading h1 {
     color: #102C50;
-    font-size: 28px;
+    font-size: calc(28px * var(--font-scale, 1));
     margin: 0;
 }
 
 .help-support-heading p {
     color: #475569;
     margin-top: 8px;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
 }
 
 /* Common Section Styling */
@@ -33,7 +33,7 @@
 .faq-section h2,
 .further-help-section h2 {
     color: #102C50;
-    font-size: 20px;
+    font-size: calc(20px * var(--font-scale, 1));
     margin-bottom: 8px;
 }
 
@@ -42,7 +42,7 @@
 .faq-section>p,
 .further-help-section>p {
     color: #64748B;
-    font-size: 14px;
+    font-size: calc(14px * var(--font-scale, 1));
     margin-bottom: 18px;
     line-height: 1.6;
 }
@@ -64,20 +64,20 @@
 
 .support-contact-card h3 {
     color: #102C50;
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
     margin: 0 0 12px;
 }
 
 .support-contact-card p {
     color: #176B35;
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
     font-weight: 600;
     margin-bottom: 8px;
 }
 
 .support-contact-card span {
     color: #64748B;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
 }
 
 /* Ticket Guide */
@@ -98,20 +98,20 @@
 .step-number {
     display: inline-block;
     color: #176B35;
-    font-size: 20px;
+    font-size: calc(20px * var(--font-scale, 1));
     font-weight: 700;
     margin-bottom: 12px;
 }
 
 .ticket-guide-card h3 {
     color: #102C50;
-    font-size: 15px;
+    font-size: calc(15px * var(--font-scale, 1));
     margin-bottom: 8px;
 }
 
 .ticket-guide-card p {
     color: #64748B;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     line-height: 1.6;
 }
 
@@ -132,13 +132,13 @@
 
 .faq-card h3 {
     color: #102C50;
-    font-size: 15px;
+    font-size: calc(15px * var(--font-scale, 1));
     margin: 0 0 10px;
 }
 
 .faq-card p {
     color: #64748B;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     line-height: 1.6;
     margin: 0;
 }
@@ -166,22 +166,24 @@
 
 .help-step span {
     color: #176B35;
-    font-size: 18px;
+    font-size: calc(18px * var(--font-scale, 1));
     font-weight: 700;
 }
 
 .help-step h3 {
     color: #102C50;
-    font-size: 15px;
+    font-size: calc(15px * var(--font-scale, 1));
     margin: 0 0 7px;
 }
 
 .help-step p {
     color: #64748B;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     line-height: 1.6;
     margin: 0;
 }
+
+/* Responsive Design */
 
 @media (max-width: 768px) {
 
