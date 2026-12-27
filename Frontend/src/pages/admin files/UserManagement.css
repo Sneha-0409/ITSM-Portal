@@ -383,3 +383,26 @@
         overflow-y: auto;
     }
 }
+
+.view-user-btn {
+    background-color: #15365b;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.view-user-btn:hover {
+    background-color: #1e4b78;
+    transform: translateY(-1px);
+}
+
+.view-user-btn:focus-visible {
+    outline: 2px solid #15365b;
+    outline-offset: 3px;
+}

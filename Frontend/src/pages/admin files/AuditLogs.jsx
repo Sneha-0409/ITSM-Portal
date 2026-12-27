@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import './AuditLogs.css';
 
 const initialAuditLogs = [
@@ -53,10 +54,14 @@ const initialAuditLogs = [
 ];
 
 function AuditLogs() {
-    const [auditLogs, setAuditLogs] = useState(initialAuditLogs);
+    const { t, i18n } = useTranslation();
+
+    const [auditLogs] = useState(initialAuditLogs);
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedRole, setSelectedRole] = useState('All');
     const [selectedModule, setSelectedModule] = useState('All');
+
+    const isHindi = i18n.language?.startsWith('hi');
 
     const totalActivities = auditLogs.length;
 
@@ -69,7 +74,6 @@ function AuditLogs() {
     ).length;
 
     const filteredLogs = auditLogs.filter((log) => {
-
         const matchesSearch =
             log.user.toLowerCase().includes(searchTerm.toLowerCase()) ||
             log.action.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -84,15 +88,93 @@ function AuditLogs() {
         return matchesSearch && matchesRole && matchesModule;
     });
 
+    const getRoleLabel = (role) => {
+        const roleKeys = {
+            Admin: 'admin',
+            Employee: 'employee',
+            'Technical Engineer': 'technicalEngineer'
+        };
+
+        return roleKeys[role]
+            ? t(`admin.auditLogsPage.roles.${roleKeys[role]}`)
+            : role;
+    };
+
+    const getModuleLabel = (module) => {
+        const moduleKeys = {
+            Tickets: 'tickets',
+            'SLA Management': 'slaManagement',
+            Announcements: 'announcements',
+            'Knowledge Base': 'knowledgeBase',
+            Others: 'others'
+        };
+
+        return moduleKeys[module]
+            ? t(`admin.auditLogsPage.modules.${moduleKeys[module]}`)
+            : module;
+    };
+
+    const getActionLabel = (action) => {
+        if (action.startsWith('Assigned ticket ')) {
+            const match = action.match(
+                /^Assigned ticket (.+) to (.+)$/
+            );
+
+            if (match) {
+                return t('admin.auditLogsPage.actions.assignedTicket', {
+                    ticketId: match[1],
+                    user: match[2]
+                });
+            }
+        }
+
+        if (action.startsWith('Created ticket ')) {
+            const ticketId = action.replace('Created ticket ', '');
+
+            return t('admin.auditLogsPage.actions.createdTicket', {
+                ticketId
+            });
+        }
+
+        const actionKeys = {
+            'Updated SLA policy': 'updatedSlaPolicy',
+            'Published an announcement': 'publishedAnnouncement',
+            'Updated Knowledge Base article': 'updatedKnowledgeArticle'
+        };
+
+        if (actionKeys[action]) {
+            return t(
+                `admin.auditLogsPage.actions.${actionKeys[action]}`
+            );
+        }
+
+        if (action.startsWith('Updated ticket ') && action.endsWith(' status')) {
+            const ticketId = action
+                .replace('Updated ticket ', '')
+                .replace(' status', '');
+
+            return t('admin.auditLogsPage.actions.updatedTicketStatus', {
+                ticketId
+            });
+        }
+
+        return action;
+    };
+
+    const formatDate = (date) => {
+        return new Date(date).toLocaleString(
+            isHindi ? 'hi-IN' : 'en-IN'
+        );
+    };
+
     return (
         <div className="admin-audit-logs-page">
 
             <div className="admin-audit-logs-header">
                 <div>
-                    <h1>Audit Logs</h1>
+                    <h1>{t('admin.auditLogsPage.title')}</h1>
                     <p>
-                        Monitor and review important activities performed
-                        across the ITSM Portal.
+                        {t('admin.auditLogsPage.subtitle')}
                     </p>
                 </div>
             </div>
@@ -100,17 +182,17 @@ function AuditLogs() {
             <div className="audit-summary-cards">
 
                 <div className="audit-summary-card">
-                    <p>Total Activities</p>
+                    <p>{t('admin.auditLogsPage.totalActivities')}</p>
                     <h2>{totalActivities}</h2>
                 </div>
 
                 <div className="audit-summary-card">
-                    <p>Admin Activities</p>
+                    <p>{t('admin.auditLogsPage.adminActivities')}</p>
                     <h2>{adminActivities}</h2>
                 </div>
 
                 <div className="audit-summary-card">
-                    <p>User Activities</p>
+                    <p>{t('admin.auditLogsPage.userActivities')}</p>
                     <h2>{userActivities}</h2>
                 </div>
 
@@ -120,8 +202,10 @@ function AuditLogs() {
 
                 <div className="audit-logs-section-header">
                     <div>
-                        <h2>All Activities</h2>
-                        <p>View a history of activities performed across the portal.</p>
+                        <h2>{t('admin.auditLogsPage.allActivities')}</h2>
+                        <p>
+                            {t('admin.auditLogsPage.activitiesDescription')}
+                        </p>
                     </div>
                 </div>
 
@@ -129,7 +213,7 @@ function AuditLogs() {
 
                     <input
                         type="text"
-                        placeholder="Search by user, action or Log ID..."
+                        placeholder={t('admin.auditLogsPage.searchPlaceholder')}
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -138,17 +222,23 @@ function AuditLogs() {
                         value={selectedRole}
                         onChange={(e) => setSelectedRole(e.target.value)}
                     >
-                        <option value="All">All Roles</option>
+                        <option value="All">
+                            {t('admin.auditLogsPage.allRoles')}
+                        </option>
                         <option value="Admin">Admin</option>
                         <option value="Employee">Employee</option>
-                        <option value="Technical Engineer">Technical Engineer</option>
+                        <option value="Technical Engineer">
+                            Technical Engineer
+                        </option>
                     </select>
 
                     <select
                         value={selectedModule}
                         onChange={(e) => setSelectedModule(e.target.value)}
                     >
-                        <option value="All">All Modules</option>
+                        <option value="All">
+                            {t('admin.auditLogsPage.allModules')}
+                        </option>
                         <option value="Tickets">Tickets</option>
                         <option value="SLA Management">SLA Management</option>
                         <option value="Announcements">Announcements</option>
@@ -159,16 +249,17 @@ function AuditLogs() {
                 </div>
 
                 <div className="audit-logs-table-container">
+
                     <table className="audit-logs-table">
 
                         <thead>
                             <tr>
-                                <th>Log ID</th>
-                                <th>User</th>
-                                <th>Role</th>
-                                <th>Action</th>
-                                <th>Module</th>
-                                <th>Date & Time</th>
+                                <th>{t('admin.auditLogsPage.logId')}</th>
+                                <th>{t('admin.auditLogsPage.user')}</th>
+                                <th>{t('admin.auditLogsPage.role')}</th>
+                                <th>{t('admin.auditLogsPage.action')}</th>
+                                <th>{t('admin.auditLogsPage.module')}</th>
+                                <th>{t('admin.auditLogsPage.dateTime')}</th>
                             </tr>
                         </thead>
 
@@ -176,30 +267,36 @@ function AuditLogs() {
                             {filteredLogs.map((log) => (
                                 <tr key={log.id}>
                                     <td>{log.id}</td>
+
                                     <td>{log.user}</td>
+
                                     <td>
-                                        <span className={`audit-role ${log.role.toLowerCase().replace(' ', '-')}`}>
-                                            {log.role}
+                                        <span
+                                            className={`audit-role ${log.role.toLowerCase().replace(' ', '-')}`}
+                                        >
+                                            {getRoleLabel(log.role)}
                                         </span>
                                     </td>
-                                    <td>{log.action}</td>
-                                    <td>{log.module}</td>
-                                    <td>
-                                        {new Date(log.date).toLocaleString('en-IN')}
-                                    </td>
+
+                                    <td>{getActionLabel(log.action)}</td>
+
+                                    <td>{getModuleLabel(log.module)}</td>
+
+                                    <td>{formatDate(log.date)}</td>
                                 </tr>
                             ))}
 
                             {filteredLogs.length === 0 && (
                                 <tr>
                                     <td colSpan="6" className="no-audit-logs">
-                                        No audit records found.
+                                        {t('admin.auditLogsPage.noRecordsFound')}
                                     </td>
                                 </tr>
                             )}
                         </tbody>
 
                     </table>
+
                 </div>
 
             </div>

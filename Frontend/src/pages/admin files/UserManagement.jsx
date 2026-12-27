@@ -1,19 +1,24 @@
+
 import { useState } from 'react';
 import './UserManagement.css';
-import { Users, 
-        UserRound, 
-        UserCog, 
-        ShieldCheck 
-       } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+
+import {
+    Users,
+    UserRound,
+    UserCog,
+    ShieldCheck
+} from 'lucide-react';
 
 function UserManagement() {
+    const { t } = useTranslation();
 
     const [searchTerm, setSearchTerm] = useState('');
     const [roleFilter, setRoleFilter] = useState('All Roles');
     const [departmentFilter, setDepartmentFilter] = useState('All Departments');
     const [selectedUser, setSelectedUser] = useState(null);
 
-    //dummy records//
+    // Dummy records
     const [users, setUsers] = useState([
         {
             id: 'USR-001',
@@ -24,7 +29,6 @@ function UserManagement() {
             role: 'Technical Engineer',
             lastLogin: '20/12/2026',
             accessEnabled: true
-            
         },
         {
             id: 'USR-002',
@@ -35,7 +39,6 @@ function UserManagement() {
             role: 'Technical Engineer',
             lastLogin: '12/05/2026',
             accessEnabled: true
-            
         },
         {
             id: 'USR-003',
@@ -69,9 +72,29 @@ function UserManagement() {
         }
     ]);
 
+    const getRoleLabel = (role) => {
+        const roleKeys = {
+            'Employee': 'admin.userManagement.employee',
+            'Technical Engineer': 'admin.userManagement.technicalEngineer',
+            'Admin': 'admin.userManagement.admin'
+        };
+
+        return t(roleKeys[role] || role, { defaultValue: role });
+    };
+
+    const getDepartmentLabel = (department) => {
+        const departmentKeys = {
+            'IT Department': 'admin.userManagement.itDepartment',
+            'Finance Department': 'admin.userManagement.financeDepartment',
+            'HR Department': 'admin.userManagement.hrDepartment'
+        };
+
+        return t(departmentKeys[department] || department, {
+            defaultValue: department
+        });
+    };
 
     const filteredUsers = users.filter((user) => {
-
         const matchesSearch =
             user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
             user.eid.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -87,22 +110,48 @@ function UserManagement() {
         return matchesSearch && matchesRole && matchesDepartment;
     });
 
+    const handleAccessToggle = () => {
+        const action = selectedUser.accessEnabled
+            ? 'disable'
+            : 'enable';
+
+        const confirmed = window.confirm(
+            t(`admin.userManagement.confirm${action === 'disable' ? 'Disable' : 'Enable'}`)
+        );
+
+        if (!confirmed) return;
+
+        const updatedUser = {
+            ...selectedUser,
+            accessEnabled: !selectedUser.accessEnabled
+        };
+
+        setUsers((prevUsers) =>
+            prevUsers.map((user) =>
+                user.id === selectedUser.id ? updatedUser : user
+            )
+        );
+
+        setSelectedUser(updatedUser);
+    };
+
     return (
         <div className="admin-user-management-page">
 
             <div className="user-management-heading">
-                <h1>User Management</h1>
-                <p>Manage and monitor registered employees.</p>
+                <h1>{t('admin.userManagement.title')}</h1>
+                <p>{t('admin.userManagement.subtitle')}</p>
             </div>
 
             <div className="user-management-stats">
+
                 <div className="user-stat-card">
                     <div className="user-stat-icon total-users">
                         <Users size={27} />
                     </div>
 
                     <div className="user-stat-info">
-                        <p>Total Users</p>
+                        <p>{t('admin.userManagement.totalUsers')}</p>
                         <h2>25</h2>
                     </div>
                 </div>
@@ -113,7 +162,7 @@ function UserManagement() {
                     </div>
 
                     <div className="user-stat-info">
-                        <p>Employees</p>
+                        <p>{t('admin.userManagement.employees')}</p>
                         <h2>18</h2>
                     </div>
                 </div>
@@ -124,7 +173,7 @@ function UserManagement() {
                     </div>
 
                     <div className="user-stat-info">
-                        <p>Technical Engineers</p>
+                        <p>{t('admin.userManagement.technicalEngineers')}</p>
                         <h2>5</h2>
                     </div>
                 </div>
@@ -135,18 +184,18 @@ function UserManagement() {
                     </div>
 
                     <div className="user-stat-info">
-                        <p>Administrators</p>
+                        <p>{t('admin.userManagement.administrators')}</p>
                         <h2>2</h2>
                     </div>
                 </div>
-            </div>
 
+            </div>
 
             <div className="user-management-filters">
 
                 <input
                     type="text"
-                    placeholder="Search by Name, EID or Email..."
+                    placeholder={t('admin.userManagement.searchPlaceholder')}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -155,32 +204,49 @@ function UserManagement() {
                     value={roleFilter}
                     onChange={(e) => setRoleFilter(e.target.value)}
                 >
-                    <option value="All Roles">All Roles</option>
-                    <option value="Employee">Employee</option>
-                    <option value="Technical Engineer">Technical Engineer</option>
-                    <option value="Admin">Admin</option>
+                    <option value="All Roles">
+                        {t('admin.userManagement.allRoles')}
+                    </option>
+                    <option value="Employee">
+                        {getRoleLabel('Employee')}
+                    </option>
+                    <option value="Technical Engineer">
+                        {getRoleLabel('Technical Engineer')}
+                    </option>
+                    <option value="Admin">
+                        {getRoleLabel('Admin')}
+                    </option>
                 </select>
 
                 <select
                     value={departmentFilter}
                     onChange={(e) => setDepartmentFilter(e.target.value)}
                 >
-                    <option value="All Departments">All Departments</option>
-                    <option value="IT Department">IT Department</option>
-                    <option value="Finance Department">Finance Department</option>
-                    <option value="HR Department">HR Department</option>
+                    <option value="All Departments">
+                        {t('admin.userManagement.allDepartments')}
+                    </option>
+                    <option value="IT Department">
+                        {getDepartmentLabel('IT Department')}
+                    </option>
+                    <option value="Finance Department">
+                        {getDepartmentLabel('Finance Department')}
+                    </option>
+                    <option value="HR Department">
+                        {getDepartmentLabel('HR Department')}
+                    </option>
                 </select>
 
             </div>
 
-
             <div className="user-management-table-card">
 
                 <div className="user-table-header">
-                    <h2>All Users</h2>
+                    <h2>{t('admin.userManagement.allUsers')}</h2>
 
                     <span>
-                        Showing {filteredUsers.length} users
+                        {t('admin.userManagement.showingUsers', {
+                            count: filteredUsers.length
+                        })}
                     </span>
                 </div>
 
@@ -190,13 +256,13 @@ function UserManagement() {
 
                         <thead>
                             <tr>
-                                <th>User ID</th>
-                                <th>Name</th>
-                                <th>Employee ID</th>
-                                <th>Department</th>
-                                <th>Role</th>
-                                <th>Last Login</th>
-                                <th>Action</th>
+                                <th>{t('admin.userManagement.userId')}</th>
+                                <th>{t('admin.userManagement.name')}</th>
+                                <th>{t('admin.userManagement.employeeId')}</th>
+                                <th>{t('admin.userManagement.department')}</th>
+                                <th>{t('admin.userManagement.role')}</th>
+                                <th>{t('admin.userManagement.lastLogin')}</th>
+                                <th>{t('common.actions')}</th>
                             </tr>
                         </thead>
 
@@ -208,8 +274,8 @@ function UserManagement() {
                                     <td>{user.id}</td>
                                     <td>{user.name}</td>
                                     <td>{user.eid}</td>
-                                    <td>{user.department}</td>
-                                    <td>{user.role}</td>
+                                    <td>{getDepartmentLabel(user.department)}</td>
+                                    <td>{getRoleLabel(user.role)}</td>
                                     <td>{user.lastLogin}</td>
 
                                     <td>
@@ -217,7 +283,7 @@ function UserManagement() {
                                             className="view-user-btn"
                                             onClick={() => setSelectedUser(user)}
                                         >
-                                            View
+                                            {t('common.view')}
                                         </button>
                                     </td>
 
@@ -227,7 +293,7 @@ function UserManagement() {
                             {filteredUsers.length === 0 && (
                                 <tr>
                                     <td colSpan="7" className="no-users">
-                                        No users found.
+                                        {t('admin.userManagement.noUsersFound')}
                                     </td>
                                 </tr>
                             )}
@@ -246,8 +312,8 @@ function UserManagement() {
 
                         <div className="user-modal-header">
                             <div>
-                                <h2>User Details</h2>
-                                <p>View employee information and manage account access.</p>
+                                <h2>{t('admin.userManagement.userDetails')}</h2>
+                                <p>{t('admin.userManagement.userDetailsSubtitle')}</p>
                             </div>
 
                             <button
@@ -259,49 +325,54 @@ function UserManagement() {
                         </div>
 
                         <div className="user-modal-details">
+
                             <div>
-                                <span>Full Name</span>
+                                <span>{t('admin.userManagement.fullName')}</span>
                                 <strong>{selectedUser.name}</strong>
                             </div>
 
                             <div>
-                                <span>User ID</span>
+                                <span>{t('admin.userManagement.userId')}</span>
                                 <strong>{selectedUser.id}</strong>
                             </div>
 
                             <div>
-                                <span>Employee ID</span>
+                                <span>{t('admin.userManagement.employeeId')}</span>
                                 <strong>{selectedUser.eid}</strong>
                             </div>
 
                             <div>
-                                <span>Email Address</span>
+                                <span>{t('admin.userManagement.emailAddress')}</span>
                                 <strong>{selectedUser.email}</strong>
                             </div>
 
                             <div>
-                                <span>Department</span>
-                                <strong>{selectedUser.department}</strong>
+                                <span>{t('admin.userManagement.department')}</span>
+                                <strong>{getDepartmentLabel(selectedUser.department)}</strong>
                             </div>
 
                             <div>
-                                <span>Role</span>
-                                <strong>{selectedUser.role}</strong>
+                                <span>{t('admin.userManagement.role')}</span>
+                                <strong>{getRoleLabel(selectedUser.role)}</strong>
                             </div>
 
                             <div>
-                                <span>Last Login</span>
+                                <span>{t('admin.userManagement.lastLogin')}</span>
                                 <strong>{selectedUser.lastLogin}</strong>
                             </div>
+
                         </div>
 
                         <div className="account-access-section">
-                            <h3>Account Access Control</h3>
+
+                            <h3>{t('admin.userManagement.accountAccessControl')}</h3>
 
                             <p>
-                                Account access:
+                                {t('admin.userManagement.accountAccess')}:
                                 <strong>
-                                    {selectedUser.accessEnabled ? ' Enabled' : ' Disabled'}
+                                    {selectedUser.accessEnabled
+                                        ? ` ${t('admin.userManagement.enabled')}`
+                                        : ` ${t('admin.userManagement.disabled')}`}
                                 </strong>
                             </p>
 
@@ -311,33 +382,13 @@ function UserManagement() {
                                         ? 'disable-account-btn'
                                         : 'enable-account-btn'
                                 }
-                                onClick={() => {
-                                    const action = selectedUser.accessEnabled
-                                        ? 'disable'
-                                        : 'enable';
-
-                                    const confirmed = window.confirm(
-                                        `Are you sure you want to ${action} this account?`
-                                    );
-
-                                    if (!confirmed) return;
-
-                                    const updatedUser = {
-                                        ...selectedUser,
-                                        accessEnabled: !selectedUser.accessEnabled
-                                    };
-
-                                    setUsers((prevUsers) =>
-                                        prevUsers.map((user) =>
-                                            user.id === selectedUser.id ? updatedUser : user
-                                        )
-                                    );
-
-                                    setSelectedUser(updatedUser);
-                                }}
+                                onClick={handleAccessToggle}
                             >
-                                {selectedUser.accessEnabled ? 'Disable Account' : 'Enable Account'}
+                                {selectedUser.accessEnabled
+                                    ? t('admin.userManagement.disableAccount')
+                                    : t('admin.userManagement.enableAccount')}
                             </button>
+
                         </div>
 
                     </div>
@@ -345,8 +396,6 @@ function UserManagement() {
             )}
 
         </div>
-        
-        
     );
 }
 

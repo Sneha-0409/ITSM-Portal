@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import './AdminKnowledgeBase.css';
 
 const initialArticles = [
@@ -15,8 +16,7 @@ const initialArticles = [
         title: 'Network Connectivity Troubleshooting',
         category: 'Network',
         officer: 'Officer 2',
-        status: 'Published',
-
+        status: 'Published'
     },
     {
         id: 3,
@@ -43,21 +43,59 @@ const initialArticles = [
 ];
 
 function AdminKnowledgeBase() {
+    const { t, i18n } = useTranslation();
 
     const [searchTerm, setSearchTerm] = useState('');
     const [articles, setArticles] = useState(initialArticles);
     const [showAddForm, setShowAddForm] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
     const [editingArticleId, setEditingArticleId] = useState(null);
+
     const [newArticle, setNewArticle] = useState({
         title: '',
         category: '',
         officer: '',
         status: 'Draft'
     });
+
     const [selectedCategory, setSelectedCategory] = useState('All');
     const [selectedArticle, setSelectedArticle] = useState(null);
 
+    const isHindi = i18n.language?.startsWith('hi');
+
+    const getCategoryLabel = (category) => {
+        const categoryKeys = {
+            'SAP Support': 'sapSupport',
+            Network: 'network',
+            'Email Support': 'emailSupport',
+            Hardware: 'hardware',
+            Software: 'software',
+            Others: 'others'
+        };
+
+        return categoryKeys[category]
+            ? t(`admin.knowledgeBasePage.categories.${categoryKeys[category]}`)
+            : category;
+    };
+
+    const getStatusLabel = (status) => {
+        const statusKeys = {
+            Published: 'published',
+            Draft: 'draft'
+        };
+
+        return statusKeys[status]
+            ? t(`admin.knowledgeBasePage.${statusKeys[status]}`)
+            : status;
+    };
+
+    const formatDate = (date) => {
+        if (!date) return '';
+
+        return new Date(date).toLocaleString(
+            isHindi ? 'hi-IN' : 'en-IN'
+        );
+    };
 
     const filteredArticles = articles.filter((article) => {
         const matchesSearch =
@@ -89,7 +127,7 @@ function AdminKnowledgeBase() {
             !newArticle.officer ||
             !newArticle.status
         ) {
-            alert('Please fill in all the fields.');
+            alert(t('admin.knowledgeBasePage.fillAllFields'));
             return;
         }
 
@@ -131,7 +169,10 @@ function AdminKnowledgeBase() {
                 updatedAt: null
             };
 
-            setArticles((prevArticles) => [...prevArticles, articleToAdd]);
+            setArticles((prevArticles) => [
+                ...prevArticles,
+                articleToAdd
+            ]);
         }
 
         setNewArticle({
@@ -145,9 +186,10 @@ function AdminKnowledgeBase() {
         setEditingArticleId(null);
         setShowAddForm(false);
 
-        alert(isEditing
-            ? 'Article updated successfully!'
-            : 'Article added successfully!'
+        alert(
+            isEditing
+                ? t('admin.knowledgeBasePage.articleUpdated')
+                : t('admin.knowledgeBasePage.articleAdded')
         );
     };
 
@@ -166,7 +208,7 @@ function AdminKnowledgeBase() {
 
     const handleDeleteArticle = (articleId) => {
         const confirmDelete = window.confirm(
-            'Are you sure you want to delete this knowledge article?'
+            t('admin.knowledgeBasePage.confirmDelete')
         );
 
         if (!confirmDelete) {
@@ -177,7 +219,20 @@ function AdminKnowledgeBase() {
             prevArticles.filter((article) => article.id !== articleId)
         );
 
-        alert('Article deleted successfully!');
+        alert(t('admin.knowledgeBasePage.articleDeleted'));
+    };
+
+    const resetArticleForm = () => {
+        setShowAddForm(false);
+        setIsEditing(false);
+        setEditingArticleId(null);
+
+        setNewArticle({
+            title: '',
+            category: '',
+            officer: '',
+            status: 'Draft'
+        });
     };
 
     return (
@@ -185,25 +240,25 @@ function AdminKnowledgeBase() {
 
             <div className="admin-kb-header">
                 <div>
-                    <h1>Knowledge Base</h1>
-                    <p>Manage knowledge articles and employee support resources.</p>
+                    <h1>{t('admin.knowledgeBasePage.title')}</h1>
+                    <p>{t('admin.knowledgeBasePage.subtitle')}</p>
                 </div>
             </div>
 
             <div className="admin-kb-summary">
 
                 <div className="admin-kb-card">
-                    <h3>Total Articles</h3>
+                    <h3>{t('admin.knowledgeBasePage.totalArticles')}</h3>
                     <h2>{totalArticles}</h2>
                 </div>
 
                 <div className="admin-kb-card">
-                    <h3>Categories</h3>
+                    <h3>{t('admin.knowledgeBasePage.categoriesLabel')}</h3>
                     <h2>{totalCategories}</h2>
                 </div>
 
                 <div className="admin-kb-card">
-                    <h3>Published Articles</h3>
+                    <h3>{t('admin.knowledgeBasePage.publishedArticles')}</h3>
                     <h2>{publishedArticles}</h2>
                 </div>
 
@@ -213,22 +268,32 @@ function AdminKnowledgeBase() {
 
                 <div className="admin-kb-section-header">
                     <div>
-                        <h2>Knowledge Articles</h2>
-                        <p>Manage support articles available to employees.</p>
+                        <h2>{t('admin.knowledgeBasePage.knowledgeArticles')}</h2>
+                        <p>{t('admin.knowledgeBasePage.manageArticles')}</p>
                     </div>
 
                     <button
                         className="add-article-btn"
-                        onClick={() => setShowAddForm(true)}
+                        onClick={() => {
+                            setIsEditing(false);
+                            setEditingArticleId(null);
+                            setNewArticle({
+                                title: '',
+                                category: '',
+                                officer: '',
+                                status: 'Draft'
+                            });
+                            setShowAddForm(true);
+                        }}
                     >
-                        + Add New Article
+                        + {t('admin.knowledgeBasePage.addNewArticle')}
                     </button>
                 </div>
 
                 <div className="knowledge-search">
                     <input
                         type="text"
-                        placeholder="Search articles by title, category or officer..."
+                        placeholder={t('admin.knowledgeBasePage.searchPlaceholder')}
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -239,7 +304,9 @@ function AdminKnowledgeBase() {
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
                     >
-                        <option value="All">All Categories</option>
+                        <option value="All">
+                            {t('admin.knowledgeBasePage.allCategories')}
+                        </option>
                         <option value="SAP Support">SAP Support</option>
                         <option value="Network">Network</option>
                         <option value="Email Support">Email Support</option>
@@ -249,29 +316,48 @@ function AdminKnowledgeBase() {
 
                 {showAddForm && (
                     <div className="admin-kb-form">
-                        <h3>Add New Knowledge Article</h3>
+
+                        <h3>
+                            {isEditing
+                                ? t('admin.knowledgeBasePage.editArticle')
+                                : t('admin.knowledgeBasePage.addNewKnowledgeArticle')}
+                        </h3>
 
                         <div className="admin-kb-form-group">
-                            <label>Article Title</label>
+                            <label>
+                                {t('admin.knowledgeBasePage.articleTitle')}
+                            </label>
+
                             <input
                                 type="text"
-                                placeholder="Enter article title"
+                                placeholder={t('admin.knowledgeBasePage.enterArticleTitle')}
                                 value={newArticle.title}
                                 onChange={(e) =>
-                                    setNewArticle({ ...newArticle, title: e.target.value })
+                                    setNewArticle({
+                                        ...newArticle,
+                                        title: e.target.value
+                                    })
                                 }
                             />
                         </div>
 
                         <div className="admin-kb-form-group">
-                            <label>Category</label>
+                            <label>
+                                {t('admin.knowledgeBasePage.category')}
+                            </label>
+
                             <select
                                 value={newArticle.category}
                                 onChange={(e) =>
-                                    setNewArticle({ ...newArticle, category: e.target.value })
+                                    setNewArticle({
+                                        ...newArticle,
+                                        category: e.target.value
+                                    })
                                 }
                             >
-                                <option value="">Select Category</option>
+                                <option value="">
+                                    {t('admin.knowledgeBasePage.selectCategory')}
+                                </option>
                                 <option value="SAP Support">SAP Support</option>
                                 <option value="Email Support">Email Support</option>
                                 <option value="Hardware">Hardware</option>
@@ -281,14 +367,22 @@ function AdminKnowledgeBase() {
                         </div>
 
                         <div className="admin-kb-form-group">
-                            <label>Designated Officer</label>
+                            <label>
+                                {t('admin.knowledgeBasePage.designatedOfficer')}
+                            </label>
+
                             <select
                                 value={newArticle.officer}
                                 onChange={(e) =>
-                                    setNewArticle({ ...newArticle, officer: e.target.value })
+                                    setNewArticle({
+                                        ...newArticle,
+                                        officer: e.target.value
+                                    })
                                 }
                             >
-                                <option value="">Select Designated Officer</option>
+                                <option value="">
+                                    {t('admin.knowledgeBasePage.selectDesignatedOfficer')}
+                                </option>
                                 <option value="Officer 1">Officer 1</option>
                                 <option value="Officer 2">Officer 2</option>
                                 <option value="Officer 3">Officer 3</option>
@@ -296,38 +390,46 @@ function AdminKnowledgeBase() {
                         </div>
 
                         <div className="admin-kb-form-group">
-                            <label>Status</label>
+                            <label>
+                                {t('admin.knowledgeBasePage.status')}
+                            </label>
+
                             <select
                                 value={newArticle.status}
                                 onChange={(e) =>
-                                    setNewArticle({ ...newArticle, status: e.target.value })
+                                    setNewArticle({
+                                        ...newArticle,
+                                        status: e.target.value
+                                    })
                                 }
                             >
-                                <option value="Draft">Draft</option>
-                                <option value="Published">Published</option>
+                                <option value="Draft">
+                                    {t('admin.knowledgeBasePage.draft')}
+                                </option>
+                                <option value="Published">
+                                    {t('admin.knowledgeBasePage.published')}
+                                </option>
                             </select>
                         </div>
 
                         <div className="admin-kb-form-actions">
+
                             <button
                                 type="button"
-                                onClick={() => {
-                                    setShowAddForm(false);
-                                    setIsEditing(false);
-                                    setEditingArticleId(null);
-                                    setNewArticle({
-                                        title: '',
-                                        category: '',
-                                        officer: '',
-                                        status: 'Draft'
-                                    });
-                                }}
+                                onClick={resetArticleForm}
                             >
-                                Cancel
+                                {t('common.cancel')}
                             </button>
-                            <button type="button" onClick={handleSaveArticle}>
-                                {isEditing ? 'Save Changes' : 'Save Article'}
+
+                            <button
+                                type="button"
+                                onClick={handleSaveArticle}
+                            >
+                                {isEditing
+                                    ? t('admin.knowledgeBasePage.saveChanges')
+                                    : t('admin.knowledgeBasePage.saveArticle')}
                             </button>
+
                         </div>
                     </div>
                 )}
@@ -338,25 +440,29 @@ function AdminKnowledgeBase() {
 
                         <thead>
                             <tr>
-                                <th>Article Title</th>
-                                <th>Category</th>
-                                <th>Designated Officer</th>
-                                <th>Status</th>
-                                <th>Actions</th>
+                                <th>{t('admin.knowledgeBasePage.articleTitle')}</th>
+                                <th>{t('admin.knowledgeBasePage.category')}</th>
+                                <th>{t('admin.knowledgeBasePage.designatedOfficer')}</th>
+                                <th>{t('admin.knowledgeBasePage.status')}</th>
+                                <th>{t('common.actions')}</th>
                             </tr>
                         </thead>
 
                         <tbody>
                             {filteredArticles.map((article) => (
                                 <tr key={article.id}>
+
                                     <td>{article.title}</td>
-                                    <td>{article.category}</td>
+
+                                    <td>{getCategoryLabel(article.category)}</td>
+
                                     <td>{article.officer}</td>
+
                                     <td>
                                         <span
                                             className={`admin-kb-status ${article.status === 'Published'
-                                                ? 'published'
-                                                : 'draft'
+                                                    ? 'published'
+                                                    : 'draft'
                                                 }`}
                                             onClick={() => {
                                                 if (article.status === 'Published') {
@@ -364,29 +470,41 @@ function AdminKnowledgeBase() {
                                                 }
                                             }}
                                             style={{
-                                                cursor: article.status === 'Published' ? 'pointer' : 'default'
+                                                cursor: article.status === 'Published'
+                                                    ? 'pointer'
+                                                    : 'default'
                                             }}
                                         >
-                                            {article.status}
+                                            {getStatusLabel(article.status)}
                                         </span>
                                     </td>
+
                                     <td>
                                         <button
                                             className="kb-edit-btn"
                                             onClick={() => handleEditArticle(article)}
                                         >
-                                            Edit
+                                            {t('common.edit')}
                                         </button>
 
                                         <button
                                             className="kb-delete-btn"
                                             onClick={() => handleDeleteArticle(article.id)}
                                         >
-                                            Delete
+                                            {t('common.delete')}
                                         </button>
                                     </td>
+
                                 </tr>
                             ))}
+
+                            {filteredArticles.length === 0 && (
+                                <tr>
+                                    <td colSpan="5">
+                                        {t('admin.knowledgeBasePage.noArticlesFound')}
+                                    </td>
+                                </tr>
+                            )}
                         </tbody>
 
                     </table>
@@ -397,45 +515,60 @@ function AdminKnowledgeBase() {
 
             {selectedArticle && (
                 <div className="kb-modal-overlay">
+
                     <div className="kb-published-modal">
 
-                        <h2>Publication Details</h2>
+                        <h2>
+                            {t('admin.knowledgeBasePage.publicationDetails')}
+                        </h2>
 
                         <p>
-                            <strong>Article:</strong> {selectedArticle.title}
+                            <strong>
+                                {t('admin.knowledgeBasePage.article')}:
+                            </strong>{' '}
+                            {selectedArticle.title}
                         </p>
 
                         <p>
-                            <strong>Category:</strong> {selectedArticle.category}
+                            <strong>
+                                {t('admin.knowledgeBasePage.category')}:
+                            </strong>{' '}
+                            {getCategoryLabel(selectedArticle.category)}
                         </p>
 
                         <p>
-                            <strong>Designated Officer:</strong> {selectedArticle.officer}
+                            <strong>
+                                {t('admin.knowledgeBasePage.designatedOfficer')}:
+                            </strong>{' '}
+                            {selectedArticle.officer}
                         </p>
 
                         <p>
-                            <strong>Published On:</strong>
-                            {' '}
+                            <strong>
+                                {t('admin.knowledgeBasePage.publishedOn')}:
+                            </strong>{' '}
                             {selectedArticle.publishedAt
-                                ? new Date(selectedArticle.publishedAt).toLocaleString('en-IN')
-                                : 'Not published'}
+                                ? formatDate(selectedArticle.publishedAt)
+                                : t('admin.knowledgeBasePage.notPublished')}
                         </p>
 
                         <p>
-                            <strong>Last Updated On:</strong>
-                            {' '}
+                            <strong>
+                                {t('admin.knowledgeBasePage.lastUpdatedOn')}:
+                            </strong>{' '}
                             {selectedArticle.updatedAt
-                                ? new Date(selectedArticle.updatedAt).toLocaleString('en-IN')
-                                : 'Not updated yet'}
+                                ? formatDate(selectedArticle.updatedAt)
+                                : t('admin.knowledgeBasePage.notUpdatedYet')}
                         </p>
 
                         <button
                             onClick={() => setSelectedArticle(null)}
                         >
-                            Close
+                            {t('common.close')}
                         </button>
 
                     </div>
+
                 </div>
             )}
 

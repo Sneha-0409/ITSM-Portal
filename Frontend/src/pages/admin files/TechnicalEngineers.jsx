@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
 import {
     Users,
     UserCheck,
@@ -12,6 +14,8 @@ import { useAdminData } from '../../context/AdminDataContext.jsx';
 import './TechnicalEngineers.css';
 
 function TechnicalEngineers() {
+    const { t, i18n } = useTranslation();
+
     const {
         engineers,
         setEngineers,
@@ -24,12 +28,93 @@ function TechnicalEngineers() {
     const [specializationFilter, setSpecializationFilter] = useState('All Specializations');
     const [selectedEngineer, setSelectedEngineer] = useState(null);
 
+    // Get assigned ticket count
     const getAssignedTicketCount = (engineerName) => {
         return tickets.filter(
             (ticket) => ticket.engineer === engineerName
         ).length;
     };
 
+    // Translate availability
+    const getAvailabilityLabel = (value) => {
+        const keys = {
+            Available: 'admin.engineersPage.available',
+            'On Leave': 'admin.engineersPage.onLeave'
+        };
+
+        return t(keys[value] || value, { defaultValue: value });
+    };
+
+    // Translate specialization
+    const getSpecializationLabel = (value) => {
+        const keys = {
+            Hardware: 'common.hardware',
+            Software: 'common.software',
+            Others: 'common.others'
+        };
+
+        return t(keys[value] || value, { defaultValue: value });
+    };
+
+    // Translate SLA status
+    const getSlaStatusLabel = (value) => {
+        const keys = {
+            'Not Calculated': 'admin.engineersPage.notCalculated',
+            Met: 'admin.engineersPage.met',
+            Breached: 'admin.engineersPage.breached',
+            Active: 'admin.engineersPage.active'
+        };
+
+        return t(keys[value] || value, { defaultValue: value });
+    };
+
+    // Translate priority
+    const getPriorityLabel = (value) => {
+        const keys = {
+            Low: 'common.low',
+            Medium: 'common.medium',
+            High: 'common.high',
+            Critical: 'common.critical'
+        };
+
+        return t(keys[value] || value, { defaultValue: value });
+    };
+
+    // Translate ticket status
+    const getTicketStatusLabel = (value) => {
+        const keys = {
+            Open: 'common.open',
+            'In Progress': 'common.inProgress',
+            Resolved: 'common.resolved',
+            Closed: 'common.closed',
+            'On Hold': 'common.onHold',
+            Pending: 'common.pending'
+        };
+
+        return t(keys[value] || value, { defaultValue: value });
+    };
+
+    // Translate assignment status
+    const getAssignmentStatusLabel = (value) => {
+        const keys = {
+            Assigned: 'admin.engineersPage.assigned',
+            Reassigned: 'admin.engineersPage.reassigned',
+            Unassigned: 'admin.engineersPage.unassigned'
+        };
+
+        return t(keys[value] || value, { defaultValue: value });
+    };
+
+    // Format dates according to selected language
+    const formatHistoryDate = (date) => {
+        return date
+            ? new Date(date).toLocaleString(
+                i18n.language === 'hi' ? 'hi-IN' : 'en-IN'
+            )
+            : t('admin.engineersPage.historicalDateUnavailable');
+    };
+
+    // SLA durations in hours
     const slaDurations = {
         Critical: 4,
         High: 8,
@@ -37,6 +122,7 @@ function TechnicalEngineers() {
         Low: 48
     };
 
+    // Calculate ticket SLA status
     const getTicketSlaStatus = (ticket) => {
         if (!ticket.createdAt || !slaDurations[ticket.priority]) {
             return 'Not Calculated';
@@ -62,6 +148,7 @@ function TechnicalEngineers() {
         return new Date() > deadline ? 'Breached' : 'Active';
     };
 
+    // Change engineer availability
     const handleAvailabilityChange = () => {
         const newAvailability =
             selectedEngineer.availability === 'Available'
@@ -84,6 +171,7 @@ function TechnicalEngineers() {
         setSelectedEngineer(updatedEngineer);
     };
 
+    // Filter engineers
     const filteredEngineers = engineers.filter((engineer) => {
         const matchesSearch =
             engineer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -104,21 +192,25 @@ function TechnicalEngineers() {
     return (
         <div className="admin-engineers-page">
 
+            {/* Heading */}
             <div className="engineers-heading">
-                <h1>Technical Engineers</h1>
+                <h1>{t('admin.engineersPage.title')}</h1>
+
                 <p>
-                    Manage technical engineers and monitor their ticket assignments.
+                    {t('admin.engineersPage.subtitle')}
                 </p>
             </div>
 
+            {/* Statistics */}
             <div className="engineers-stats">
 
                 <div className="engineer-stat-card">
                     <div className="engineer-stat-icon green">
                         <Users />
                     </div>
+
                     <div>
-                        <p>Total Engineers</p>
+                        <p>{t('admin.engineersPage.totalEngineers')}</p>
                         <h2>{engineers.length}</h2>
                     </div>
                 </div>
@@ -127,12 +219,16 @@ function TechnicalEngineers() {
                     <div className="engineer-stat-icon blue">
                         <UserCheck />
                     </div>
+
                     <div>
-                        <p>Available Engineers</p>
+                        <p>{t('admin.engineersPage.availableEngineers')}</p>
+
                         <h2>
-                            {engineers.filter(
-                                (engineer) => engineer.availability === 'Available'
-                            ).length}
+                            {
+                                engineers.filter(
+                                    (engineer) => engineer.availability === 'Available'
+                                ).length
+                            }
                         </h2>
                     </div>
                 </div>
@@ -141,8 +237,10 @@ function TechnicalEngineers() {
                     <div className="engineer-stat-icon orange">
                         <Ticket />
                     </div>
+
                     <div>
-                        <p>Assigned Tickets</p>
+                        <p>{t('admin.engineersPage.assignedTickets')}</p>
+
                         <h2>
                             {tickets.filter((ticket) => ticket.engineer).length}
                         </h2>
@@ -153,18 +251,23 @@ function TechnicalEngineers() {
                     <div className="engineer-stat-icon purple">
                         <Clock />
                     </div>
+
                     <div>
-                        <p>Engineers On Leave</p>
+                        <p>{t('admin.engineersPage.engineersOnLeave')}</p>
+
                         <h2>
-                            {engineers.filter(
-                                (engineer) => engineer.availability === 'On Leave'
-                            ).length}
+                            {
+                                engineers.filter(
+                                    (engineer) => engineer.availability === 'On Leave'
+                                ).length
+                            }
                         </h2>
                     </div>
                 </div>
 
             </div>
 
+            {/* Filters */}
             <div className="engineers-filters">
 
                 <div className="engineer-search-box">
@@ -172,7 +275,7 @@ function TechnicalEngineers() {
 
                     <input
                         type="text"
-                        placeholder="Search by Name, Employee ID or Email..."
+                        placeholder={t('admin.engineersPage.searchPlaceholder')}
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -182,44 +285,70 @@ function TechnicalEngineers() {
                     value={availabilityFilter}
                     onChange={(e) => setAvailabilityFilter(e.target.value)}
                 >
-                    <option value="All Availability">All Availability</option>
-                    <option value="Available">Available</option>
-                    <option value="On Leave">On Leave</option>
+                    <option value="All Availability">
+                        {t('admin.engineersPage.allAvailability')}
+                    </option>
+
+                    <option value="Available">
+                        {t('admin.engineersPage.available')}
+                    </option>
+
+                    <option value="On Leave">
+                        {t('admin.engineersPage.onLeave')}
+                    </option>
                 </select>
 
                 <select
                     value={specializationFilter}
                     onChange={(e) => setSpecializationFilter(e.target.value)}
                 >
-                    <option value="All Specializations">All Specializations</option>
-                    <option value="Hardware">Hardware</option>
-                    <option value="Software">Software</option>
-                    <option value="Others">Others</option>
+                    <option value="All Specializations">
+                        {t('admin.engineersPage.allSpecializations')}
+                    </option>
+
+                    <option value="Hardware">
+                        {t('common.hardware')}
+                    </option>
+
+                    <option value="Software">
+                        {t('common.software')}
+                    </option>
+
+                    <option value="Others">
+                        {t('common.others')}
+                    </option>
                 </select>
 
             </div>
 
+            {/* Engineers Table */}
             <div className="engineers-table-card">
 
                 <div className="engineers-table-header">
-                    <h2>All Technical Engineers</h2>
-                    <span>Showing {filteredEngineers.length} engineers</span>
+                    <h2>{t('admin.engineersPage.allEngineers')}</h2>
+
+                    <span>
+                        {t('admin.engineersPage.showingEngineers', {
+                            count: filteredEngineers.length
+                        })}
+                    </span>
                 </div>
 
                 <div className="engineers-table-wrapper">
+
                     <table className="engineers-table">
 
                         <thead>
                             <tr>
-                                <th>Ticket ID</th>
-                                <th>Subject</th>
-                                <th>Priority</th>
-                                <th>Assignment Date</th>
-                                <th>Assignment Status</th>
-                                <th>Reassigned To</th>
-                                <th>SLA Status</th>
-                                <th>Ticket Status</th>
-                                <th>Closed On</th>
+                                <th>{t('admin.engineersPage.ticketId')}</th>
+                                <th>{t('admin.engineersPage.subject')}</th>
+                                <th>{t('admin.engineersPage.priority')}</th>
+                                <th>{t('admin.engineersPage.assignmentDate')}</th>
+                                <th>{t('admin.engineersPage.assignmentStatus')}</th>
+                                <th>{t('admin.engineersPage.reassignedTo')}</th>
+                                <th>{t('admin.engineersPage.slaStatus')}</th>
+                                <th>{t('admin.engineersPage.ticketStatus')}</th>
+                                <th>{t('admin.engineersPage.closedOn')}</th>
                             </tr>
                         </thead>
 
@@ -238,9 +367,13 @@ function TechnicalEngineers() {
 
                                         <td>{engineer.department}</td>
 
-                                        <td>{engineer.specialization}</td>
+                                        <td>
+                                            {getSpecializationLabel(engineer.specialization)}
+                                        </td>
 
-                                        <td>{getAssignedTicketCount(engineer.name)}</td>
+                                        <td>
+                                            {getAssignedTicketCount(engineer.name)}
+                                        </td>
 
                                         <td>
                                             <span
@@ -249,7 +382,7 @@ function TechnicalEngineers() {
                                                     : 'on-leave'
                                                     }`}
                                             >
-                                                {engineer.availability}
+                                                {getAvailabilityLabel(engineer.availability)}
                                             </span>
                                         </td>
 
@@ -258,7 +391,7 @@ function TechnicalEngineers() {
                                                 className="view-engineer-btn"
                                                 onClick={() => setSelectedEngineer(engineer)}
                                             >
-                                                View
+                                                {t('admin.engineersPage.view')}
                                             </button>
                                         </td>
 
@@ -267,26 +400,34 @@ function TechnicalEngineers() {
                             ) : (
                                 <tr>
                                     <td colSpan="8" className="no-engineers">
-                                        No technical engineers found.
+                                        {t('admin.engineersPage.noEngineersFound')}
                                     </td>
                                 </tr>
                             )}
                         </tbody>
 
                     </table>
+
                 </div>
 
             </div>
 
+            {/* Engineer Details Modal */}
             {selectedEngineer && (
                 <div className="engineer-modal-overlay">
 
                     <div className="engineer-modal">
 
                         <div className="engineer-modal-header">
+
                             <div>
-                                <h2>Engineer Details</h2>
-                                <p>View technical engineer information and workload.</p>
+                                <h2>
+                                    {t('admin.engineersPage.engineerDetails')}
+                                </h2>
+
+                                <p>
+                                    {t('admin.engineersPage.detailsSubtitle')}
+                                </p>
                             </div>
 
                             <button
@@ -295,51 +436,59 @@ function TechnicalEngineers() {
                             >
                                 ×
                             </button>
+
                         </div>
 
                         <div className="engineer-modal-details">
 
                             <div>
-                                <span>Full Name</span>
+                                <span>{t('admin.engineersPage.fullName')}</span>
                                 <strong>{selectedEngineer.name}</strong>
                             </div>
 
                             <div>
-                                <span>Engineer ID</span>
+                                <span>{t('admin.engineersPage.engineerId')}</span>
                                 <strong>{selectedEngineer.id}</strong>
                             </div>
 
                             <div>
-                                <span>Employee ID</span>
+                                <span>{t('admin.engineersPage.employeeId')}</span>
                                 <strong>{selectedEngineer.eid}</strong>
                             </div>
 
                             <div>
-                                <span>Email Address</span>
+                                <span>{t('admin.engineersPage.emailAddress')}</span>
                                 <strong>{selectedEngineer.email}</strong>
                             </div>
 
                             <div>
-                                <span>Department</span>
+                                <span>{t('admin.engineersPage.department')}</span>
                                 <strong>{selectedEngineer.department}</strong>
                             </div>
 
                             <div>
-                                <span>Specialization</span>
-                                <strong>{selectedEngineer.specialization}</strong>
+                                <span>{t('admin.engineersPage.specialization')}</span>
+                                <strong>
+                                    {getSpecializationLabel(selectedEngineer.specialization)}
+                                </strong>
                             </div>
 
                             <div>
-                                <span>Assigned Tickets</span>
-                                <strong>{getAssignedTicketCount(selectedEngineer.name)}</strong>
+                                <span>{t('admin.engineersPage.assignedTickets')}</span>
+                                <strong>
+                                    {getAssignedTicketCount(selectedEngineer.name)}
+                                </strong>
                             </div>
 
                             <div>
-                                <span>Availability</span>
-                                <strong>{selectedEngineer.availability}</strong>
+                                <span>{t('admin.engineersPage.availability')}</span>
+                                <strong>
+                                    {getAvailabilityLabel(selectedEngineer.availability)}
+                                </strong>
                             </div>
 
                             <div className="engineer-availability-control">
+
                                 <button
                                     className={
                                         selectedEngineer.availability === 'Available'
@@ -349,37 +498,48 @@ function TechnicalEngineers() {
                                     onClick={handleAvailabilityChange}
                                 >
                                     {selectedEngineer.availability === 'Available'
-                                        ? 'Mark as On Leave'
-                                        : 'Mark as Available'}
+                                        ? t('admin.engineersPage.markOnLeave')
+                                        : t('admin.engineersPage.markAvailable')}
                                 </button>
+
                             </div>
 
                         </div>
 
+                        {/* Ticket Assignment History */}
                         <div className="engineer-ticket-history">
 
                             <div className="engineer-history-header">
-                                <h3>Ticket Assignment History</h3>
+
+                                <h3>
+                                    {t('admin.engineersPage.assignmentHistory')}
+                                </h3>
 
                                 <span>
-                                    {assignmentHistory.filter(
-                                        (record) => record.engineer === selectedEngineer.name
-                                    ).length} Assignments
+                                    {
+                                        assignmentHistory.filter(
+                                            (record) =>
+                                                record.engineer === selectedEngineer.name
+                                        ).length
+                                    }{' '}
+                                    {t('admin.engineersPage.assignments')}
                                 </span>
+
                             </div>
 
                             <div className="engineer-history-table-wrapper">
+
                                 <table className="engineer-history-table">
 
                                     <thead>
                                         <tr>
-                                            <th>Ticket ID</th>
-                                            <th>Subject</th>
-                                            <th>Priority</th>
-                                            <th>Assignment Date</th>
-                                            <th>Assignment Status</th>
-                                            <th>Reassigned To</th>
-                                            <th>Ticket Status</th>
+                                            <th>{t('admin.engineersPage.ticketId')}</th>
+                                            <th>{t('admin.engineersPage.subject')}</th>
+                                            <th>{t('admin.engineersPage.priority')}</th>
+                                            <th>{t('admin.engineersPage.assignmentDate')}</th>
+                                            <th>{t('admin.engineersPage.assignmentStatus')}</th>
+                                            <th>{t('admin.engineersPage.reassignedTo')}</th>
+                                            <th>{t('admin.engineersPage.ticketStatus')}</th>
                                         </tr>
                                     </thead>
 
@@ -404,25 +564,35 @@ function TechnicalEngineers() {
 
                                                         <td>{ticket.subject}</td>
 
-                                                        <td>{ticket.priority}</td>
-
                                                         <td>
-                                                            {record.assignedAt
-                                                                ? new Date(record.assignedAt).toLocaleString()
-                                                                : 'Historical date unavailable'}
+                                                            {getPriorityLabel(ticket.priority)}
                                                         </td>
 
-                                                        <td>{record.assignmentStatus}</td>
+                                                        <td>
+                                                            {formatHistoryDate(record.assignedAt)}
+                                                        </td>
 
-                                                        <td>{record.reassignedTo || '-'}</td>
+                                                        <td>
+                                                            {getAssignmentStatusLabel(record.assignmentStatus)}
+                                                        </td>
 
-                                                        <td>{getTicketSlaStatus(ticket)}</td>
+                                                        <td>
+                                                            {record.reassignedTo || '-'}
+                                                        </td>
 
-                                                        <td>{ticket.status}</td>
+                                                        <td>
+                                                            {getTicketStatusLabel(ticket.status)}
+                                                        </td>
+
+                                                        <td>
+                                                            {getSlaStatusLabel(
+                                                                getTicketSlaStatus(ticket)
+                                                            )}
+                                                        </td>
 
                                                         <td>
                                                             {ticket.closedAt
-                                                                ? new Date(ticket.closedAt).toLocaleString()
+                                                                ? formatHistoryDate(ticket.closedAt)
                                                                 : '-'}
                                                         </td>
 
@@ -436,13 +606,15 @@ function TechnicalEngineers() {
                                         ).length === 0 && (
                                                 <tr>
                                                     <td colSpan="9" className="no-engineer-tickets">
-                                                        No assignment history available.
+                                                        {t('admin.engineersPage.noAssignmentHistory')}
                                                     </td>
                                                 </tr>
                                             )}
 
                                     </tbody>
+
                                 </table>
+
                             </div>
 
                         </div>

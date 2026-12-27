@@ -3,6 +3,7 @@ import './AllTickets.css';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAdminData } from '../../context/AdminDataContext.jsx';
+import { useTranslation } from 'react-i18next';
 
 import {
     Ticket,
@@ -12,28 +13,9 @@ import {
     AlertCircle
 } from 'lucide-react';
 
-const formatAssignmentDate = (date) => {
-    if (!date) return 'Historical date unavailable';
-
-    const parsedDate = new Date(date);
-
-    if (Number.isNaN(parsedDate.getTime())) {
-        return 'Date unavailable';
-    }
-
-    return parsedDate.toLocaleString('en-IN', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-    });
-};
-
 function AllTickets() {
-
     const location = useLocation();
+    const { t, i18n } = useTranslation();
 
     const {
         engineers,
@@ -73,17 +55,82 @@ function AllTickets() {
     ).length;
 
     const [searchTerm, setSearchTerm] = useState('');
+
     const [statusFilter, setStatusFilter] = useState(
         location.state?.statusFilter || 'All Status'
     );
+
     const [priorityFilter, setPriorityFilter] = useState('All Priorities');
     const [categoryFilter, setCategoryFilter] = useState('All Categories');
     const [selectedTicket, setSelectedTicket] = useState(null);
     const [selectedEngineer, setSelectedEngineer] = useState('');
 
+    const formatAssignmentDate = (date) => {
+        if (!date) {
+            return t('admin.allTicketsPage.historicalDateUnavailable');
+        }
+
+        const parsedDate = new Date(date);
+
+        if (Number.isNaN(parsedDate.getTime())) {
+            return t('admin.allTicketsPage.dateUnavailable');
+        }
+
+        return parsedDate.toLocaleString(
+            i18n.resolvedLanguage === 'hi' ? 'hi-IN' : 'en-IN',
+            {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            }
+        );
+    };
+
+    const getStatusLabel = (status) => {
+        const statusKeys = {
+            'Open': 'common.open',
+            'In Progress': 'common.inProgress',
+            'Awaiting Confirmation': 'common.awaitingConfirmation',
+            'Reopened': 'admin.allTicketsPage.reopened',
+            'Resolved': 'common.resolved',
+            'Closed': 'common.closed',
+            'On Hold': 'common.onHold'
+        };
+
+        return t(statusKeys[status] || status, {
+            defaultValue: status
+        });
+    };
+
+    const getPriorityLabel = (priority) => {
+        const priorityKeys = {
+            'Low': 'common.low',
+            'Medium': 'common.medium',
+            'High': 'common.high',
+            'Critical': 'common.critical'
+        };
+
+        return t(priorityKeys[priority] || priority, {
+            defaultValue: priority
+        });
+    };
+
+    const getCategoryLabel = (category) => {
+        const categoryKeys = {
+            'Hardware': 'common.hardware',
+            'Software': 'common.software',
+            'Others': 'common.others'
+        };
+
+        return t(categoryKeys[category] || category, {
+            defaultValue: category
+        });
+    };
 
     const filteredTickets = tickets.filter((ticket) => {
-
         const matchesSearch =
             ticket.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
             ticket.subject.toLowerCase().includes(searchTerm.toLowerCase());
@@ -108,19 +155,13 @@ function AllTickets() {
         );
     });
 
-
     const handleReassign = () => {
-        if (!selectedTicket) {
-            return;
-        }
+        if (!selectedTicket) return;
 
         const previousEngineer = selectedTicket.engineer || '';
         const newEngineer = selectedEngineer;
 
-        // Do nothing if the assignment has not changed
-        if (previousEngineer === newEngineer) {
-            return;
-        }
+        if (previousEngineer === newEngineer) return;
 
         let success;
 
@@ -131,24 +172,24 @@ function AllTickets() {
         }
 
         if (!success) {
-            alert('Unable to update the assignment. Please check engineer availability and ticket status.');
+            alert(t('admin.allTicketsPage.assignmentError'));
             return;
         }
 
         setSelectedTicket(null);
 
         if (newEngineer) {
-            alert('Technical Engineer assigned successfully!');
+            alert(t('admin.allTicketsPage.assignmentSuccess'));
         } else {
-            alert('Ticket unassigned successfully!');
+            alert(t('admin.allTicketsPage.unassignmentSuccess'));
         }
     };
 
     return (
         <div className="admin-all-tickets-page">
-            <h1>All Tickets</h1>
-            <p>Manage and monitor all IT service tickets.</p>
 
+            <h1>{t('admin.allTicketsPage.title')}</h1>
+            <p>{t('admin.allTicketsPage.subtitle')}</p>
 
             <div className="all-tickets-stats">
 
@@ -157,7 +198,7 @@ function AllTickets() {
                         <Ticket size={25} />
                     </div>
                     <div>
-                        <p>Total Tickets</p>
+                        <p>{t('admin.allTicketsPage.totalTickets')}</p>
                         <h2>{totalTickets}</h2>
                     </div>
                 </div>
@@ -167,7 +208,7 @@ function AllTickets() {
                         <Clock size={25} />
                     </div>
                     <div>
-                        <p>Open</p>
+                        <p>{t('common.open')}</p>
                         <h2>{openTickets}</h2>
                     </div>
                 </div>
@@ -177,7 +218,7 @@ function AllTickets() {
                         <RefreshCw size={25} />
                     </div>
                     <div>
-                        <p>In Progress</p>
+                        <p>{t('common.inProgress')}</p>
                         <h2>{inProgressTickets}</h2>
                     </div>
                 </div>
@@ -187,7 +228,7 @@ function AllTickets() {
                         <CheckCircle size={25} />
                     </div>
                     <div>
-                        <p>Resolved</p>
+                        <p>{t('common.resolved')}</p>
                         <h2>{resolvedTickets}</h2>
                     </div>
                 </div>
@@ -197,7 +238,7 @@ function AllTickets() {
                         <Clock size={25} />
                     </div>
                     <div>
-                        <p>Awaiting Confirmation</p>
+                        <p>{t('common.awaitingConfirmation')}</p>
                         <h2>{awaitingConfirmationTickets}</h2>
                     </div>
                 </div>
@@ -207,7 +248,7 @@ function AllTickets() {
                         <RefreshCw size={25} />
                     </div>
                     <div>
-                        <p>Reopened</p>
+                        <p>{t('admin.allTicketsPage.reopened')}</p>
                         <h2>{reopenedTickets}</h2>
                     </div>
                 </div>
@@ -217,7 +258,7 @@ function AllTickets() {
                         <CheckCircle size={25} />
                     </div>
                     <div>
-                        <p>Closed</p>
+                        <p>{t('common.closed')}</p>
                         <h2>{closedTickets}</h2>
                     </div>
                 </div>
@@ -227,20 +268,19 @@ function AllTickets() {
                         <AlertCircle size={25} />
                     </div>
                     <div>
-                        <p>On Hold</p>
+                        <p>{t('common.onHold')}</p>
                         <h2>{onHoldTickets}</h2>
                     </div>
                 </div>
 
             </div>
 
-
             <div className="all-tickets-filters">
 
                 <div className="ticket-search">
                     <input
                         type="text"
-                        placeholder="Search by Ticket ID or Subject..."
+                        placeholder={t('admin.allTicketsPage.searchPlaceholder')}
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -250,45 +290,57 @@ function AllTickets() {
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
                 >
-                    <option>All Status</option>
-                    <option>Open</option>
-                    <option>In Progress</option>
-                    <option>Awaiting Confirmation</option>
-                    <option>Reopened</option>
-                    <option>Resolved</option>
-                    <option>Closed</option>
-                    <option>On Hold</option>
-                    
+                    <option value="All Status">
+                        {t('admin.allTicketsPage.allStatus')}
+                    </option>
+                    <option value="Open">{getStatusLabel('Open')}</option>
+                    <option value="In Progress">{getStatusLabel('In Progress')}</option>
+                    <option value="Awaiting Confirmation">
+                        {getStatusLabel('Awaiting Confirmation')}
+                    </option>
+                    <option value="Reopened">{getStatusLabel('Reopened')}</option>
+                    <option value="Resolved">{getStatusLabel('Resolved')}</option>
+                    <option value="Closed">{getStatusLabel('Closed')}</option>
+                    <option value="On Hold">{getStatusLabel('On Hold')}</option>
                 </select>
 
                 <select
                     value={priorityFilter}
                     onChange={(e) => setPriorityFilter(e.target.value)}
                 >
-                    <option>All Priorities</option>f
-                    <option>Low</option>
-                    <option>Medium</option>
-                    <option>Critical</option>
+                    <option value="All Priorities">
+                        {t('admin.allTicketsPage.allPriorities')}
+                    </option>
+                    <option value="Low">{getPriorityLabel('Low')}</option>
+                    <option value="Medium">{getPriorityLabel('Medium')}</option>
+                    <option value="High">{getPriorityLabel('High')}</option>
+                    <option value="Critical">{getPriorityLabel('Critical')}</option>
                 </select>
 
                 <select
                     value={categoryFilter}
                     onChange={(e) => setCategoryFilter(e.target.value)}
                 >
-                    <option>All Categories</option>
-                    <option>Hardware</option>
-                    <option>Software</option>
-                    <option>Others</option>
+                    <option value="All Categories">
+                        {t('admin.allTicketsPage.allCategories')}
+                    </option>
+                    <option value="Hardware">{getCategoryLabel('Hardware')}</option>
+                    <option value="Software">{getCategoryLabel('Software')}</option>
+                    <option value="Others">{getCategoryLabel('Others')}</option>
                 </select>
 
             </div>
 
-
             <div className="admin-all-tickets-table-card">
 
                 <div className="all-tickets-table-header">
-                    <h2>All Tickets</h2>
-                    <span>Showing {filteredTickets.length} tickets</span>
+                    <h2>{t('admin.allTicketsPage.title')}</h2>
+
+                    <span>
+                        {t('admin.allTicketsPage.showingTickets', {
+                            count: filteredTickets.length
+                        })}
+                    </span>
                 </div>
 
                 <div className="all-tickets-table-container">
@@ -296,29 +348,28 @@ function AllTickets() {
 
                         <thead>
                             <tr>
-                                <th>Ticket ID</th>
-                                <th>Subject</th>
-                                <th>Category</th>
-                                <th>Priority</th>
-                                <th>Status</th>
-                                <th>Assigned Engineer</th>
-                                <th>Created On</th>
-                                <th>Assigned On</th>
-                                <th>Action</th>
+                                <th>{t('admin.allTicketsPage.ticketId')}</th>
+                                <th>{t('admin.allTicketsPage.subject')}</th>
+                                <th>{t('common.category')}</th>
+                                <th>{t('common.priority')}</th>
+                                <th>{t('common.status')}</th>
+                                <th>{t('admin.allTicketsPage.assignedEngineer')}</th>
+                                <th>{t('admin.allTicketsPage.createdOn')}</th>
+                                <th>{t('admin.allTicketsPage.assignedOn')}</th>
+                                <th>{t('common.actions')}</th>
                             </tr>
                         </thead>
 
                         <tbody>
-
                             {filteredTickets.map((ticket) => (
                                 <tr key={ticket.id}>
                                     <td>{ticket.id}</td>
                                     <td>{ticket.subject}</td>
-                                    <td>{ticket.category}</td>
+                                    <td>{getCategoryLabel(ticket.category)}</td>
 
                                     <td>
                                         <span className={`priority-${ticket.priority.toLowerCase()}`}>
-                                            {ticket.priority}
+                                            {getPriorityLabel(ticket.priority)}
                                         </span>
                                     </td>
 
@@ -340,11 +391,14 @@ function AllTickets() {
                                                                         ? 'status-closed'
                                                                         : ''
                                         }>
-                                            {ticket.status}
+                                            {getStatusLabel(ticket.status)}
                                         </span>
                                     </td>
 
-                                    <td>{ticket.engineer || 'Unassigned'}</td>
+                                    <td>
+                                        {ticket.engineer || t('admin.allTicketsPage.unassigned')}
+                                    </td>
+
                                     <td>{ticket.createdOn}</td>
                                     <td>{formatAssignmentDate(ticket.assignedAt)}</td>
 
@@ -356,7 +410,7 @@ function AllTickets() {
                                                 setSelectedEngineer(ticket.engineer || '');
                                             }}
                                         >
-                                            View
+                                            {t('common.view')}
                                         </button>
                                     </td>
                                 </tr>
@@ -365,11 +419,10 @@ function AllTickets() {
                             {filteredTickets.length === 0 && (
                                 <tr>
                                     <td colSpan="9" className="no-tickets">
-                                        No tickets found.
+                                        {t('admin.allTicketsPage.noTicketsFound')}
                                     </td>
                                 </tr>
                             )}
-
                         </tbody>
 
                     </table>
@@ -382,7 +435,7 @@ function AllTickets() {
                     <div className="ticket-details-panel">
 
                         <div className="ticket-details-header">
-                            <h2>Ticket Details</h2>
+                            <h2>{t('admin.allTicketsPage.ticketDetails')}</h2>
 
                             <button
                                 className="close-details-btn"
@@ -392,28 +445,56 @@ function AllTickets() {
                             </button>
                         </div>
 
-                        <p><strong>Ticket ID:</strong> {selectedTicket.id}</p>
-                        <p><strong>Subject:</strong> {selectedTicket.subject}</p>
-                        <p><strong>Category:</strong> {selectedTicket.category}</p>
-                        <p><strong>Priority:</strong> {selectedTicket.priority}</p>
-                        <p><strong>Status:</strong> {selectedTicket.status}</p>
-                        <p><strong>Assigned Engineer:</strong> {selectedTicket.engineer}</p>
                         <p>
-                            <strong>Assigned On:</strong>{' '}
+                            <strong>{t('admin.allTicketsPage.ticketId')}:</strong>{' '}
+                            {selectedTicket.id}
+                        </p>
+
+                        <p>
+                            <strong>{t('admin.allTicketsPage.subject')}:</strong>{' '}
+                            {selectedTicket.subject}
+                        </p>
+
+                        <p>
+                            <strong>{t('common.category')}:</strong>{' '}
+                            {getCategoryLabel(selectedTicket.category)}
+                        </p>
+
+                        <p>
+                            <strong>{t('common.priority')}:</strong>{' '}
+                            {getPriorityLabel(selectedTicket.priority)}
+                        </p>
+
+                        <p>
+                            <strong>{t('common.status')}:</strong>{' '}
+                            {getStatusLabel(selectedTicket.status)}
+                        </p>
+
+                        <p>
+                            <strong>{t('admin.allTicketsPage.assignedEngineer')}:</strong>{' '}
+                            {selectedTicket.engineer || t('admin.allTicketsPage.unassigned')}
+                        </p>
+
+                        <p>
+                            <strong>{t('admin.allTicketsPage.assignedOn')}:</strong>{' '}
                             {selectedTicket.engineer
                                 ? formatAssignmentDate(selectedTicket.assignedAt)
-                                : 'Not assigned'}
+                                : t('admin.allTicketsPage.notAssigned')}
                         </p>
 
                         <div className="assign-engineer-section">
-                            <label htmlFor="engineer">Reassign Technical Engineer</label>
+                            <label htmlFor="engineer">
+                                {t('admin.allTicketsPage.reassignEngineer')}
+                            </label>
 
                             <select
                                 id="engineer"
                                 value={selectedEngineer}
                                 onChange={(e) => setSelectedEngineer(e.target.value)}
                             >
-                                <option value="">Select an Engineer</option>
+                                <option value="">
+                                    {t('admin.allTicketsPage.selectEngineer')}
+                                </option>
 
                                 {engineers
                                     .filter(
@@ -432,16 +513,21 @@ function AllTickets() {
                         <button
                             className="reassign-btn"
                             onClick={handleReassign}
-                            disabled={selectedEngineer === (selectedTicket.engineer || '')}
+                            disabled={
+                                selectedEngineer === (selectedTicket.engineer || '')
+                            }
                         >
                             {!selectedTicket.engineer
-                                ? 'Assign Engineer'
+                                ? t('admin.allTicketsPage.assignEngineer')
                                 : selectedEngineer === ''
-                                    ? 'Unassign Ticket'
-                                    : 'Reassign Ticket'}
+                                    ? t('admin.allTicketsPage.unassignTicket')
+                                    : t('admin.allTicketsPage.reassignTicket')}
                         </button>
 
-                        <p><strong>Created On:</strong> {selectedTicket.createdOn}</p>
+                        <p>
+                            <strong>{t('admin.allTicketsPage.createdOn')}:</strong>{' '}
+                            {selectedTicket.createdOn}
+                        </p>
 
                     </div>
                 </div>

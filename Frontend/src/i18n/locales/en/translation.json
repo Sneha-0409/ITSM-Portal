@@ -36,7 +36,12 @@
         "remove": "Remove",
         "high": "High",
         "important": "Important",
-        "normal": "Normal"
+        "normal": "Normal",
+        "help": "Help",
+        "resolved": "Resolved",
+        "edit": "Edit",
+        "delete": "Delete",
+        "close": "Close"
     },
     "employee": {
         "dashboard": "Employee Dashboard",
@@ -131,129 +136,126 @@
         "contactConcernedOfficer": "Contact the Concerned Officer",
         "officerName": "Officer Name",
         "designation": "Designation",
-"articles": {
-    "KB-001": {
-        "title": "SAP Password Reset",
-        "description": "Guidance for resetting your SAP account password.",
-        "content": "Employees who need to reset their SAP password should contact the designated SAP password management officer.",
-        "designation": "SAP Password Management"
-    },
-    "KB-002": {
-        "title": "Troubleshooting Network Connectivity",
-        "description": "Resolve common network connectivity issues.",
-        "content": "Check your network connection and restart your system. If the issue persists, contact the designated IT support officer.",
-        "designation": "Network Support"
-    },
-    "KB-003": {
-        "title": "Printer Troubleshooting Guide",
-        "description": "Solutions for common printer problems.",
-        "content": "Check the printer power supply, cable connections and print queue. If the problem continues, contact the designated hardware support officer.",
-        "designation": "Hardware Support"
-    },
-    "KB-004": {
-        "title": "Official Email Configuration",
-        "description": "Guidance for configuring official email.",
-        "content": "For official email configuration and related issues, contact the designated software support officer.",
-        "designation": "Software Support"
-    },
-    "KB-005": {
-        "title": "Software Installation Request",
-        "description": "Learn how to request software installation.",
-        "content": "Employees requiring software installation should contact the designated software support officer and follow the applicable approval process.",
-        "designation": "Software Support"
-    },
-    "KB-006": {
-        "title": "Cybersecurity Guidelines",
-        "description": "Important cybersecurity practices for employees.",
-        "content": "Avoid suspicious links, protect your login credentials and report suspected security incidents through the appropriate NCL reporting channel.",
-        "designation": "Cybersecurity Support"
-    }
-},
+        "articles": {
+            "KB-001": {
+                "title": "SAP Password Reset",
+                "description": "Guidance for resetting your SAP account password.",
+                "content": "Employees who need to reset their SAP password should contact the designated SAP password management officer.",
+                "designation": "SAP Password Management"
+            },
+            "KB-002": {
+                "title": "Troubleshooting Network Connectivity",
+                "description": "Resolve common network connectivity issues.",
+                "content": "Check your network connection and restart your system. If the issue persists, contact the designated IT support officer.",
+                "designation": "Network Support"
+            },
+            "KB-003": {
+                "title": "Printer Troubleshooting Guide",
+                "description": "Solutions for common printer problems.",
+                "content": "Check the printer power supply, cable connections and print queue. If the problem continues, contact the designated hardware support officer.",
+                "designation": "Hardware Support"
+            },
+            "KB-004": {
+                "title": "Official Email Configuration",
+                "description": "Guidance for configuring official email.",
+                "content": "For official email configuration and related issues, contact the designated software support officer.",
+                "designation": "Software Support"
+            },
+            "KB-005": {
+                "title": "Software Installation Request",
+                "description": "Learn how to request software installation.",
+                "content": "Employees requiring software installation should contact the designated software support officer and follow the applicable approval process.",
+                "designation": "Software Support"
+            },
+            "KB-006": {
+                "title": "Cybersecurity Guidelines",
+                "description": "Important cybersecurity practices for employees.",
+                "content": "Avoid suspicious links, protect your login credentials and report suspected security incidents through the appropriate NCL reporting channel.",
+                "designation": "Cybersecurity Support"
+            }
+        },
         "announcementsSubtitle": "Stay updated with the latest IT notifications and important updates.",
         "published": "Published",
         "general": "General",
         "maintenance": "Maintenance",
         "security": "Security",
-
-"announcementItems": {
-    "ANN-001": {
-        "title": "Scheduled IT System Maintenance",
-        "description": "Scheduled maintenance of IT systems may temporarily affect access to certain services."
-    },
-    "ANN-002": {
-        "title": "Cybersecurity Awareness Advisory",
-        "description": "Employees are advised to remain cautious of suspicious emails, links and attachments."
-    },
-    "ANN-003": {
-        "title": "IT Support Service Update",
-        "description": "Please use the ITSM Portal to report IT issues and track your service requests."
-    }
-},
-
-"helpSupportSubtitle": "Find assistance and guidance for using the IT Service Management Portal.",
-"contactITSupport": "Contact IT Support",
-"contactITSupportDescription": "Reach out to the IT support team for assistance with technical issues and service-related queries.",
-"phoneSupport": "Phone Support",
-"phoneSupportDescription": "Available for technical assistance",
-"emailSupport": "Email Support",
-"emailSupportDescription": "For queries and support requests",
-"howToRaiseTicket": "How to Raise a Ticket",
-"ticketGuideSubtitle": "Follow these simple steps to report an IT issue.",
-"ticketGuide": {
-    "step1": {
-        "title": "Open Create Request",
-        "description": "Navigate to the Create Request section from the sidebar."
-    },
-    "step2": {
-        "title": "Enter Issue Details",
-        "description": "Select the request type, category and provide a clear description."
-    },
-    "step3": {
-        "title": "Submit Request",
-        "description": "Review the information and submit your request."
-    },
-    "step4": {
-        "title": "Track Your Ticket",
-        "description": "Visit My Tickets to monitor the status and progress of your request."
-    }
-},
-"frequentlyAskedQuestions": "Frequently Asked Questions",
-"faqSubtitle": "Find answers to common questions about the ITSM Portal.",
-"faq": {
-    "1": {
-        "question": "How can I check the status of my ticket?",
-        "answer": "Navigate to My Tickets from the sidebar to view the current status and progress of your submitted tickets."
-    },
-    "2": {
-        "question": "Can I update a submitted ticket?",
-        "answer": "You can check your ticket details and contact the assigned support team if additional information is required."
-    },
-    "3": {
-        "question": "What should I do if my issue is not resolved?",
-        "answer": "Contact the concerned IT support team and refer to your ticket ID when requesting further assistance."
-    },
-    "4": {
-        "question": "Where can I find solutions to common IT problems?",
-        "answer": "Visit the Knowledge Base section for troubleshooting guides and useful IT-related information."
-    }
-},
-"gettingFurtherHelp": "Getting Further Help",
-"furtherHelpSubtitle": "If your IT issue remains unresolved, follow the appropriate steps to get further assistance.",
-"furtherHelp": {
-    "1": {
-        "title": "Contact the Assigned Technical Engineer",
-        "description": "Reach out to the technical engineer assigned to your ticket for an update on the resolution."
-    },
-    "2": {
-        "title": "Request Further Assistance",
-        "description": "If the issue persists, request further assistance through the designated IT support channel."
-    },
-    "3": {
-        "title": "Refer to the Ticket ID",
-        "description": "Always mention your ticket ID when following up so the support team can track the issue."
-    }
-},
-
+        "announcementItems": {
+            "ANN-001": {
+                "title": "Scheduled IT System Maintenance",
+                "description": "Scheduled maintenance of IT systems may temporarily affect access to certain services."
+            },
+            "ANN-002": {
+                "title": "Cybersecurity Awareness Advisory",
+                "description": "Employees are advised to remain cautious of suspicious emails, links and attachments."
+            },
+            "ANN-003": {
+                "title": "IT Support Service Update",
+                "description": "Please use the ITSM Portal to report IT issues and track your service requests."
+            }
+        },
+        "helpSupportSubtitle": "Find assistance and guidance for using the IT Service Management Portal.",
+        "contactITSupport": "Contact IT Support",
+        "contactITSupportDescription": "Reach out to the IT support team for assistance with technical issues and service-related queries.",
+        "phoneSupport": "Phone Support",
+        "phoneSupportDescription": "Available for technical assistance",
+        "emailSupport": "Email Support",
+        "emailSupportDescription": "For queries and support requests",
+        "howToRaiseTicket": "How to Raise a Ticket",
+        "ticketGuideSubtitle": "Follow these simple steps to report an IT issue.",
+        "ticketGuide": {
+            "step1": {
+                "title": "Open Create Request",
+                "description": "Navigate to the Create Request section from the sidebar."
+            },
+            "step2": {
+                "title": "Enter Issue Details",
+                "description": "Select the request type, category and provide a clear description."
+            },
+            "step3": {
+                "title": "Submit Request",
+                "description": "Review the information and submit your request."
+            },
+            "step4": {
+                "title": "Track Your Ticket",
+                "description": "Visit My Tickets to monitor the status and progress of your request."
+            }
+        },
+        "frequentlyAskedQuestions": "Frequently Asked Questions",
+        "faqSubtitle": "Find answers to common questions about the ITSM Portal.",
+        "faq": {
+            "1": {
+                "question": "How can I check the status of my ticket?",
+                "answer": "Navigate to My Tickets from the sidebar to view the current status and progress of your submitted tickets."
+            },
+            "2": {
+                "question": "Can I update a submitted ticket?",
+                "answer": "You can check your ticket details and contact the assigned support team if additional information is required."
+            },
+            "3": {
+                "question": "What should I do if my issue is not resolved?",
+                "answer": "Contact the concerned IT support team and refer to your ticket ID when requesting further assistance."
+            },
+            "4": {
+                "question": "Where can I find solutions to common IT problems?",
+                "answer": "Visit the Knowledge Base section for troubleshooting guides and useful IT-related information."
+            }
+        },
+        "gettingFurtherHelp": "Getting Further Help",
+        "furtherHelpSubtitle": "If your IT issue remains unresolved, follow the appropriate steps to get further assistance.",
+        "furtherHelp": {
+            "1": {
+                "title": "Contact the Assigned Technical Engineer",
+                "description": "Reach out to the technical engineer assigned to your ticket for an update on the resolution."
+            },
+            "2": {
+                "title": "Request Further Assistance",
+                "description": "If the issue persists, request further assistance through the designated IT support channel."
+            },
+            "3": {
+                "title": "Refer to the Ticket ID",
+                "description": "Always mention your ticket ID when following up so the support team can track the issue."
+            }
+        },
         "assetNotFound": "Asset Not Found",
         "backToMyAssets": "Back to My Assets",
         "assetInformation": "Asset Information",
@@ -303,5 +305,319 @@
             "printerResolved": "The printer issue has been resolved after technical inspection.",
             "emailInvestigation": "The technical engineer is investigating the email authentication issue."
         }
+    },
+    "admin": {
+        "admin": "Admin",
+        "administrator": "Administrator",
+        "allTickets": "All Tickets",
+        "userManagementLabel": "User Management",
+        "technicalEngineers": "Technical Engineers",
+        "slaManagement": "SLA Management",
+        "auditLogs": "Audit Logs",
+        "decreaseFont": "Decrease font size",
+        "resetFont": "Reset font size",
+        "increaseFont": "Increase font size",
+        "highContrast": "High contrast",
+        "dashboard": "Admin Dashboard",
+        "operationsOverview": "Overview of IT Service Operations",
+        "totalTickets": "Total Tickets",
+        "allRegisteredTickets": "All registered tickets",
+        "openTickets": "Open Tickets",
+        "awaitingResolution": "Awaiting resolution",
+        "registeredEngineers": "Registered engineers",
+        "slaBreaches": "SLA Breaches",
+        "ticketsExceedingSLA": "Tickets exceeding SLA",
+        "recentTickets": "Recent Tickets",
+        "viewAllTickets": "View All Tickets",
+        "assignedEngineer": "Assigned Engineer",
+        "ticketStatusOverview": "Ticket Status Overview",
+        "total": "Total",
+        "tickets": "Tickets",
+        "slaOverview": "SLA Overview",
+        "withinSLA": "Within SLA",
+        "breaches": "Breaches",
+        "allTicketsPage": {
+            "title": "All Tickets",
+            "subtitle": "Manage and monitor all IT service tickets.",
+            "totalTickets": "Total Tickets",
+            "reopened": "Reopened",
+            "searchPlaceholder": "Search by Ticket ID or Subject...",
+            "allStatus": "All Status",
+            "allPriorities": "All Priorities",
+            "allCategories": "All Categories",
+            "showingTickets": "Showing {{count}} tickets",
+            "ticketId": "Ticket ID",
+            "subject": "Subject",
+            "assignedEngineer": "Assigned Engineer",
+            "createdOn": "Created On",
+            "assignedOn": "Assigned On",
+            "unassigned": "Unassigned",
+            "notAssigned": "Not assigned",
+            "noTicketsFound": "No tickets found.",
+            "ticketDetails": "Ticket Details",
+            "reassignEngineer": "Reassign Technical Engineer",
+            "selectEngineer": "Select an Engineer",
+            "assignEngineer": "Assign Engineer",
+            "unassignTicket": "Unassign Ticket",
+            "reassignTicket": "Reassign Ticket",
+            "historicalDateUnavailable": "Historical date unavailable",
+            "dateUnavailable": "Date unavailable",
+            "assignmentError": "Unable to update the assignment. Please check engineer availability and ticket status.",
+            "assignmentSuccess": "Technical Engineer assigned successfully!",
+            "unassignmentSuccess": "Ticket unassigned successfully!"
+        },
+        "userManagement": {
+            "title": "User Management",
+            "subtitle": "Manage and monitor registered employees.",
+            "totalUsers": "Total Users",
+            "employees": "Employees",
+            "technicalEngineers": "Technical Engineers",
+            "administrators": "Administrators",
+            "searchPlaceholder": "Search by Name, EID or Email...",
+            "allRoles": "All Roles",
+            "allDepartments": "All Departments",
+            "itDepartment": "IT Department",
+            "financeDepartment": "Finance Department",
+            "hrDepartment": "HR Department",
+            "employee": "Employee",
+            "admin": "Admin",
+            "allUsers": "All Users",
+            "showingUsers": "Showing {{count}} users",
+            "userId": "User ID",
+            "name": "Name",
+            "employeeId": "Employee ID",
+            "department": "Department",
+            "role": "Role",
+            "lastLogin": "Last Login",
+            "noUsersFound": "No users found.",
+            "userDetails": "User Details",
+            "userDetailsSubtitle": "View employee information and manage account access.",
+            "fullName": "Full Name",
+            "emailAddress": "Email Address",
+            "accountAccessControl": "Account Access Control",
+            "accountAccess": "Account access",
+            "enabled": "Enabled",
+            "disabled": "Disabled",
+            "disableAccount": "Disable Account",
+            "enableAccount": "Enable Account",
+            "confirmDisable": "Are you sure you want to disable this account?",
+            "confirmEnable": "Are you sure you want to enable this account?"
+        },
+        "engineersPage": {
+            "title": "Technical Engineers",
+            "subtitle": "Manage technical engineers and monitor their ticket assignments.",
+            "totalEngineers": "Total Engineers",
+            "availableEngineers": "Available Engineers",
+            "assignedTickets": "Assigned Tickets",
+            "engineersOnLeave": "Engineers On Leave",
+            "allEngineers": "All Technical Engineers",
+            "searchPlaceholder": "Search by Name, Employee ID or Email...",
+            "allAvailability": "All Availability",
+            "available": "Available",
+            "onLeave": "On Leave",
+            "allSpecializations": "All Specializations",
+            "showingEngineers": "Showing {{count}} engineers",
+            "view": "View",
+            "noEngineersFound": "No technical engineers found.",
+            "engineerDetails": "Engineer Details",
+            "detailsSubtitle": "View technical engineer information and workload.",
+            "fullName": "Full Name",
+            "engineerId": "Engineer ID",
+            "employeeId": "Employee ID",
+            "emailAddress": "Email Address",
+            "department": "Department",
+            "specialization": "Specialization",
+            "availability": "Availability",
+            "markOnLeave": "Mark as On Leave",
+            "markAvailable": "Mark as Available",
+            "assignmentHistory": "Ticket Assignment History",
+            "assignments": "Assignments",
+            "ticketId": "Ticket ID",
+            "subject": "Subject",
+            "priority": "Priority",
+            "assignmentDate": "Assignment Date",
+            "assignmentStatus": "Assignment Status",
+            "reassignedTo": "Reassigned To",
+            "slaStatus": "SLA Status",
+            "ticketStatus": "Ticket Status",
+            "closedOn": "Closed On",
+            "notCalculated": "Not Calculated",
+            "met": "Met",
+            "breached": "Breached",
+            "active": "Active",
+            "historicalDateUnavailable": "Historical date unavailable",
+            "noAssignmentHistory": "No assignment history available."
+        },
+"slaPage": {
+    "title": "SLA Management",
+    "subtitle": "Monitor ticket resolution deadlines and SLA compliance.",
+    "totalTickets": "Total Tickets",
+    "slaMet": "SLA Met",
+    "slaBreached": "SLA Breached",
+    "policiesTitle": "SLA Policies",
+    "policiesSubtitle": "Resolution time limits based on ticket priority.",
+    "hours": "Hours",
+    "resolutionDeadline": "Resolution Deadline",
+    "monitoringTitle": "SLA Monitoring",
+    "monitoringSubtitle": "Track ticket resolution deadlines and current SLA status.",
+    "ticketId": "Ticket ID",
+    "priority": "Priority",
+    "timeRemaining": "Time Remaining",
+    "slaStatus": "SLA Status",
+    "notCalculated": "Not Calculated",
+    "met": "Met",
+    "breached": "Breached",
+    "active": "Active",
+    "noTickets": "No tickets available.",
+    "remainingTime": "{{hours}}h {{minutes}}m remaining"
+},
+"knowledgeBasePage": {
+    "title": "Knowledge Base",
+    "subtitle": "Manage knowledge articles and employee support resources.",
+    "totalArticles": "Total Articles",
+    "categoriesLabel": "Categories",
+    "publishedArticles": "Published Articles",
+    "knowledgeArticles": "Knowledge Articles",
+    "manageArticles": "Manage support articles available to employees.",
+    "addNewArticle": "Add New Article",
+    "searchPlaceholder": "Search articles by title, category or officer...",
+    "allCategories": "All Categories",
+    "addNewKnowledgeArticle": "Add New Knowledge Article",
+    "editArticle": "Edit Knowledge Article",
+    "articleTitle": "Article Title",
+    "enterArticleTitle": "Enter article title",
+    "category": "Category",
+    "selectCategory": "Select Category",
+    "designatedOfficer": "Designated Officer",
+    "selectDesignatedOfficer": "Select Designated Officer",
+    "status": "Status",
+    "draft": "Draft",
+    "published": "Published",
+    "saveChanges": "Save Changes",
+    "saveArticle": "Save Article",
+    "noArticlesFound": "No knowledge articles found.",
+    "publicationDetails": "Publication Details",
+    "article": "Article",
+    "publishedOn": "Published On",
+    "lastUpdatedOn": "Last Updated On",
+    "notPublished": "Not published",
+    "notUpdatedYet": "Not updated yet",
+    "fillAllFields": "Please fill in all the fields.",
+    "articleUpdated": "Article updated successfully!",
+    "articleAdded": "Article added successfully!",
+    "confirmDelete": "Are you sure you want to delete this knowledge article?",
+    "articleDeleted": "Article deleted successfully!",
+    "categories": {
+        "sapSupport": "SAP Support",
+        "network": "Network",
+        "emailSupport": "Email Support",
+        "hardware": "Hardware",
+        "software": "Software",
+        "others": "Others"
+    }
+},
+"announcementsPage": {
+    "title": "Announcements",
+    "subtitle": "Manage important notices and updates for employees.",
+    "totalAnnouncements": "Total Announcements",
+    "published": "Published",
+    "drafts": "Drafts",
+    "allAnnouncements": "All Announcements",
+    "manageAnnouncements": "Manage notices and updates shared with employees.",
+    "addNewAnnouncement": "Add New Announcement",
+    "editAnnouncement": "Edit Announcement",
+    "announcementTitle": "Announcement Title",
+    "enterAnnouncementTitle": "Enter announcement title",
+    "category": "Category",
+    "selectCategory": "Select Category",
+    "status": "Status",
+    "publishedOn": "Published On",
+    "saveAnnouncement": "Save Announcement",
+    "updateAnnouncement": "Update Announcement",
+    "searchPlaceholder": "Search announcements...",
+    "allStatuses": "All Statuses",
+    "noAnnouncementsFound": "No announcements found.",
+    "fillRequiredFields": "Please fill in all required fields.",
+    "confirmDelete": "Are you sure you want to delete this announcement?",
+    "draft": "Draft",
+    "categories": {
+        "itMaintenance": "IT Maintenance",
+        "itGuidelines": "IT Guidelines",
+        "network": "Network",
+        "security": "Security",
+        "general": "General"
+    }
+},
+"auditLogsPage": {
+    "title": "Audit Logs",
+    "subtitle": "Monitor and review important activities performed across the ITSM Portal.",
+    "totalActivities": "Total Activities",
+    "adminActivities": "Admin Activities",
+    "userActivities": "User Activities",
+    "allActivities": "All Activities",
+    "activitiesDescription": "View a history of activities performed across the portal.",
+    "searchPlaceholder": "Search by user, action or Log ID...",
+    "allRoles": "All Roles",
+    "allModules": "All Modules",
+    "logId": "Log ID",
+    "user": "User",
+    "role": "Role",
+    "action": "Action",
+    "module": "Module",
+    "dateTime": "Date & Time",
+    "noRecordsFound": "No audit records found.",
+    "roles": {
+        "admin": "Admin",
+        "employee": "Employee",
+        "technicalEngineer": "Technical Engineer"
+    },
+    "modules": {
+        "tickets": "Tickets",
+        "slaManagement": "SLA Management",
+        "announcements": "Announcements",
+        "knowledgeBase": "Knowledge Base",
+        "others": "Others"
+    },
+    "actions": {
+        "assignedTicket": "Assigned ticket {{ticketId}} to {{user}}",
+        "createdTicket": "Created ticket {{ticketId}}",
+        "updatedSlaPolicy": "Updated SLA policy",
+        "publishedAnnouncement": "Published an announcement",
+        "updatedTicketStatus": "Updated ticket {{ticketId}} status",
+        "updatedKnowledgeArticle": "Updated Knowledge Base article"
+    }
+},
+"settingsPage": {
+    "title": "Settings",
+    "subtitle": "Manage ITSM Portal configuration and preferences.",
+    "generalSettings": "General Settings",
+    "generalDescription": "Manage basic information about the ITSM Portal.",
+    "portalName": "Portal Name",
+    "organizationName": "Organization Name",
+    "supportEmail": "Support Email",
+    "supportPhone": "Support Phone",
+    "notificationSettings": "Notification Settings",
+    "notificationDescription": "Manage how portal notifications are configured.",
+    "emailNotifications": "Email Notifications",
+    "emailNotificationsDescription": "Enable notifications through registered email addresses.",
+    "inAppNotifications": "In-App Notifications",
+    "inAppNotificationsDescription": "Display notifications within the ITSM Portal.",
+    "newTicketNotifications": "New Ticket Notifications",
+    "newTicketNotificationsDescription": "Notify Admin when a new ticket is created.",
+    "ticketStatusNotifications": "Ticket Status Notifications",
+    "ticketStatusNotificationsDescription": "Notify users when ticket status changes.",
+    "slaBreachNotifications": "SLA Breach Notifications",
+    "slaBreachNotificationsDescription": "Notify Admin and Employee when an SLA is breached.",
+    "securitySettings": "Security Settings",
+    "securityDescription": "Manage basic security policies for the ITSM Portal.",
+    "sessionTimeout": "Session Timeout",
+    "maxLoginAttempts": "Maximum Login Attempts",
+    "minutes": "Minutes",
+    "attempts": "Attempts",
+    "saveChanges": "Save Changes",
+    "generalSaved": "General settings saved successfully!",
+    "notificationSaved": "Notification settings saved successfully!",
+    "securitySaved": "Security settings saved successfully!"
+}
     }
 }

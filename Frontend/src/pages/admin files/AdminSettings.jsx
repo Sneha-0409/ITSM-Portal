@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import './AdminSettings.css';
 
 function AdminSettings() {
+    const { t } = useTranslation();
 
     const [portalSettings, setPortalSettings] = useState({
         portalName: 'NCL ITSM Portal',
@@ -28,24 +30,26 @@ function AdminSettings() {
 
             <div className="admin-settings-header">
                 <div>
-                    <h1>Settings</h1>
+                    <h1>{t('admin.settingsPage.title')}</h1>
                     <p>
-                        Manage ITSM Portal configuration and preferences.
+                        {t('admin.settingsPage.subtitle')}
                     </p>
                 </div>
             </div>
 
+            {/* General Settings */}
             <div className="settings-section">
 
                 <div className="settings-section-header">
-                    <h2>General Settings</h2>
-                    <p>Manage basic information about the ITSM Portal.</p>
+                    <h2>{t('admin.settingsPage.generalSettings')}</h2>
+                    <p>{t('admin.settingsPage.generalDescription')}</p>
                 </div>
 
                 <div className="settings-form">
 
                     <div className="settings-field">
-                        <label>Portal Name</label>
+                        <label>{t('admin.settingsPage.portalName')}</label>
+
                         <input
                             type="text"
                             value={portalSettings.portalName}
@@ -59,7 +63,8 @@ function AdminSettings() {
                     </div>
 
                     <div className="settings-field">
-                        <label>Organization Name</label>
+                        <label>{t('admin.settingsPage.organizationName')}</label>
+
                         <input
                             type="text"
                             value={portalSettings.organizationName}
@@ -73,7 +78,8 @@ function AdminSettings() {
                     </div>
 
                     <div className="settings-field">
-                        <label>Support Email</label>
+                        <label>{t('admin.settingsPage.supportEmail')}</label>
+
                         <input
                             type="email"
                             value={portalSettings.supportEmail}
@@ -87,7 +93,8 @@ function AdminSettings() {
                     </div>
 
                     <div className="settings-field">
-                        <label>Support Phone</label>
+                        <label>{t('admin.settingsPage.supportPhone')}</label>
+
                         <input
                             type="text"
                             value={portalSettings.supportPhone}
@@ -104,27 +111,30 @@ function AdminSettings() {
 
                 <div className="settings-actions">
                     <button
-                        onClick={() => alert('General settings saved successfully!')}
+                        onClick={() =>
+                            alert(t('admin.settingsPage.generalSaved'))
+                        }
                     >
-                        Save Changes
+                        {t('admin.settingsPage.saveChanges')}
                     </button>
                 </div>
 
             </div>
 
+            {/* Notification Settings */}
             <div className="settings-section">
 
                 <div className="settings-section-header">
-                    <h2>Notification Settings</h2>
-                    <p>Manage how portal notifications are configured.</p>
+                    <h2>{t('admin.settingsPage.notificationSettings')}</h2>
+                    <p>{t('admin.settingsPage.notificationDescription')}</p>
                 </div>
 
                 <div className="notification-settings-list">
 
                     <div className="notification-setting">
                         <div>
-                            <h3>Email Notifications</h3>
-                            <p>Enable notifications through registered email addresses.</p>
+                            <h3>{t('admin.settingsPage.emailNotifications')}</h3>
+                            <p>{t('admin.settingsPage.emailNotificationsDescription')}</p>
                         </div>
 
                         <input
@@ -141,8 +151,8 @@ function AdminSettings() {
 
                     <div className="notification-setting">
                         <div>
-                            <h3>In-App Notifications</h3>
-                            <p>Display notifications within the ITSM Portal.</p>
+                            <h3>{t('admin.settingsPage.inAppNotifications')}</h3>
+                            <p>{t('admin.settingsPage.inAppNotificationsDescription')}</p>
                         </div>
 
                         <input
@@ -159,8 +169,8 @@ function AdminSettings() {
 
                     <div className="notification-setting">
                         <div>
-                            <h3>New Ticket Notifications</h3>
-                            <p>Notify Admin when a new ticket is created.</p>
+                            <h3>{t('admin.settingsPage.newTicketNotifications')}</h3>
+                            <p>{t('admin.settingsPage.newTicketNotificationsDescription')}</p>
                         </div>
 
                         <input
@@ -177,8 +187,8 @@ function AdminSettings() {
 
                     <div className="notification-setting">
                         <div>
-                            <h3>Ticket Status Notifications</h3>
-                            <p>Notify users when ticket status changes.</p>
+                            <h3>{t('admin.settingsPage.ticketStatusNotifications')}</h3>
+                            <p>{t('admin.settingsPage.ticketStatusNotificationsDescription')}</p>
                         </div>
 
                         <input
@@ -195,8 +205,8 @@ function AdminSettings() {
 
                     <div className="notification-setting">
                         <div>
-                            <h3>SLA Breach Notifications</h3>
-                            <p>Notify Admin and Employee when an SLA is breached.</p>
+                            <h3>{t('admin.settingsPage.slaBreachNotifications')}</h3>
+                            <p>{t('admin.settingsPage.slaBreachNotificationsDescription')}</p>
                         </div>
 
                         <input
@@ -215,25 +225,28 @@ function AdminSettings() {
 
                 <div className="settings-actions">
                     <button
-                        onClick={() => alert('Notification settings saved successfully!')}
+                        onClick={() =>
+                            alert(t('admin.settingsPage.notificationSaved'))
+                        }
                     >
-                        Save Changes
+                        {t('admin.settingsPage.saveChanges')}
                     </button>
                 </div>
 
             </div>
 
+            {/* Security Settings */}
             <div className="settings-section">
 
                 <div className="settings-section-header">
-                    <h2>Security Settings</h2>
-                    <p>Manage basic security policies for the ITSM Portal.</p>
+                    <h2>{t('admin.settingsPage.securitySettings')}</h2>
+                    <p>{t('admin.settingsPage.securityDescription')}</p>
                 </div>
 
                 <div className="settings-form">
 
                     <div className="settings-field">
-                        <label>Session Timeout</label>
+                        <label>{t('admin.settingsPage.sessionTimeout')}</label>
 
                         <select
                             value={securitySettings.sessionTimeout}
@@ -244,15 +257,23 @@ function AdminSettings() {
                                 })
                             }
                         >
-                            <option value="15">15 Minutes</option>
-                            <option value="30">30 Minutes</option>
-                            <option value="60">60 Minutes</option>
-                            <option value="120">120 Minutes</option>
+                            <option value="15">
+                                15 {t('admin.settingsPage.minutes')}
+                            </option>
+                            <option value="30">
+                                30 {t('admin.settingsPage.minutes')}
+                            </option>
+                            <option value="60">
+                                60 {t('admin.settingsPage.minutes')}
+                            </option>
+                            <option value="120">
+                                120 {t('admin.settingsPage.minutes')}
+                            </option>
                         </select>
                     </div>
 
                     <div className="settings-field">
-                        <label>Maximum Login Attempts</label>
+                        <label>{t('admin.settingsPage.maxLoginAttempts')}</label>
 
                         <select
                             value={securitySettings.maxLoginAttempts}
@@ -263,10 +284,18 @@ function AdminSettings() {
                                 })
                             }
                         >
-                            <option value="3">3 Attempts</option>
-                            <option value="5">5 Attempts</option>
-                            <option value="7">7 Attempts</option>
-                            <option value="10">10 Attempts</option>
+                            <option value="3">
+                                3 {t('admin.settingsPage.attempts')}
+                            </option>
+                            <option value="5">
+                                5 {t('admin.settingsPage.attempts')}
+                            </option>
+                            <option value="7">
+                                7 {t('admin.settingsPage.attempts')}
+                            </option>
+                            <option value="10">
+                                10 {t('admin.settingsPage.attempts')}
+                            </option>
                         </select>
                     </div>
 
@@ -274,9 +303,11 @@ function AdminSettings() {
 
                 <div className="settings-actions">
                     <button
-                        onClick={() => alert('Security settings saved successfully!')}
+                        onClick={() =>
+                            alert(t('admin.settingsPage.securitySaved'))
+                        }
                     >
-                        Save Changes
+                        {t('admin.settingsPage.saveChanges')}
                     </button>
                 </div>
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import './AdminAnnouncements.css';
 
 const initialAnnouncements = [
@@ -26,16 +27,57 @@ const initialAnnouncements = [
 ];
 
 function AdminAnnouncements() {
+    const { t, i18n } = useTranslation();
 
     const [announcements, setAnnouncements] = useState(initialAnnouncements);
-
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedStatus, setSelectedStatus] = useState('All');
     const [showForm, setShowForm] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
     const [editingAnnouncementId, setEditingAnnouncementId] = useState(null);
 
-    //summary calculations
+    const [newAnnouncement, setNewAnnouncement] = useState({
+        title: '',
+        category: '',
+        status: 'Draft'
+    });
+
+    const isHindi = i18n.language?.startsWith('hi');
+
+    const getCategoryLabel = (category) => {
+        const categoryKeys = {
+            'IT Maintenance': 'itMaintenance',
+            'IT Guidelines': 'itGuidelines',
+            Network: 'network',
+            Security: 'security',
+            General: 'general'
+        };
+
+        return categoryKeys[category]
+            ? t(`admin.announcementsPage.categories.${categoryKeys[category]}`)
+            : category;
+    };
+
+    const getStatusLabel = (status) => {
+        const statusKeys = {
+            Published: 'published',
+            Draft: 'draft'
+        };
+
+        return statusKeys[status]
+            ? t(`admin.announcementsPage.${statusKeys[status]}`)
+            : status;
+    };
+
+    const formatDate = (date) => {
+        if (!date) return '-';
+
+        return new Date(date).toLocaleString(
+            isHindi ? 'hi-IN' : 'en-IN'
+        );
+    };
+
+    // Summary calculations
     const totalAnnouncements = announcements.length;
 
     const publishedAnnouncements = announcements.filter(
@@ -59,9 +101,8 @@ function AdminAnnouncements() {
     });
 
     const handleSaveAnnouncement = () => {
-
         if (!newAnnouncement.title.trim() || !newAnnouncement.category) {
-            alert('Please fill in all required fields.');
+            alert(t('admin.announcementsPage.fillRequiredFields'));
             return;
         }
 
@@ -124,7 +165,7 @@ function AdminAnnouncements() {
 
     const handleDeleteAnnouncement = (id) => {
         const confirmDelete = window.confirm(
-            'Are you sure you want to delete this announcement?'
+            t('admin.announcementsPage.confirmDelete')
         );
 
         if (!confirmDelete) return;
@@ -136,35 +177,42 @@ function AdminAnnouncements() {
         );
     };
 
-    const [newAnnouncement, setNewAnnouncement] = useState({
-        title: '',
-        category: '',
-        status: 'Draft'
-    });
+    const resetAnnouncementForm = () => {
+        setShowForm(false);
+        setIsEditing(false);
+        setEditingAnnouncementId(null);
+
+        setNewAnnouncement({
+            title: '',
+            category: '',
+            status: 'Draft'
+        });
+    };
 
     return (
         <div className="admin-announcements-page">
+
             <div className="admin-announcements-header">
                 <div>
-                    <h1>Announcements</h1>
-                    <p>Manage important notices and updates for employees.</p>
+                    <h1>{t('admin.announcementsPage.title')}</h1>
+                    <p>{t('admin.announcementsPage.subtitle')}</p>
                 </div>
             </div>
 
             <div className="admin-announcements-summary">
 
                 <div className="announcement-summary-card">
-                    <h3>Total Announcements</h3>
+                    <h3>{t('admin.announcementsPage.totalAnnouncements')}</h3>
                     <h2>{totalAnnouncements}</h2>
                 </div>
 
                 <div className="announcement-summary-card">
-                    <h3>Published</h3>
+                    <h3>{t('admin.announcementsPage.published')}</h3>
                     <h2>{publishedAnnouncements}</h2>
                 </div>
 
                 <div className="announcement-summary-card">
-                    <h3>Drafts</h3>
+                    <h3>{t('admin.announcementsPage.drafts')}</h3>
                     <h2>{draftAnnouncements}</h2>
                 </div>
 
@@ -175,15 +223,24 @@ function AdminAnnouncements() {
                 <div className="announcements-section-header">
 
                     <div>
-                        <h2>All Announcements</h2>
-                        <p>Manage notices and updates shared with employees.</p>
+                        <h2>{t('admin.announcementsPage.allAnnouncements')}</h2>
+                        <p>{t('admin.announcementsPage.manageAnnouncements')}</p>
                     </div>
 
                     <button
                         className="add-announcement-btn"
-                        onClick={() => setShowForm(true)}
+                        onClick={() => {
+                            setIsEditing(false);
+                            setEditingAnnouncementId(null);
+                            setNewAnnouncement({
+                                title: '',
+                                category: '',
+                                status: 'Draft'
+                            });
+                            setShowForm(true);
+                        }}
                     >
-                        + Add New Announcement
+                        + {t('admin.announcementsPage.addNewAnnouncement')}
                     </button>
 
                 </div>
@@ -191,12 +248,19 @@ function AdminAnnouncements() {
                 {showForm && (
                     <div className="announcement-form">
 
-                        <h2>{isEditing ? 'Edit Announcement' : 'Add New Announcement'}</h2>
+                        <h2>
+                            {isEditing
+                                ? t('admin.announcementsPage.editAnnouncement')
+                                : t('admin.announcementsPage.addNewAnnouncement')}
+                        </h2>
 
-                        <label>Announcement Title</label>
+                        <label>
+                            {t('admin.announcementsPage.announcementTitle')}
+                        </label>
+
                         <input
                             type="text"
-                            placeholder="Enter announcement title"
+                            placeholder={t('admin.announcementsPage.enterAnnouncementTitle')}
                             value={newAnnouncement.title}
                             onChange={(e) =>
                                 setNewAnnouncement({
@@ -206,7 +270,10 @@ function AdminAnnouncements() {
                             }
                         />
 
-                        <label>Category</label>
+                        <label>
+                            {t('admin.announcementsPage.category')}
+                        </label>
+
                         <select
                             value={newAnnouncement.category}
                             onChange={(e) =>
@@ -216,7 +283,9 @@ function AdminAnnouncements() {
                                 })
                             }
                         >
-                            <option value="">Select Category</option>
+                            <option value="">
+                                {t('admin.announcementsPage.selectCategory')}
+                            </option>
                             <option value="IT Maintenance">IT Maintenance</option>
                             <option value="IT Guidelines">IT Guidelines</option>
                             <option value="Network">Network</option>
@@ -224,7 +293,10 @@ function AdminAnnouncements() {
                             <option value="General">General</option>
                         </select>
 
-                        <label>Status</label>
+                        <label>
+                            {t('admin.announcementsPage.status')}
+                        </label>
+
                         <select
                             value={newAnnouncement.status}
                             onChange={(e) =>
@@ -234,33 +306,32 @@ function AdminAnnouncements() {
                                 })
                             }
                         >
-                            <option value="Draft">Draft</option>
-                            <option value="Published">Published</option>
+                            <option value="Draft">
+                                {t('admin.announcementsPage.draft')}
+                            </option>
+                            <option value="Published">
+                                {t('admin.announcementsPage.published')}
+                            </option>
                         </select>
 
                         <div className="announcement-form-actions">
+
                             <button
                                 type="button"
-                                onClick={() => {
-                                    setShowForm(false);
-                                    setIsEditing(false);
-                                    setEditingAnnouncementId(null);
-                                    setNewAnnouncement({
-                                        title: '',
-                                        category: '',
-                                        status: 'Draft'
-                                    });
-                                }}
+                                onClick={resetAnnouncementForm}
                             >
-                                Cancel
+                                {t('common.cancel')}
                             </button>
 
                             <button
                                 type="button"
                                 onClick={handleSaveAnnouncement}
                             >
-                                {isEditing ? 'Update Announcement' : 'Save Announcement'}
+                                {isEditing
+                                    ? t('admin.announcementsPage.updateAnnouncement')
+                                    : t('admin.announcementsPage.saveAnnouncement')}
                             </button>
+
                         </div>
 
                     </div>
@@ -270,7 +341,7 @@ function AdminAnnouncements() {
 
                     <input
                         type="text"
-                        placeholder="Search announcements..."
+                        placeholder={t('admin.announcementsPage.searchPlaceholder')}
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -279,9 +350,15 @@ function AdminAnnouncements() {
                         value={selectedStatus}
                         onChange={(e) => setSelectedStatus(e.target.value)}
                     >
-                        <option value="All">All Statuses</option>
-                        <option value="Published">Published</option>
-                        <option value="Draft">Draft</option>
+                        <option value="All">
+                            {t('admin.announcementsPage.allStatuses')}
+                        </option>
+                        <option value="Published">
+                            {t('admin.announcementsPage.published')}
+                        </option>
+                        <option value="Draft">
+                            {t('admin.announcementsPage.draft')}
+                        </option>
                     </select>
 
                 </div>
@@ -292,54 +369,62 @@ function AdminAnnouncements() {
 
                         <thead>
                             <tr>
-                                <th>Announcement Title</th>
-                                <th>Category</th>
-                                <th>Published On</th>
-                                <th>Status</th>
-                                <th>Actions</th>
+                                <th>{t('admin.announcementsPage.announcementTitle')}</th>
+                                <th>{t('admin.announcementsPage.category')}</th>
+                                <th>{t('admin.announcementsPage.publishedOn')}</th>
+                                <th>{t('admin.announcementsPage.status')}</th>
+                                <th>{t('common.actions')}</th>
                             </tr>
                         </thead>
 
                         <tbody>
                             {filteredAnnouncements.map((announcement) => (
                                 <tr key={announcement.id}>
+
                                     <td>{announcement.title}</td>
-                                    <td>{announcement.category}</td>
+
+                                    <td>{getCategoryLabel(announcement.category)}</td>
+
                                     <td>
-                                        {announcement.publishedAt
-                                            ? new Date(announcement.publishedAt).toLocaleString('en-IN')
-                                            : '-'}
+                                        {formatDate(announcement.publishedAt)}
                                     </td>
+
                                     <td>
-                                        <span className={`announcement-status ${announcement.status === 'Published'
-                                            ? 'published'
-                                            : 'draft'
-                                            }`}>
-                                            {announcement.status}
+                                        <span
+                                            className={`announcement-status ${announcement.status === 'Published'
+                                                    ? 'published'
+                                                    : 'draft'
+                                                }`}
+                                        >
+                                            {getStatusLabel(announcement.status)}
                                         </span>
                                     </td>
+
                                     <td className="announcement-actions">
+
                                         <button
                                             className="edit-announcement-btn"
                                             onClick={() => handleEditAnnouncement(announcement)}
                                         >
-                                            Edit
+                                            {t('common.edit')}
                                         </button>
 
                                         <button
                                             className="delete-announcement-btn"
                                             onClick={() => handleDeleteAnnouncement(announcement.id)}
                                         >
-                                            Delete
+                                            {t('common.delete')}
                                         </button>
+
                                     </td>
+
                                 </tr>
                             ))}
 
                             {filteredAnnouncements.length === 0 && (
                                 <tr>
                                     <td colSpan="5" className="no-announcements">
-                                        No announcements found.
+                                        {t('admin.announcementsPage.noAnnouncementsFound')}
                                     </td>
                                 </tr>
                             )}

@@ -429,3 +429,25 @@
     }
 
 }
+
+/* Language button hover and active effects */
+.language-controls button {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.language-controls button:hover {
+    background-color: #e8f1eb;
+    color: #176b38;
+}
+
+.language-controls button.active {
+    background-color: #176b38;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.language-controls button.active:hover {
+    background-color: #12582e;
+    color: #ffffff;
+}
