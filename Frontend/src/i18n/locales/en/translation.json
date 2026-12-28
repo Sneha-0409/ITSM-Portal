@@ -366,7 +366,15 @@
             "assignmentError": "Unable to update the assignment. Please check engineer availability and ticket status.",
             "assignmentSuccess": "Technical Engineer assigned successfully!",
             "unassignmentSuccess": "Ticket unassigned successfully!",
-            "closedOn": "Closed On"
+            "closedOn": "Closed On",
+            "internalRemarksTitle": "Internal Admin Remarks",
+            "internalRemarkPlaceholder": "Enter an internal remark...",
+            "addInternalRemark": "Add Remark",
+            "previousRemarks": "Previous Remarks",
+            "noInternalRemarks": "No internal remarks added yet.",
+            "remarkRequired": "Please enter a remark.",
+            "adminIdentityError": "Unable to identify the logged-in Admin.",
+            "remarkSaveError": "Unable to save the remark. Please try again."
         },
         "userManagement": {
             "title": "User Management",
@@ -725,6 +733,7 @@
             "markAsResolved": "Mark as Resolved",
             "close": "Close",
             "dismiss": "Dismiss",
+            "internalRemarksTitle": "Internal Admin Remarks",
             "priorities": {
                 "critical": "Critical",
                 "high": "High",

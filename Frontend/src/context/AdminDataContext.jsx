@@ -444,6 +444,121 @@ export function AdminDataProvider({ children }) {
         return true;
     };
 
+    // Add an internal remark to a ticket (Admin only).
+    const addInternalRemark = (ticketId, adminName, remark) => {
+        const ticket = tickets.find((item) => item.id === ticketId);
+
+        if (!ticket) return false;
+
+        if (
+            typeof remark !== 'string' ||
+            !remark.trim() ||
+            !adminName
+        ) {
+            return false;
+        }
+
+        const now = new Date().toISOString();
+
+        const newRemark = {
+            action: 'Internal Admin Remark',
+            description: remark.trim(),
+            author: adminName,
+            timestamp: now,
+            date: new Date(now).toLocaleDateString('en-GB'),
+            time: new Date(now).toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            }),
+            visibility: 'internal'
+        };
+
+        setTickets((previousTickets) =>
+            previousTickets.map((item) =>
+                item.id === ticketId
+                    ? {
+                        ...item,
+                        internalRemarks: [
+                            ...(item.internalRemarks || []),
+                            newRemark
+                        ]
+                    }
+                    : item
+            )
+        );
+
+        return true;
+    };
+
+    // Edit an existing internal remark.
+    // Edit an existing internal remark.
+    const editInternalRemark = (ticketId, remarkTimestamp, updatedText) => {
+        if (!updatedText.trim()) return false;
+
+        const ticket = tickets.find((item) => item.id === ticketId);
+
+        if (!ticket) return false;
+
+        const remarkExists = ticket.internalRemarks?.some(
+            (remark) => remark.timestamp === remarkTimestamp
+        );
+
+        if (!remarkExists) return false;
+
+        const updatedTimestamp = new Date().toISOString();
+
+        setTickets((previousTickets) =>
+            previousTickets.map((item) =>
+                item.id === ticketId
+                    ? {
+                        ...item,
+                        internalRemarks: item.internalRemarks.map((remark) =>
+                            remark.timestamp === remarkTimestamp
+                                ? {
+                                    ...remark,
+                                    description: updatedText.trim(),
+                                    timestamp: updatedTimestamp
+                                }
+                                : remark
+                        )
+                    }
+                    : item
+            )
+        );
+
+        return true;
+    };
+
+
+    // Delete an internal remark.
+    const deleteInternalRemark = (ticketId, remarkTimestamp) => {
+        const ticket = tickets.find((item) => item.id === ticketId);
+
+        if (!ticket) return false;
+
+        const remarkExists = ticket.internalRemarks?.some(
+            (remark) => remark.timestamp === remarkTimestamp
+        );
+
+        if (!remarkExists) return false;
+
+        setTickets((previousTickets) =>
+            previousTickets.map((item) =>
+                item.id === ticketId
+                    ? {
+                        ...item,
+                        internalRemarks: item.internalRemarks.filter(
+                            (remark) => remark.timestamp !== remarkTimestamp
+                        )
+                    }
+                    : item
+            )
+        );
+
+        return true;
+    };
+
     // Employee cancels a ticket that is no longer required.
     const cancelTicket = (ticketId, employeeEid) => {
         const ticket = tickets.find((item) => item.id === ticketId);
@@ -631,6 +746,9 @@ export function AdminDataProvider({ children }) {
                 assignTicket,
                 unassignTicket,
                 resolveTicket,
+                addInternalRemark,
+                editInternalRemark,
+                deleteInternalRemark,
                 confirmTicket,
                 reopenTicket,
                 cancelTicket

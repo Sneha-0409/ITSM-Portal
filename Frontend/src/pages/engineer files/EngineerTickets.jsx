@@ -448,6 +448,26 @@ function EngineerTickets() {
                                 </p>
                             </div>
 
+                            {selectedTicket.internalRemarks?.length > 0 && (
+                                <div className="engineer-detail-description">
+                                    <span>{t('engineer.tickets.internalRemarksTitle')}</span>
+
+                                    {selectedTicket.internalRemarks.map((remark, index) => (
+                                        <div key={index}>
+                                            <p>{remark.description}</p>
+
+                                            <small>
+                                                {remark.author} •{' '}
+                                                {formatAssignmentDate(
+                                                    remark.timestamp,
+                                                    i18n.language
+                                                )}
+                                            </small>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
                             {selectedTicket.status === 'In Progress' && (
                                 <div className="engineer-resolution-section">
 

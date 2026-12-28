@@ -366,7 +366,15 @@
             "assignmentError": "असाइनमेंट अपडेट नहीं हो सका। कृपया इंजीनियर की उपलब्धता और टिकट की स्थिति जाँचें।",
             "assignmentSuccess": "टेक्निकल इंजीनियर सफलतापूर्वक निर्धारित किया गया!",
             "unassignmentSuccess": "टिकट से इंजीनियर सफलतापूर्वक हटा दिया गया!",
-            "closedOn": "बंद करने की तारीख"
+            "closedOn": "बंद करने की तारीख",
+            "internalRemarksTitle": "आंतरिक एडमिन टिप्पणियाँ",
+            "internalRemarkPlaceholder": "आंतरिक टिप्पणी लिखें...",
+            "addInternalRemark": "टिप्पणी जोड़ें",
+            "previousRemarks": "पिछली टिप्पणियाँ",
+            "noInternalRemarks": "अभी तक कोई आंतरिक टिप्पणी नहीं जोड़ी गई है।",
+            "remarkRequired": "कृपया टिप्पणी लिखें।",
+            "adminIdentityError": "लॉग-इन एडमिन की पहचान नहीं हो सकी।",
+            "remarkSaveError": "टिप्पणी सेव नहीं हो सकी। कृपया दोबारा प्रयास करें।"
         },
         "userManagement": {
             "title": "उपयोगकर्ता प्रबंधन",
@@ -725,6 +733,7 @@
             "markAsResolved": "हल के रूप में चिह्नित करें",
             "close": "बंद करें",
             "dismiss": "हटाएँ",
+            "internalRemarksTitle": "आंतरिक एडमिन टिप्पणियाँ",
             "priorities": {
                 "critical": "क्रिटिकल",
                 "high": "उच्च",
