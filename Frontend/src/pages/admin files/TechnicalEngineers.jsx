@@ -87,7 +87,6 @@ function TechnicalEngineers() {
             'In Progress': 'common.inProgress',
             Resolved: 'common.resolved',
             Closed: 'common.closed',
-            'On Hold': 'common.onHold',
             Pending: 'common.pending'
         };
 

@@ -173,7 +173,7 @@
 .all-tickets-filters select {
     width: 100%;
     box-sizing: border-box;
-    padding: 11px 13px;
+    padding: 11px 18px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     background: #ffffff;
@@ -191,6 +191,12 @@
 .all-tickets-filters select {
     width: 175px;
     cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 35px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
 }
 
 /* Responsive Filters */
@@ -568,4 +574,78 @@
     font-family: inherit;
     font-size: 13px;
     resize: vertical;
+}
+
+.remark-edited-label {
+    color: #64748B;
+    font-size: 11px;
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* Clickable Status Cards */
+
+.all-tickets-stat-card {
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.all-tickets-stat-card:hover {
+    transform: translateY(-2px);
+    background-color: #E8F3EB;
+    border-color: #176B35;
+    box-shadow: 0 4px 14px rgba(23, 107, 53, 0.15);
+}
+
+.all-tickets-stat-card.active {
+    background-color: #E8F3EB;
+    border: 2px solid #176B35;
+    box-shadow: 0 4px 14px rgba(23, 107, 53, 0.15);
+}
+
+.all-tickets-stat-card:focus-visible {
+    outline: 2px solid #176B35;
+    outline-offset: 3px;
+}
+
+/* Tickets Pagination */
+
+.tickets-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 0;
+}
+
+.tickets-pagination button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tickets-pagination button:hover:not(:disabled) {
+    background-color: #E8F3EB;
+    border-color: #176B35;
+    color: #176B35;
+}
+
+.tickets-pagination button.active {
+    background-color: #176B35;
+    border-color: #176B35;
+    color: #FFFFFF;
+}
+
+.tickets-pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }

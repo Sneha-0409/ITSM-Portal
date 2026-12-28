@@ -54,7 +54,6 @@ function TicketDetails() {
             'Open': 'common.open',
             'In Progress': 'common.inProgress',
             'Awaiting Confirmation': 'common.awaitingConfirmation',
-            'On Hold': 'common.onHold',
             'Closed': 'common.closed',
             'Pending': 'common.pending'
         };
@@ -247,7 +246,7 @@ function TicketDetails() {
                 </div>
             </div>
 
-            {['Open', 'In Progress', 'On Hold', 'Reopened'].includes(ticket.status) &&
+            {['Open', 'In Progress', 'Reopened'].includes(ticket.status) &&
                 ticket.employeeEid ===
                 JSON.parse(localStorage.getItem('currentUser') || 'null')?.eid && (
                     <div className="employee-cancel-section">

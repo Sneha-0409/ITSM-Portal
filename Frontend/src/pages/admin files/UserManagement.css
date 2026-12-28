@@ -229,19 +229,21 @@
    View User Button
 ================================ */
 
-.user-view-btn {
-    background-color: #176B35;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 6px;
-    padding: 7px 15px;
-    font-size: calc(12px * var(--font-scale, 1));
+.view-user-btn {
+    background-color: #176B35 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #176B35 !important;
+    padding: 8px 18px;
+    border-radius: 7px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-.user-view-btn:hover {
-    background-color: #12552B;
+.view-user-btn:hover {
+    background-color: #12552A !important;
+    border-color: #12552A !important;
 }
 
 .no-users {

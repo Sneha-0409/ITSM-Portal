@@ -78,12 +78,6 @@ function MyTickets() {
             ).length
         },
         {
-            label: 'On Hold',
-            count: employeeTickets.filter(
-                (ticket) => ticket.status === 'On Hold'
-            ).length
-        },
-        {
             label: 'Awaiting Confirmation',
             count: employeeTickets.filter(
                 (ticket) => ticket.status === 'Awaiting Confirmation'
@@ -190,7 +184,6 @@ function MyTickets() {
             'All Tickets': 'employee.allTickets',
             'Open': 'common.open',
             'In Progress': 'common.inProgress',
-            'On Hold': 'common.onHold',
             'Awaiting Confirmation': 'common.awaitingConfirmation',
             'Closed': 'common.closed',
             'Cancelled': 'common.cancelled'
@@ -213,7 +206,6 @@ function MyTickets() {
         const keys = {
             Open: 'common.open',
             'In Progress': 'common.inProgress',
-            'On Hold': 'common.onHold',
             'Awaiting Confirmation': 'common.awaitingConfirmation',
             Closed: 'common.closed',
             Cancelled: 'common.cancelled',

@@ -518,7 +518,8 @@ export function AdminDataProvider({ children }) {
                                 ? {
                                     ...remark,
                                     description: updatedText.trim(),
-                                    timestamp: updatedTimestamp
+                                    timestamp: updatedTimestamp,
+                                    edited: true
                                 }
                                 : remark
                         )
@@ -572,7 +573,6 @@ export function AdminDataProvider({ children }) {
         const cancellableStatuses = [
             'Open',
             'In Progress',
-            'On Hold',
             'Reopened'
         ];
 

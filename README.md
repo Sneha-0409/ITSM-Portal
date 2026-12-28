@@ -91,7 +91,6 @@ Open	            Newly submitted
 Assigned	        Assigned to a support team
 In Progress	        Agent is investigating
 Pending Approval	Awaiting manager approval (Service Request)
-On Hold	            Work temporarily paused
 Resolved	        Solution provided
 Closed	Ticket      lifecycle completed (Problem solved)
 Reopened	        Employee reports that the issue persists
