@@ -365,7 +365,8 @@
             "dateUnavailable": "Date unavailable",
             "assignmentError": "Unable to update the assignment. Please check engineer availability and ticket status.",
             "assignmentSuccess": "Technical Engineer assigned successfully!",
-            "unassignmentSuccess": "Ticket unassigned successfully!"
+            "unassignmentSuccess": "Ticket unassigned successfully!",
+            "closedOn": "Closed On"
         },
         "userManagement": {
             "title": "User Management",

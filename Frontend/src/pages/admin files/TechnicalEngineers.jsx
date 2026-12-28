@@ -117,9 +117,8 @@ function TechnicalEngineers() {
     // SLA durations in hours
     const slaDurations = {
         Critical: 4,
-        High: 8,
-        Medium: 24,
-        Low: 48
+        Medium: 12,
+        Low: 24
     };
 
     // Calculate ticket SLA status

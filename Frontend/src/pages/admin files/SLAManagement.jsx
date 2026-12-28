@@ -20,9 +20,8 @@ function SLAManagement() {
 
     const slaDurations = {
         Critical: 4,
-        High: 8,
-        Medium: 24,
-        Low: 48
+        Medium: 12,
+        Low: 24
     };
 
     // Translate priority labels
@@ -256,21 +255,11 @@ function SLAManagement() {
                     </div>
 
                     <div className="sla-policy-card">
-                        <span className="sla-priority high">
-                            {getPriorityLabel('High')}
-                        </span>
-
-                        <h3>8 {t('admin.slaPage.hours')}</h3>
-
-                        <p>{t('admin.slaPage.resolutionDeadline')}</p>
-                    </div>
-
-                    <div className="sla-policy-card">
                         <span className="sla-priority medium">
                             {getPriorityLabel('Medium')}
                         </span>
 
-                        <h3>24 {t('admin.slaPage.hours')}</h3>
+                        <h3>12 {t('admin.slaPage.hours')}</h3>
 
                         <p>{t('admin.slaPage.resolutionDeadline')}</p>
                     </div>
@@ -280,7 +269,7 @@ function SLAManagement() {
                             {getPriorityLabel('Low')}
                         </span>
 
-                        <h3>48 {t('admin.slaPage.hours')}</h3>
+                        <h3>24 {t('admin.slaPage.hours')}</h3>
 
                         <p>{t('admin.slaPage.resolutionDeadline')}</p>
                     </div>
