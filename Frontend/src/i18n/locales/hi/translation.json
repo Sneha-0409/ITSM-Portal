@@ -400,11 +400,9 @@
             "role": "भूमिका",
             "lastLogin": "अंतिम लॉगिन",
             "noUsersFound": "कोई उपयोगकर्ता नहीं मिला।",
-            "userDetails": "उपयोगकर्ता विवरण",
-            "userDetailsSubtitle": "कर्मचारी की जानकारी देखें और अकाउंट एक्सेस प्रबंधित करें।",
+            "accountAccessTitle": "अकाउंट एक्सेस प्रबंधित करें।",
             "fullName": "पूरा नाम",
             "emailAddress": "ईमेल पता",
-            "accountAccessControl": "अकाउंट एक्सेस नियंत्रण",
             "accountAccess": "अकाउंट एक्सेस",
             "enabled": "सक्रिय",
             "disabled": "निष्क्रिय",
@@ -456,7 +454,9 @@
             "breached": "उल्लंघन हुआ",
             "active": "सक्रिय",
             "historicalDateUnavailable": "पुरानी तारीख उपलब्ध नहीं है",
-            "noAssignmentHistory": "कोई असाइनमेंट इतिहास उपलब्ध नहीं है।"
+            "noAssignmentHistory": "कोई असाइनमेंट इतिहास उपलब्ध नहीं है।",
+            "slaTime": "SLA समय",
+            "engineerName": "इंजीनियर का नाम"
         },
         "slaPage": {
             "title": "SLA प्रबंधन",

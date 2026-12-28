@@ -1,6 +1,7 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import { tickets as ticketDetails } from '../data/tickets.js';
+import { mockUsers } from '../data/mockUsers.js';
 
 const AdminDataContext = createContext();
 
@@ -56,9 +57,9 @@ const initialEngineers = [
     {
         id: 'ENG-001',
         name: 'Amit Verma',
-        eid: '094672',
+        eid: '094674',
         email: 'amit.verma@ncl.co.in',
-        department: 'IT Department',
+        department: 'Systems Department',
         specialization: 'Hardware',
         assignedTickets: 3,
         availability: 'Available'
@@ -68,7 +69,7 @@ const initialEngineers = [
         name: 'Priya Singh',
         eid: '094673',
         email: 'priya.singh@ncl.co.in',
-        department: 'IT Department',
+        department: 'Systems Department',
         specialization: 'Software',
         assignedTickets: 2,
         availability: 'Available'
@@ -78,7 +79,7 @@ const initialEngineers = [
         name: 'Rahul Kumar',
         eid: '094676',
         email: 'rahul.kumar@ncl.co.in',
-        department: 'IT Department',
+        department: 'Systems Department',
         specialization: 'Network',
         assignedTickets: 1,
         availability: 'On Leave'
@@ -88,7 +89,7 @@ const initialEngineers = [
         name: 'Neha Sharma',
         eid: '094677',
         email: 'neha.sharma@ncl.co.in',
-        department: 'IT Department',
+        department: 'Systems Department',
         specialization: 'Hardware',
         assignedTickets: 0,
         availability: 'Available'
@@ -98,12 +99,46 @@ const initialEngineers = [
         name: 'Rohit Verma',
         eid: '094678',
         email: 'rohit.verma@ncl.co.in',
-        department: 'IT Department',
+        department: 'Systems Department',
         specialization: 'Software',
         assignedTickets: 2,
         availability: 'On Leave'
     }
 ];
+
+const initialUsers = (() => {
+    const userMap = new Map();
+
+    mockUsers.forEach((user) => {
+        userMap.set(user.eid, {
+            id: `USR-${user.eid}`,
+            name: user.name,
+            eid: user.eid,
+            email: user.email,
+            department: user.role === 'Admin'
+                ? 'IT Department'
+                : 'Not Specified',
+            role: user.role,
+            lastLogin: null,
+            accessEnabled: true
+        });
+    });
+
+    initialEngineers.forEach((engineer) => {
+        userMap.set(engineer.eid, {
+            id: `USR-${engineer.id}`,
+            name: engineer.name,
+            eid: engineer.eid,
+            email: engineer.email,
+            department: engineer.department,
+            role: 'Technical Engineer',
+            lastLogin: null,
+            accessEnabled: true
+        });
+    });
+
+    return Array.from(userMap.values());
+})();
 
 const initialTickets = [
     {
@@ -165,6 +200,25 @@ const initialTickets = [
 ];
 
 export function AdminDataProvider({ children }) {
+    const [users, setUsers] = useState(() => {
+        const savedData = getSavedData();
+
+        const savedUsers = savedData?.users ?? [];
+
+        return initialUsers.map((user) => {
+            const existingUser = savedUsers.find(
+                (saved) => saved.email === user.email
+            );
+
+            return existingUser
+                ? {
+                    ...user,
+                    lastLogin: existingUser.lastLogin ?? null,
+                    accessEnabled: existingUser.accessEnabled ?? true
+                }
+                : user;
+        });
+    });
     const [engineers, setEngineers] = useState(() => {
         const savedData = getSavedData();
         return savedData?.engineers ?? initialEngineers;
@@ -211,6 +265,18 @@ export function AdminDataProvider({ children }) {
             }));
     });
 
+    // Update the last login date of an existing user.
+    const updateUserLastLogin = (eid) => {
+        const timestamp = new Date().toISOString();
+
+        setUsers((previousUsers) =>
+            previousUsers.map((user) =>
+                user.eid === eid
+                    ? { ...user, lastLogin: timestamp }
+                    : user
+            )
+        );
+    };
 
     // Create a new ticket submitted by an employee.
     const createTicket = (ticketData) => {
@@ -722,6 +788,7 @@ export function AdminDataProvider({ children }) {
     // Persist all shared dashboard data.
     useEffect(() => {
         const dataToSave = {
+            users,
             engineers,
             tickets,
             assignmentHistory
@@ -731,11 +798,14 @@ export function AdminDataProvider({ children }) {
             'adminDashboardData',
             JSON.stringify(dataToSave)
         );
-    }, [engineers, tickets, assignmentHistory]);
+    }, [users, engineers, tickets, assignmentHistory]);
 
     return (
         <AdminDataContext.Provider
             value={{
+                users,
+                setUsers,
+                updateUserLastLogin,
                 engineers,
                 setEngineers,
                 tickets,

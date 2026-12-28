@@ -338,15 +338,14 @@ function TechnicalEngineers() {
 
                         <thead>
                             <tr>
-                                <th>{t('admin.engineersPage.ticketId')}</th>
-                                <th>{t('admin.engineersPage.subject')}</th>
-                                <th>{t('admin.engineersPage.priority')}</th>
-                                <th>{t('admin.engineersPage.assignmentDate')}</th>
-                                <th>{t('admin.engineersPage.assignmentStatus')}</th>
-                                <th>{t('admin.engineersPage.reassignedTo')}</th>
-                                <th>{t('admin.engineersPage.slaStatus')}</th>
-                                <th>{t('admin.engineersPage.ticketStatus')}</th>
-                                <th>{t('admin.engineersPage.closedOn')}</th>
+                                <th>{t('admin.engineersPage.engineerId')}</th>
+                                <th>{t('admin.engineersPage.engineerName')}</th>
+                                <th>{t('admin.engineersPage.employeeId')}</th>
+                                <th>{t('admin.engineersPage.department')}</th>
+                                <th>{t('admin.engineersPage.specialization')}</th>
+                                <th>{t('admin.engineersPage.assignedTickets')}</th>
+                                <th>{t('admin.engineersPage.availability')}</th>
+                                <th>{t('admin.engineersPage.view')}</th>
                             </tr>
                         </thead>
 
@@ -538,6 +537,8 @@ function TechnicalEngineers() {
                                             <th>{t('admin.engineersPage.assignmentStatus')}</th>
                                             <th>{t('admin.engineersPage.reassignedTo')}</th>
                                             <th>{t('admin.engineersPage.ticketStatus')}</th>
+                                            <th>{t('admin.engineersPage.slaTime')}</th>
+                                            <th>{t('admin.engineersPage.closedOn')}</th>
                                         </tr>
                                     </thead>
 

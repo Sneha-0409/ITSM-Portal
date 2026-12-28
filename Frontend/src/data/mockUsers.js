@@ -21,7 +21,7 @@ export const mockUsers = [
         role: 'Admin'
     },
     {
-        eid: 'ENG-001',
+        eid: '094674',
         name: 'Amit Verma',
         email: 'amit@ncl.in',
         password: '123456',

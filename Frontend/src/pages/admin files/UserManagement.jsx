@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import './UserManagement.css';
 import { useTranslation } from 'react-i18next';
+import { useAdminData } from '../../context/AdminDataContext.jsx';
 
 import {
     Users,
@@ -12,66 +13,13 @@ import {
 
 function UserManagement() {
     const { t } = useTranslation();
+    const { users, setUsers } = useAdminData();
 
     const [searchTerm, setSearchTerm] = useState('');
     const [roleFilter, setRoleFilter] = useState('All Roles');
     const [departmentFilter, setDepartmentFilter] = useState('All Departments');
     const [selectedUser, setSelectedUser] = useState(null);
-
-    // Dummy records
-    const [users, setUsers] = useState([
-        {
-            id: 'USR-001',
-            name: 'Amit Verma',
-            eid: '094672',
-            email: 'amit.verma@ncl.co.in',
-            department: 'IT Department',
-            role: 'Technical Engineer',
-            lastLogin: '20/12/2026',
-            accessEnabled: true
-        },
-        {
-            id: 'USR-002',
-            name: 'Priya Singh',
-            eid: '094673',
-            email: 'priya.singh@ncl.co.in',
-            department: 'IT Department',
-            role: 'Technical Engineer',
-            lastLogin: '12/05/2026',
-            accessEnabled: true
-        },
-        {
-            id: 'USR-003',
-            name: 'Rahul Sharma',
-            eid: '094674',
-            email: 'rahul.sharma@ncl.co.in',
-            department: 'Finance Department',
-            role: 'Employee',
-            lastLogin: '02/11/2026',
-            accessEnabled: true
-        },
-        {
-            id: 'USR-004',
-            name: 'Neha Gupta',
-            eid: '094675',
-            email: 'neha.gupta@ncl.co.in',
-            department: 'HR Department',
-            role: 'Employee',
-            lastLogin: '24/08/2026',
-            accessEnabled: true
-        },
-        {
-            id: 'USR-005',
-            name: 'Admin',
-            eid: 'ADMIN001',
-            email: 'admin@ncl.co.in',
-            department: 'IT Department',
-            role: 'Admin',
-            lastLogin: '05/11/2026',
-            accessEnabled: true
-        }
-    ]);
-
+    
     const getRoleLabel = (role) => {
         const roleKeys = {
             Employee: 'admin.userManagement.employee',
@@ -110,13 +58,28 @@ function UserManagement() {
         return matchesSearch && matchesRole && matchesDepartment;
     });
 
+    const totalUsers = users.length;
+
+    const employeeCount = users.filter(
+        (user) => user.role === 'Employee'
+    ).length;
+
+    const engineerCount = users.filter(
+        (user) => user.role === 'Technical Engineer'
+    ).length;
+
+    const adminCount = users.filter(
+        (user) => user.role === 'Admin'
+    ).length;
+
     const handleAccessToggle = () => {
         const action = selectedUser.accessEnabled
             ? 'disable'
             : 'enable';
 
         const confirmed = window.confirm(
-            t(`admin.userManagement.confirm${action === 'disable' ? 'Disable' : 'Enable'}`)
+            t(`admin.userManagement.confirm${action === 'disable' ? 'Disable' : 'Enable'
+                }`)
         );
 
         if (!confirmed) return;
@@ -126,8 +89,8 @@ function UserManagement() {
             accessEnabled: !selectedUser.accessEnabled
         };
 
-        setUsers((prevUsers) =>
-            prevUsers.map((user) =>
+        setUsers((previousUsers) =>
+            previousUsers.map((user) =>
                 user.id === selectedUser.id ? updatedUser : user
             )
         );
@@ -152,7 +115,7 @@ function UserManagement() {
 
                     <div className="user-stat-info">
                         <p>{t('admin.userManagement.totalUsers')}</p>
-                        <h2>25</h2>
+                        <h2>{totalUsers}</h2>
                     </div>
                 </div>
 
@@ -163,7 +126,7 @@ function UserManagement() {
 
                     <div className="user-stat-info">
                         <p>{t('admin.userManagement.employees')}</p>
-                        <h2>18</h2>
+                        <h2>{employeeCount}</h2>
                     </div>
                 </div>
 
@@ -174,7 +137,7 @@ function UserManagement() {
 
                     <div className="user-stat-info">
                         <p>{t('admin.userManagement.technicalEngineers')}</p>
-                        <h2>5</h2>
+                        <h2>{engineerCount}</h2>
                     </div>
                 </div>
 
@@ -185,7 +148,7 @@ function UserManagement() {
 
                     <div className="user-stat-info">
                         <p>{t('admin.userManagement.administrators')}</p>
-                        <h2>2</h2>
+                        <h2>{adminCount}</h2>
                     </div>
                 </div>
 
@@ -225,15 +188,13 @@ function UserManagement() {
                     <option value="All Departments">
                         {t('admin.userManagement.allDepartments')}
                     </option>
-                    <option value="IT Department">
-                        {getDepartmentLabel('IT Department')}
-                    </option>
-                    <option value="Finance Department">
-                        {getDepartmentLabel('Finance Department')}
-                    </option>
-                    <option value="HR Department">
-                        {getDepartmentLabel('HR Department')}
-                    </option>
+
+                    {[...new Set(users.map((user) => user.department))]
+                        .map((department) => (
+                            <option key={department} value={department}>
+                                {getDepartmentLabel(department)}
+                            </option>
+                        ))}
                 </select>
 
             </div>
@@ -269,14 +230,21 @@ function UserManagement() {
                         <tbody>
 
                             {filteredUsers.map((user) => (
-                                <tr key={user.id}>
+                                <tr
+                                    key={user.id}
+                                    className={!user.accessEnabled ? 'user-disabled-row' : ''}
+                                >
 
                                     <td>{user.id}</td>
                                     <td>{user.name}</td>
                                     <td>{user.eid}</td>
                                     <td>{getDepartmentLabel(user.department)}</td>
                                     <td>{getRoleLabel(user.role)}</td>
-                                    <td>{user.lastLogin}</td>
+                                    <td>
+                                        {user.lastLogin
+                                            ? new Date(user.lastLogin).toLocaleDateString('en-GB')
+                                            : 'Never'}
+                                    </td>
 
                                     <td>
                                         <button
@@ -312,8 +280,7 @@ function UserManagement() {
 
                         <div className="user-modal-header">
                             <div>
-                                <h2>{t('admin.userManagement.userDetails')}</h2>
-                                <p>{t('admin.userManagement.userDetailsSubtitle')}</p>
+                                <h2>{t('admin.userManagement.accountAccessTitle')}</h2>
                             </div>
 
                             <button
@@ -325,47 +292,13 @@ function UserManagement() {
                         </div>
 
                         <div className="user-modal-details">
-
-                            <div>
-                                <span>{t('admin.userManagement.fullName')}</span>
-                                <strong>{selectedUser.name}</strong>
-                            </div>
-
-                            <div>
-                                <span>{t('admin.userManagement.userId')}</span>
-                                <strong>{selectedUser.id}</strong>
-                            </div>
-
-                            <div>
-                                <span>{t('admin.userManagement.employeeId')}</span>
-                                <strong>{selectedUser.eid}</strong>
-                            </div>
-
                             <div>
                                 <span>{t('admin.userManagement.emailAddress')}</span>
                                 <strong>{selectedUser.email}</strong>
                             </div>
-
-                            <div>
-                                <span>{t('admin.userManagement.department')}</span>
-                                <strong>{getDepartmentLabel(selectedUser.department)}</strong>
-                            </div>
-
-                            <div>
-                                <span>{t('admin.userManagement.role')}</span>
-                                <strong>{getRoleLabel(selectedUser.role)}</strong>
-                            </div>
-
-                            <div>
-                                <span>{t('admin.userManagement.lastLogin')}</span>
-                                <strong>{selectedUser.lastLogin}</strong>
-                            </div>
-
                         </div>
 
                         <div className="account-access-section">
-
-                            <h3>{t('admin.userManagement.accountAccessControl')}</h3>
 
                             <p>
                                 {t('admin.userManagement.accountAccess')}:

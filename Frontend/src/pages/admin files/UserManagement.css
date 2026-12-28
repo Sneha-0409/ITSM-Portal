@@ -202,6 +202,16 @@
     font-size: calc(13px * var(--font-scale, 1));
 }
 
+/* Disabled user row */
+.user-management-table .user-disabled-row td {
+    background-color: #E5E7EB;
+    color: #9CA3AF;
+}
+
+.user-management-table .user-disabled-row:hover td {
+    background-color: #DDE1E6;
+}
+
 /* ================================
    User Status Labels
 ================================ */
@@ -270,7 +280,7 @@
 .user-modal {
     background: #ffffff;
     width: 100%;
-    max-width: 620px;
+    max-width: 480px;
     border-radius: 12px;
     padding: 25px;
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);

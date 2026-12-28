@@ -400,11 +400,9 @@
             "role": "Role",
             "lastLogin": "Last Login",
             "noUsersFound": "No users found.",
-            "userDetails": "User Details",
-            "userDetailsSubtitle": "View employee information and manage account access.",
+            "accountAccessTitle": "Manage Account Access",
             "fullName": "Full Name",
             "emailAddress": "Email Address",
-            "accountAccessControl": "Account Access Control",
             "accountAccess": "Account access",
             "enabled": "Enabled",
             "disabled": "Disabled",
@@ -456,7 +454,9 @@
             "breached": "Breached",
             "active": "Active",
             "historicalDateUnavailable": "Historical date unavailable",
-            "noAssignmentHistory": "No assignment history available."
+            "noAssignmentHistory": "No assignment history available.",
+            "slaTime": "SLA Time",
+            "engineerName": "Engineer Name"
         },
         "slaPage": {
             "title": "SLA Management",
