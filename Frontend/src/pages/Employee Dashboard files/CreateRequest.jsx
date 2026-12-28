@@ -26,6 +26,7 @@ function CreateRequest() {
 
     const [formError, setFormError] = useState('');
     const [submissionSuccess, setSubmissionSuccess] = useState(false);
+    const [createdTicketId, setCreatedTicketId] = useState(null);
 
     const fileInputRef = useRef(null);
 
@@ -36,6 +37,17 @@ function CreateRequest() {
             }
         };
     }, [attachmentUrl]);
+
+    useEffect(() => {
+        if (!submissionSuccess) return;
+
+        const timer = setTimeout(() => {
+            setSubmissionSuccess(false);
+            setCreatedTicketId(null);
+        }, 5000);
+
+        return () => clearTimeout(timer);
+    }, [submissionSuccess]);
 
     const handleAttachmentChange = (e) => {
         const file = e.target.files[0];
@@ -93,6 +105,7 @@ function CreateRequest() {
             return;
         }
 
+        setCreatedTicketId(newTicketId);
         setSubmissionSuccess(true);
 
         setRequestType('Incident');
@@ -129,7 +142,17 @@ function CreateRequest() {
 
                 {submissionSuccess && (
                     <div className="form-success">
-                        {t('employee.requestSubmitted')}
+                        <div>
+                            {t('employee.requestSubmitted')}
+                        </div>
+
+                        <button
+                            type="button"
+                            className="view-ticket-btn"
+                            onClick={() => navigate(`/my-tickets/${createdTicketId}`)}
+                        >
+                            View Ticket →
+                        </button>
                     </div>
                 )}
 

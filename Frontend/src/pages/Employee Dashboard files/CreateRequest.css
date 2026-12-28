@@ -213,4 +213,24 @@
     background: #F0FDF4;
     color: #166534;
     font-size: calc(14px * var(--font-scale, 1));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.view-ticket-btn {
+    margin-top: 12px;
+    padding: 9px 16px;
+    background-color: #176B35;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.view-ticket-btn:hover {
+    background-color: #12552A;
 }

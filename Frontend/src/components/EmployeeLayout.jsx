@@ -1,4 +1,4 @@
-import { Outlet, NavLink } from 'react-router-dom';
+import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import nclLogo from '../assets/nclLogo.png';
@@ -7,8 +7,11 @@ import './EmployeeLayout.css';
 import {
     Headset, Plus
 } from 'lucide-react';
+import SharedProfileMenu from '../components/SharedProfileMenu';
 
 function EmployeeLayout() {
+
+    const navigate = useNavigate();
 
     const [fontScale, setFontScale] = useState(() => {
         return Number(localStorage.getItem('fontScale')) || 1;
@@ -157,22 +160,21 @@ function EmployeeLayout() {
                         <span>🔔</span>
                     </button>
 
-                    <button className="help-icon">
+                    <button
+                        type="button"
+                        className="help-icon"
+                        onClick={() => navigate('/help-support')}
+                        aria-label="Help and Support"
+                    >
                         ?
                     </button>
 
                     <div className="profile-divider"></div>
 
-                    <div className="employee-profile">
-                        <div className="profile-avatar">S</div>
+                    <SharedProfileMenu
+                        className="employee-profile"
+                    />
 
-                        <div className="profile-details">
-                            <h3>Sneha</h3>
-                            <p>Employee (EID: 094672)</p>
-                        </div>
-
-                        <button className="profile-dropdown">⌄</button>
-                    </div>
                 </div>
             </header>
 
