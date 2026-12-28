@@ -13,12 +13,15 @@ function TicketDetails() {
     const {
         tickets,
         confirmTicket,
-        reopenTicket
+        reopenTicket,
+        cancelTicket
     } = useAdminData();
 
     const [reopenReason, setReopenReason] = useState('');
     const [reopenError, setReopenError] = useState('');
     const [actionMessage, setActionMessage] = useState('');
+    const [showCancelConfirmation, setShowCancelConfirmation] = useState(false);
+    const [cancelError, setCancelError] = useState('');
 
     const ticket = tickets.find((item) => item.id === ticketId);
 
@@ -91,6 +94,27 @@ function TicketDetails() {
 
         if (success) {
             setActionMessage(t('employee.ticketConfirmedClosed'));
+        }
+    };
+
+    const handleCancelTicket = () => {
+        const currentUser = JSON.parse(
+            localStorage.getItem('currentUser') || 'null'
+        );
+
+        if (!currentUser || currentUser.role !== 'Employee') {
+            setCancelError('Unable to verify employee account.');
+            return;
+        }
+
+        const success = cancelTicket(ticket.id, currentUser.eid);
+
+        if (success) {
+            setShowCancelConfirmation(false);
+            setCancelError('');
+            setActionMessage('Your request has been cancelled successfully.');
+        } else {
+            setCancelError('Unable to cancel this ticket. Please try again.');
         }
     };
 
@@ -223,6 +247,23 @@ function TicketDetails() {
                 </div>
             </div>
 
+            {['Open', 'In Progress', 'On Hold', 'Reopened'].includes(ticket.status) &&
+                ticket.employeeEid ===
+                JSON.parse(localStorage.getItem('currentUser') || 'null')?.eid && (
+                    <div className="employee-cancel-section">
+                        <button
+                            type="button"
+                            className="cancel-request-button"
+                            onClick={() => {
+                                setCancelError('');
+                                setShowCancelConfirmation(true);
+                            }}
+                        >
+                            Cancel Ticket
+                        </button>
+                    </div>
+                )}
+
             <div className="ticket-description-card">
                 <h2>{t('employee.issueDescription')}</h2>
                 <p>{ticket.description}</p>
@@ -336,6 +377,46 @@ function TicketDetails() {
             {actionMessage && (
                 <div className="employee-action-message">
                     {actionMessage}
+                </div>
+            )}
+
+            {showCancelConfirmation && (
+                <div className="cancel-confirmation-overlay">
+                    <div className="cancel-confirmation-modal">
+                        <h2>Cancel Ticket?</h2>
+
+                        <p>
+                            Are you sure you want to cancel this ticket?
+                            This action will stop further processing of your request.
+                        </p>
+
+                        {cancelError && (
+                            <p className="employee-reopen-error">
+                                {cancelError}
+                            </p>
+                        )}
+
+                        <div className="cancel-confirmation-actions">
+                            <button
+                                type="button"
+                                className="cancel-modal-back"
+                                onClick={() => {
+                                    setShowCancelConfirmation(false);
+                                    setCancelError('');
+                                }}
+                            >
+                                Go Back
+                            </button>
+
+                            <button
+                                type="button"
+                                className="cancel-modal-confirm"
+                                onClick={handleCancelTicket}
+                            >
+                                Yes, Cancel Ticket
+                            </button>
+                        </div>
+                    </div>
                 </div>
             )}
 

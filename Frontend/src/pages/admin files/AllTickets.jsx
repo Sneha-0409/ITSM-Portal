@@ -157,6 +157,7 @@ function AllTickets() {
 
     const handleReassign = () => {
         if (!selectedTicket) return;
+        if (selectedTicket.status === 'Cancelled') return;
 
         const previousEngineer = selectedTicket.engineer || '';
         const newEngineer = selectedEngineer;
@@ -482,51 +483,65 @@ function AllTickets() {
                                 : t('admin.allTicketsPage.notAssigned')}
                         </p>
 
-                        <div className="assign-engineer-section">
-                            <label htmlFor="engineer">
-                                {t('admin.allTicketsPage.reassignEngineer')}
-                            </label>
+                        {selectedTicket.status !== 'Cancelled' && (
+                            <>
+                                <div className="assign-engineer-section">
+                                    <label htmlFor="engineer">
+                                        {selectedTicket.engineer
+                                            ? t('admin.allTicketsPage.reassignEngineer')
+                                            : t('admin.allTicketsPage.assignEngineer')}
+                                    </label>
 
-                            <select
-                                id="engineer"
-                                value={selectedEngineer}
-                                onChange={(e) => setSelectedEngineer(e.target.value)}
-                            >
-                                <option value="">
-                                    {t('admin.allTicketsPage.selectEngineer')}
-                                </option>
-
-                                {engineers
-                                    .filter(
-                                        (engineer) =>
-                                            engineer.availability === 'Available' ||
-                                            engineer.name === selectedTicket.engineer
-                                    )
-                                    .map((engineer) => (
-                                        <option key={engineer.id} value={engineer.name}>
-                                            {engineer.name}
+                                    <select
+                                        id="engineer"
+                                        value={selectedEngineer}
+                                        onChange={(e) => setSelectedEngineer(e.target.value)}
+                                    >
+                                        <option value="">
+                                            {t('admin.allTicketsPage.selectEngineer')}
                                         </option>
-                                    ))}
-                            </select>
-                        </div>
 
-                        <button
-                            className="reassign-btn"
-                            onClick={handleReassign}
-                            disabled={
-                                selectedEngineer === (selectedTicket.engineer || '')
-                            }
-                        >
-                            {!selectedTicket.engineer
-                                ? t('admin.allTicketsPage.assignEngineer')
-                                : selectedEngineer === ''
-                                    ? t('admin.allTicketsPage.unassignTicket')
-                                    : t('admin.allTicketsPage.reassignTicket')}
-                        </button>
+                                        {engineers
+                                            .filter(
+                                                (engineer) =>
+                                                    engineer.availability === 'Available' ||
+                                                    engineer.name === selectedTicket.engineer
+                                            )
+                                            .map((engineer) => (
+                                                <option key={engineer.id} value={engineer.name}>
+                                                    {engineer.name}
+                                                </option>
+                                            ))}
+                                    </select>
+                                </div>
+
+                                <button
+                                    className="reassign-btn"
+                                    onClick={handleReassign}
+                                    disabled={
+                                        selectedEngineer === (selectedTicket.engineer || '')
+                                    }
+                                >
+                                    {!selectedTicket.engineer
+                                        ? t('admin.allTicketsPage.assignEngineer')
+                                        : selectedEngineer === ''
+                                            ? t('admin.allTicketsPage.unassignTicket')
+                                            : t('admin.allTicketsPage.reassignTicket')}
+                                </button>
+                            </>
+                        )}
 
                         <p>
                             <strong>{t('admin.allTicketsPage.createdOn')}:</strong>{' '}
                             {selectedTicket.createdOn}
+                        </p>
+
+                        <p>
+                            <strong>{t('admin.allTicketsPage.closedOn')}:</strong>
+                            {' '}
+                            {selectedTicket.status === 'Closed' && selectedTicket.closedAt
+                                ? formatAssignmentDate(selectedTicket.closedAt)
+                                : '-'}
                         </p>
 
                     </div>

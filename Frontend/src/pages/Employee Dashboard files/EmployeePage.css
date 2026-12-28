@@ -641,6 +641,14 @@
      box-sizing: border-box;
  }
 
+ .status.cancelled {
+     background-color: #FEE2E2;
+     color: #B91C1C;
+     border-radius: 20px;
+     padding: 7px 14px;
+     font-weight: 600;
+ }
+
  /* Explore IT Services */
 
  .quick-actions-card {

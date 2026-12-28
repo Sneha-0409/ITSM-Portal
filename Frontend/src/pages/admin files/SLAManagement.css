@@ -194,3 +194,8 @@
     font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
 }
+
+.sla-status.stopped {
+    background-color: #E2E8F0;
+    color: #475569;
+}

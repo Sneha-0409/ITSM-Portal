@@ -43,7 +43,8 @@ function SLAManagement() {
             'Not Calculated': 'admin.slaPage.notCalculated',
             Met: 'admin.slaPage.met',
             Breached: 'admin.slaPage.breached',
-            Active: 'admin.slaPage.active'
+            Active: 'admin.slaPage.active',
+            Stopped: 'admin.slaPage.stopped'
         };
 
         return t(keys[status] || status, { defaultValue: status });
@@ -72,14 +73,24 @@ function SLAManagement() {
             return 'Not Calculated';
         }
 
-        if (ticket.status === 'Resolved') {
-            if (!ticket.resolvedAt) {
+        // Cancelled tickets do not count as completed.
+        if (ticket.status === 'Cancelled') {
+            return 'Stopped';
+        }
+
+        // Completed tickets: evaluate SLA using resolution time.
+        if (
+            ticket.status === 'Resolved' ||
+            ticket.status === 'Awaiting Confirmation' ||
+            ticket.status === 'Closed'
+        ) {
+            const completionTime = ticket.resolvedAt || ticket.closedAt;
+
+            if (!completionTime) {
                 return 'Not Calculated';
             }
 
-            const resolvedTime = new Date(ticket.resolvedAt);
-
-            return resolvedTime <= deadline
+            return new Date(completionTime) <= deadline
                 ? 'Met'
                 : 'Breached';
         }
@@ -93,7 +104,60 @@ function SLAManagement() {
     const getRemainingTime = (ticket) => {
         const deadline = getSlaDeadline(ticket);
 
-        if (!deadline || getSlaStatus(ticket) !== 'Active') {
+        if (!deadline) {
+            return '-';
+        }
+
+        // Cancelled tickets do not have a completion duration.
+        if (ticket.status === 'Cancelled') {
+            return '-';
+        }
+
+        // Completed tickets: show actual time taken.
+        if (
+            ticket.status === 'Resolved' ||
+            ticket.status === 'Awaiting Confirmation' ||
+            ticket.status === 'Closed'
+        ) {
+            const completionTime =
+                ticket.status === 'Closed'
+                    ? ticket.closedAt || ticket.resolvedAt
+                    : ticket.resolvedAt;
+
+            if (!completionTime || !ticket.createdAt) {
+                return '-';
+            }
+
+            const startTime = new Date(ticket.createdAt).getTime();
+            const endTime = new Date(completionTime).getTime();
+
+            if (
+                Number.isNaN(startTime) ||
+                Number.isNaN(endTime) ||
+                endTime < startTime
+            ) {
+                return '-';
+            }
+
+            const totalMinutes = Math.floor(
+                (endTime - startTime) / 60000
+            );
+
+            const days = Math.floor(totalMinutes / 1440);
+            const hours = Math.floor((totalMinutes % 1440) / 60);
+            const minutes = totalMinutes % 60;
+
+            const duration = days > 0
+                ? `${days}d ${hours}h ${minutes}m`
+                : `${hours}h ${minutes}m`;
+
+            return `${t('admin.slaPage.timeTaken', {
+                defaultValue: 'Time taken'
+            })}: ${duration}`;
+        }
+
+        // Active tickets: show remaining time.
+        if (getSlaStatus(ticket) !== 'Active') {
             return '-';
         }
 
@@ -243,7 +307,8 @@ function SLAManagement() {
                                 <th>{t('admin.slaPage.ticketId')}</th>
                                 <th>{t('admin.slaPage.priority')}</th>
                                 <th>{t('admin.slaPage.resolutionDeadline')}</th>
-                                <th>{t('admin.slaPage.timeRemaining')}</th>
+                                <th>{t('admin.slaPage.time')}</th>
+                                <th>{t('admin.slaPage.closedOn')}</th>
                                 <th>{t('admin.slaPage.slaStatus')}</th>
                             </tr>
                         </thead>
@@ -275,12 +340,20 @@ function SLAManagement() {
                                         </td>
 
                                         <td>
+                                            {ticket.status === 'Closed' && ticket.closedAt
+                                                ? formatDeadline(new Date(ticket.closedAt))
+                                                : '-'}
+                                        </td>
+
+                                        <td>
                                             <span
                                                 className={`sla-status ${status === 'Met'
                                                     ? 'met'
                                                     : status === 'Breached'
                                                         ? 'breached'
-                                                        : 'pending'
+                                                        : status === 'Stopped'
+                                                            ? 'stopped'
+                                                            : 'pending'
                                                     }`}
                                             >
                                                 {getSlaStatusLabel(status)}

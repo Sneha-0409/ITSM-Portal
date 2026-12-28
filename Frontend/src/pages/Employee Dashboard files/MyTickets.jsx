@@ -94,6 +94,12 @@ function MyTickets() {
             count: employeeTickets.filter(
                 (ticket) => ticket.status === 'Closed'
             ).length
+        },
+        {
+            label: 'Cancelled',
+            count: employeeTickets.filter(
+                (ticket) => ticket.status === 'Cancelled'
+            ).length
         }
     ];
 
@@ -186,7 +192,8 @@ function MyTickets() {
             'In Progress': 'common.inProgress',
             'On Hold': 'common.onHold',
             'Awaiting Confirmation': 'common.awaitingConfirmation',
-            'Closed': 'common.closed'
+            'Closed': 'common.closed',
+            'Cancelled': 'common.cancelled'
         };
 
         return t(keys[label] || label);
@@ -209,6 +216,7 @@ function MyTickets() {
             'On Hold': 'common.onHold',
             'Awaiting Confirmation': 'common.awaitingConfirmation',
             Closed: 'common.closed',
+            Cancelled: 'common.cancelled',
             Pending: 'common.pending'
         };
 

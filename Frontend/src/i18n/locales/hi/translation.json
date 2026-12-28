@@ -41,7 +41,8 @@
         "resolved": "हल किया गया",
         "edit": "संपादित करें",
         "delete": "हटाएं",
-        "close": "बंद करें"
+        "close": "बंद करें",
+        "cancelled": "रद्द किया गया"
     },
     "employee": {
         "dashboard": "कर्मचारी डैशबोर्ड",
@@ -136,129 +137,126 @@
         "contactConcernedOfficer": "संबंधित अधिकारी से संपर्क करें",
         "officerName": "अधिकारी का नाम",
         "designation": "पदनाम",
-"articles": {
-    "KB-001": {
-        "title": "SAP पासवर्ड रीसेट",
-        "description": "अपने SAP अकाउंट का पासवर्ड रीसेट करने के लिए मार्गदर्शन।",
-        "content": "जिन कर्मचारियों को अपना SAP पासवर्ड रीसेट करना है, उन्हें निर्धारित SAP पासवर्ड प्रबंधन अधिकारी से संपर्क करना चाहिए।",
-        "designation": "SAP पासवर्ड प्रबंधन"
-    },
-    "KB-002": {
-        "title": "नेटवर्क कनेक्टिविटी की समस्या का समाधान",
-        "description": "नेटवर्क कनेक्टिविटी से जुड़ी सामान्य समस्याओं का समाधान।",
-        "content": "अपना नेटवर्क कनेक्शन जाँचें और सिस्टम को रीस्टार्ट करें। समस्या बनी रहने पर निर्धारित आईटी सहायता अधिकारी से संपर्क करें।",
-        "designation": "नेटवर्क सहायता"
-    },
-    "KB-003": {
-        "title": "प्रिंटर समस्या निवारण गाइड",
-        "description": "प्रिंटर से जुड़ी सामान्य समस्याओं के समाधान।",
-        "content": "प्रिंटर की बिजली आपूर्ति, केबल कनेक्शन और प्रिंट क्यू जाँचें। समस्या जारी रहने पर निर्धारित हार्डवेयर सहायता अधिकारी से संपर्क करें।",
-        "designation": "हार्डवेयर सहायता"
-    },
-    "KB-004": {
-        "title": "आधिकारिक ईमेल कॉन्फ़िगरेशन",
-        "description": "आधिकारिक ईमेल कॉन्फ़िगर करने के लिए मार्गदर्शन।",
-        "content": "आधिकारिक ईमेल कॉन्फ़िगरेशन और संबंधित समस्याओं के लिए निर्धारित सॉफ्टवेयर सहायता अधिकारी से संपर्क करें।",
-        "designation": "सॉफ्टवेयर सहायता"
-    },
-    "KB-005": {
-        "title": "सॉफ्टवेयर इंस्टॉलेशन अनुरोध",
-        "description": "सॉफ्टवेयर इंस्टॉल करवाने के लिए अनुरोध करने की प्रक्रिया।",
-        "content": "सॉफ्टवेयर इंस्टॉलेशन की आवश्यकता वाले कर्मचारियों को निर्धारित सॉफ्टवेयर सहायता अधिकारी से संपर्क करना चाहिए और लागू अनुमोदन प्रक्रिया का पालन करना चाहिए।",
-        "designation": "सॉफ्टवेयर सहायता"
-    },
-    "KB-006": {
-        "title": "साइबर सुरक्षा दिशानिर्देश",
-        "description": "कर्मचारियों के लिए महत्वपूर्ण साइबर सुरक्षा उपाय।",
-        "content": "संदिग्ध लिंक से बचें, अपने लॉगिन क्रेडेंशियल सुरक्षित रखें और संदिग्ध सुरक्षा घटनाओं की रिपोर्ट उचित NCL रिपोर्टिंग माध्यम से करें।",
-        "designation": "साइबर सुरक्षा सहायता"
-    }
-},
+        "articles": {
+            "KB-001": {
+                "title": "SAP पासवर्ड रीसेट",
+                "description": "अपने SAP अकाउंट का पासवर्ड रीसेट करने के लिए मार्गदर्शन।",
+                "content": "जिन कर्मचारियों को अपना SAP पासवर्ड रीसेट करना है, उन्हें निर्धारित SAP पासवर्ड प्रबंधन अधिकारी से संपर्क करना चाहिए।",
+                "designation": "SAP पासवर्ड प्रबंधन"
+            },
+            "KB-002": {
+                "title": "नेटवर्क कनेक्टिविटी की समस्या का समाधान",
+                "description": "नेटवर्क कनेक्टिविटी से जुड़ी सामान्य समस्याओं का समाधान।",
+                "content": "अपना नेटवर्क कनेक्शन जाँचें और सिस्टम को रीस्टार्ट करें। समस्या बनी रहने पर निर्धारित आईटी सहायता अधिकारी से संपर्क करें।",
+                "designation": "नेटवर्क सहायता"
+            },
+            "KB-003": {
+                "title": "प्रिंटर समस्या निवारण गाइड",
+                "description": "प्रिंटर से जुड़ी सामान्य समस्याओं के समाधान।",
+                "content": "प्रिंटर की बिजली आपूर्ति, केबल कनेक्शन और प्रिंट क्यू जाँचें। समस्या जारी रहने पर निर्धारित हार्डवेयर सहायता अधिकारी से संपर्क करें।",
+                "designation": "हार्डवेयर सहायता"
+            },
+            "KB-004": {
+                "title": "आधिकारिक ईमेल कॉन्फ़िगरेशन",
+                "description": "आधिकारिक ईमेल कॉन्फ़िगर करने के लिए मार्गदर्शन।",
+                "content": "आधिकारिक ईमेल कॉन्फ़िगरेशन और संबंधित समस्याओं के लिए निर्धारित सॉफ्टवेयर सहायता अधिकारी से संपर्क करें।",
+                "designation": "सॉफ्टवेयर सहायता"
+            },
+            "KB-005": {
+                "title": "सॉफ्टवेयर इंस्टॉलेशन अनुरोध",
+                "description": "सॉफ्टवेयर इंस्टॉल करवाने के लिए अनुरोध करने की प्रक्रिया।",
+                "content": "सॉफ्टवेयर इंस्टॉलेशन की आवश्यकता वाले कर्मचारियों को निर्धारित सॉफ्टवेयर सहायता अधिकारी से संपर्क करना चाहिए और लागू अनुमोदन प्रक्रिया का पालन करना चाहिए।",
+                "designation": "सॉफ्टवेयर सहायता"
+            },
+            "KB-006": {
+                "title": "साइबर सुरक्षा दिशानिर्देश",
+                "description": "कर्मचारियों के लिए महत्वपूर्ण साइबर सुरक्षा उपाय।",
+                "content": "संदिग्ध लिंक से बचें, अपने लॉगिन क्रेडेंशियल सुरक्षित रखें और संदिग्ध सुरक्षा घटनाओं की रिपोर्ट उचित NCL रिपोर्टिंग माध्यम से करें।",
+                "designation": "साइबर सुरक्षा सहायता"
+            }
+        },
         "announcementsSubtitle": "नवीनतम आईटी सूचनाओं और महत्वपूर्ण अपडेट से अवगत रहें।",
         "published": "प्रकाशित",
         "general": "सामान्य",
         "maintenance": "रखरखाव",
         "security": "सुरक्षा",
-
-"announcementItems": {
-    "ANN-001": {
-        "title": "निर्धारित आईटी सिस्टम रखरखाव",
-        "description": "आईटी सिस्टम के निर्धारित रखरखाव के कारण कुछ सेवाओं तक पहुँच अस्थायी रूप से प्रभावित हो सकती है।"
-    },
-    "ANN-002": {
-        "title": "साइबर सुरक्षा जागरूकता सूचना",
-        "description": "कर्मचारियों को सलाह दी जाती है कि वे संदिग्ध ईमेल, लिंक और अटैचमेंट से सावधान रहें।"
-    },
-    "ANN-003": {
-        "title": "आईटी सहायता सेवा अपडेट",
-        "description": "आईटी समस्याओं की रिपोर्ट करने और अपने सेवा अनुरोधों को ट्रैक करने के लिए कृपया ITSM Portal का उपयोग करें।"
-    }
-},
-
-"helpSupportSubtitle": "IT Service Management Portal का उपयोग करने के लिए सहायता और मार्गदर्शन प्राप्त करें।",
-"contactITSupport": "IT सपोर्ट से संपर्क करें",
-"contactITSupportDescription": "तकनीकी समस्याओं और सेवा से संबंधित प्रश्नों के लिए IT सपोर्ट टीम से संपर्क करें।",
-"phoneSupport": "फोन सपोर्ट",
-"phoneSupportDescription": "तकनीकी सहायता के लिए उपलब्ध",
-"emailSupport": "ईमेल सपोर्ट",
-"emailSupportDescription": "प्रश्नों और सहायता अनुरोधों के लिए",
-"howToRaiseTicket": "टिकट कैसे बनाएँ",
-"ticketGuideSubtitle": "IT समस्या की रिपोर्ट करने के लिए इन आसान चरणों का पालन करें।",
-"ticketGuide": {
-    "step1": {
-        "title": "Create Request खोलें",
-        "description": "साइडबार से Create Request सेक्शन पर जाएँ।"
-    },
-    "step2": {
-        "title": "समस्या का विवरण दर्ज करें",
-        "description": "अनुरोध का प्रकार, श्रेणी चुनें और समस्या का स्पष्ट विवरण दें।"
-    },
-    "step3": {
-        "title": "अनुरोध सबमिट करें",
-        "description": "जानकारी जाँचें और अपना अनुरोध सबमिट करें।"
-    },
-    "step4": {
-        "title": "अपने टिकट को ट्रैक करें",
-        "description": "अपने अनुरोध की स्थिति और प्रगति देखने के लिए My Tickets पर जाएँ।"
-    }
-},
-"frequentlyAskedQuestions": "अक्सर पूछे जाने वाले प्रश्न",
-"faqSubtitle": "ITSM Portal से संबंधित सामान्य प्रश्नों के उत्तर यहाँ पाएँ।",
-"faq": {
-    "1": {
-        "question": "मैं अपने टिकट की स्थिति कैसे देख सकता हूँ?",
-        "answer": "अपने सबमिट किए गए टिकटों की वर्तमान स्थिति और प्रगति देखने के लिए साइडबार से My Tickets पर जाएँ।"
-    },
-    "2": {
-        "question": "क्या मैं सबमिट किए गए टिकट को अपडेट कर सकता हूँ?",
-        "answer": "आप अपने टिकट का विवरण देख सकते हैं और अतिरिक्त जानकारी की आवश्यकता होने पर संबंधित सपोर्ट टीम से संपर्क कर सकते हैं।"
-    },
-    "3": {
-        "question": "यदि मेरी समस्या हल नहीं होती है तो मुझे क्या करना चाहिए?",
-        "answer": "संबंधित IT सपोर्ट टीम से संपर्क करें और आगे सहायता माँगते समय अपना टिकट ID बताएँ।"
-    },
-    "4": {
-        "question": "मुझे सामान्य IT समस्याओं के समाधान कहाँ मिल सकते हैं?",
-        "answer": "समस्या निवारण गाइड और उपयोगी IT जानकारी के लिए Knowledge Base सेक्शन पर जाएँ।"
-    }
-},
-"gettingFurtherHelp": "अतिरिक्त सहायता प्राप्त करें",
-"furtherHelpSubtitle": "यदि आपकी IT समस्या हल नहीं होती है, तो आगे सहायता प्राप्त करने के लिए उचित चरणों का पालन करें।",
-"furtherHelp": {
-    "1": {
-        "title": "असाइन किए गए टेक्निकल इंजीनियर से संपर्क करें",
-        "description": "समस्या के समाधान की जानकारी प्राप्त करने के लिए अपने टिकट पर असाइन किए गए टेक्निकल इंजीनियर से संपर्क करें।"
-    },
-    "2": {
-        "title": "अतिरिक्त सहायता का अनुरोध करें",
-        "description": "यदि समस्या बनी रहती है, तो निर्धारित IT सपोर्ट चैनल के माध्यम से अतिरिक्त सहायता माँगें।"
-    },
-    "3": {
-        "title": "टिकट ID का उल्लेख करें",
-        "description": "फॉलो-अप करते समय हमेशा अपना टिकट ID बताएँ ताकि सपोर्ट टीम समस्या को ट्रैक कर सके।"
-    }
-},
-
+        "announcementItems": {
+            "ANN-001": {
+                "title": "निर्धारित आईटी सिस्टम रखरखाव",
+                "description": "आईटी सिस्टम के निर्धारित रखरखाव के कारण कुछ सेवाओं तक पहुँच अस्थायी रूप से प्रभावित हो सकती है।"
+            },
+            "ANN-002": {
+                "title": "साइबर सुरक्षा जागरूकता सूचना",
+                "description": "कर्मचारियों को सलाह दी जाती है कि वे संदिग्ध ईमेल, लिंक और अटैचमेंट से सावधान रहें।"
+            },
+            "ANN-003": {
+                "title": "आईटी सहायता सेवा अपडेट",
+                "description": "आईटी समस्याओं की रिपोर्ट करने और अपने सेवा अनुरोधों को ट्रैक करने के लिए कृपया ITSM Portal का उपयोग करें।"
+            }
+        },
+        "helpSupportSubtitle": "IT Service Management Portal का उपयोग करने के लिए सहायता और मार्गदर्शन प्राप्त करें।",
+        "contactITSupport": "IT सपोर्ट से संपर्क करें",
+        "contactITSupportDescription": "तकनीकी समस्याओं और सेवा से संबंधित प्रश्नों के लिए IT सपोर्ट टीम से संपर्क करें।",
+        "phoneSupport": "फोन सपोर्ट",
+        "phoneSupportDescription": "तकनीकी सहायता के लिए उपलब्ध",
+        "emailSupport": "ईमेल सपोर्ट",
+        "emailSupportDescription": "प्रश्नों और सहायता अनुरोधों के लिए",
+        "howToRaiseTicket": "टिकट कैसे बनाएँ",
+        "ticketGuideSubtitle": "IT समस्या की रिपोर्ट करने के लिए इन आसान चरणों का पालन करें।",
+        "ticketGuide": {
+            "step1": {
+                "title": "Create Request खोलें",
+                "description": "साइडबार से Create Request सेक्शन पर जाएँ।"
+            },
+            "step2": {
+                "title": "समस्या का विवरण दर्ज करें",
+                "description": "अनुरोध का प्रकार, श्रेणी चुनें और समस्या का स्पष्ट विवरण दें।"
+            },
+            "step3": {
+                "title": "अनुरोध सबमिट करें",
+                "description": "जानकारी जाँचें और अपना अनुरोध सबमिट करें।"
+            },
+            "step4": {
+                "title": "अपने टिकट को ट्रैक करें",
+                "description": "अपने अनुरोध की स्थिति और प्रगति देखने के लिए My Tickets पर जाएँ।"
+            }
+        },
+        "frequentlyAskedQuestions": "अक्सर पूछे जाने वाले प्रश्न",
+        "faqSubtitle": "ITSM Portal से संबंधित सामान्य प्रश्नों के उत्तर यहाँ पाएँ।",
+        "faq": {
+            "1": {
+                "question": "मैं अपने टिकट की स्थिति कैसे देख सकता हूँ?",
+                "answer": "अपने सबमिट किए गए टिकटों की वर्तमान स्थिति और प्रगति देखने के लिए साइडबार से My Tickets पर जाएँ।"
+            },
+            "2": {
+                "question": "क्या मैं सबमिट किए गए टिकट को अपडेट कर सकता हूँ?",
+                "answer": "आप अपने टिकट का विवरण देख सकते हैं और अतिरिक्त जानकारी की आवश्यकता होने पर संबंधित सपोर्ट टीम से संपर्क कर सकते हैं।"
+            },
+            "3": {
+                "question": "यदि मेरी समस्या हल नहीं होती है तो मुझे क्या करना चाहिए?",
+                "answer": "संबंधित IT सपोर्ट टीम से संपर्क करें और आगे सहायता माँगते समय अपना टिकट ID बताएँ।"
+            },
+            "4": {
+                "question": "मुझे सामान्य IT समस्याओं के समाधान कहाँ मिल सकते हैं?",
+                "answer": "समस्या निवारण गाइड और उपयोगी IT जानकारी के लिए Knowledge Base सेक्शन पर जाएँ।"
+            }
+        },
+        "gettingFurtherHelp": "अतिरिक्त सहायता प्राप्त करें",
+        "furtherHelpSubtitle": "यदि आपकी IT समस्या हल नहीं होती है, तो आगे सहायता प्राप्त करने के लिए उचित चरणों का पालन करें।",
+        "furtherHelp": {
+            "1": {
+                "title": "असाइन किए गए टेक्निकल इंजीनियर से संपर्क करें",
+                "description": "समस्या के समाधान की जानकारी प्राप्त करने के लिए अपने टिकट पर असाइन किए गए टेक्निकल इंजीनियर से संपर्क करें।"
+            },
+            "2": {
+                "title": "अतिरिक्त सहायता का अनुरोध करें",
+                "description": "यदि समस्या बनी रहती है, तो निर्धारित IT सपोर्ट चैनल के माध्यम से अतिरिक्त सहायता माँगें।"
+            },
+            "3": {
+                "title": "टिकट ID का उल्लेख करें",
+                "description": "फॉलो-अप करते समय हमेशा अपना टिकट ID बताएँ ताकि सपोर्ट टीम समस्या को ट्रैक कर सके।"
+            }
+        },
         "assetNotFound": "एसेट नहीं मिला",
         "backToMyAssets": "मेरी संपत्तियों पर वापस जाएँ",
         "assetInformation": "एसेट की जानकारी",
@@ -451,178 +449,181 @@
             "historicalDateUnavailable": "पुरानी तारीख उपलब्ध नहीं है",
             "noAssignmentHistory": "कोई असाइनमेंट इतिहास उपलब्ध नहीं है।"
         },
-"slaPage": {
-    "title": "SLA प्रबंधन",
-    "subtitle": "टिकट समाधान की समय-सीमा और SLA अनुपालन की निगरानी करें।",
-    "totalTickets": "कुल टिकट",
-    "slaMet": "SLA पूरा हुआ",
-    "slaBreached": "SLA का उल्लंघन",
-    "policiesTitle": "SLA नीतियाँ",
-    "policiesSubtitle": "टिकट की प्राथमिकता के आधार पर समाधान की समय-सीमा।",
-    "hours": "घंटे",
-    "resolutionDeadline": "समाधान की समय-सीमा",
-    "monitoringTitle": "SLA निगरानी",
-    "monitoringSubtitle": "टिकट समाधान की समय-सीमा और वर्तमान SLA स्थिति को ट्रैक करें।",
-    "ticketId": "टिकट ID",
-    "priority": "प्राथमिकता",
-    "timeRemaining": "शेष समय",
-    "slaStatus": "SLA स्थिति",
-    "notCalculated": "गणना नहीं की गई",
-    "met": "पूरा हुआ",
-    "breached": "उल्लंघन हुआ",
-    "active": "सक्रिय",
-    "noTickets": "कोई टिकट उपलब्ध नहीं है।",
-    "remainingTime": "{{hours}} घंटे {{minutes}} मिनट शेष"
-},
-"knowledgeBasePage": {
-    "title": "नॉलेज बेस",
-    "subtitle": "नॉलेज आर्टिकल्स और कर्मचारी सहायता संसाधनों को प्रबंधित करें।",
-    "totalArticles": "कुल आर्टिकल्स",
-    "categoriesLabel": "श्रेणियाँ",
-    "publishedArticles": "प्रकाशित आर्टिकल्स",
-    "knowledgeArticles": "नॉलेज आर्टिकल्स",
-    "manageArticles": "कर्मचारियों के लिए उपलब्ध सहायता आर्टिकल्स प्रबंधित करें।",
-    "addNewArticle": "नया आर्टिकल जोड़ें",
-    "searchPlaceholder": "शीर्षक, श्रेणी या अधिकारी के आधार पर आर्टिकल खोजें...",
-    "allCategories": "सभी श्रेणियाँ",
-    "addNewKnowledgeArticle": "नया नॉलेज आर्टिकल जोड़ें",
-    "editArticle": "नॉलेज आर्टिकल संपादित करें",
-    "articleTitle": "आर्टिकल का शीर्षक",
-    "enterArticleTitle": "आर्टिकल का शीर्षक दर्ज करें",
-    "category": "श्रेणी",
-    "selectCategory": "श्रेणी चुनें",
-    "designatedOfficer": "नामित अधिकारी",
-    "selectDesignatedOfficer": "नामित अधिकारी चुनें",
-    "status": "स्थिति",
-    "draft": "ड्राफ्ट",
-    "published": "प्रकाशित",
-    "saveChanges": "बदलाव सेव करें",
-    "saveArticle": "आर्टिकल सेव करें",
-    "noArticlesFound": "कोई नॉलेज आर्टिकल नहीं मिला।",
-    "publicationDetails": "प्रकाशन विवरण",
-    "article": "आर्टिकल",
-    "publishedOn": "प्रकाशित तिथि",
-    "lastUpdatedOn": "अंतिम अपडेट तिथि",
-    "notPublished": "अभी प्रकाशित नहीं हुआ",
-    "notUpdatedYet": "अभी तक अपडेट नहीं हुआ",
-    "fillAllFields": "कृपया सभी फ़ील्ड भरें।",
-    "articleUpdated": "आर्टिकल सफलतापूर्वक अपडेट किया गया!",
-    "articleAdded": "आर्टिकल सफलतापूर्वक जोड़ा गया!",
-    "confirmDelete": "क्या आप वाकई इस नॉलेज आर्टिकल को हटाना चाहते हैं?",
-    "articleDeleted": "आर्टिकल सफलतापूर्वक हटा दिया गया!",
-    "categories": {
-        "sapSupport": "SAP सहायता",
-        "network": "नेटवर्क",
-        "emailSupport": "ईमेल सहायता",
-        "hardware": "हार्डवेयर",
-        "software": "सॉफ्टवेयर",
-        "others": "अन्य"
-    }
-},
-"announcementsPage": {
-    "title": "घोषणाएँ",
-    "subtitle": "कर्मचारियों के लिए महत्वपूर्ण सूचनाओं और अपडेट को प्रबंधित करें।",
-    "totalAnnouncements": "कुल घोषणाएँ",
-    "published": "प्रकाशित",
-    "drafts": "ड्राफ्ट",
-    "allAnnouncements": "सभी घोषणाएँ",
-    "manageAnnouncements": "कर्मचारियों के साथ साझा की गई सूचनाओं और अपडेट को प्रबंधित करें।",
-    "addNewAnnouncement": "नई घोषणा जोड़ें",
-    "editAnnouncement": "घोषणा संपादित करें",
-    "announcementTitle": "घोषणा का शीर्षक",
-    "enterAnnouncementTitle": "घोषणा का शीर्षक दर्ज करें",
-    "category": "श्रेणी",
-    "selectCategory": "श्रेणी चुनें",
-    "status": "स्थिति",
-    "publishedOn": "प्रकाशित तिथि",
-    "saveAnnouncement": "घोषणा सेव करें",
-    "updateAnnouncement": "घोषणा अपडेट करें",
-    "searchPlaceholder": "घोषणाएँ खोजें...",
-    "allStatuses": "सभी स्थितियाँ",
-    "noAnnouncementsFound": "कोई घोषणा नहीं मिली।",
-    "fillRequiredFields": "कृपया सभी आवश्यक फ़ील्ड भरें।",
-    "confirmDelete": "क्या आप वाकई इस घोषणा को हटाना चाहते हैं?",
-    "draft": "ड्राफ्ट",
-    "categories": {
-        "itMaintenance": "आईटी रखरखाव",
-        "itGuidelines": "आईटी दिशानिर्देश",
-        "network": "नेटवर्क",
-        "security": "सुरक्षा",
-        "general": "सामान्य"
-    }
-},
-"auditLogsPage": {
-    "title": "ऑडिट लॉग्स",
-    "subtitle": "ITSM पोर्टल पर की गई महत्वपूर्ण गतिविधियों की निगरानी और समीक्षा करें।",
-    "totalActivities": "कुल गतिविधियाँ",
-    "adminActivities": "एडमिन गतिविधियाँ",
-    "userActivities": "यूज़र गतिविधियाँ",
-    "allActivities": "सभी गतिविधियाँ",
-    "activitiesDescription": "पोर्टल पर की गई गतिविधियों का इतिहास देखें।",
-    "searchPlaceholder": "यूज़र, कार्रवाई या लॉग ID से खोजें...",
-    "allRoles": "सभी भूमिकाएँ",
-    "allModules": "सभी मॉड्यूल",
-    "logId": "लॉग ID",
-    "user": "यूज़र",
-    "role": "भूमिका",
-    "action": "कार्रवाई",
-    "module": "मॉड्यूल",
-    "dateTime": "दिनांक और समय",
-    "noRecordsFound": "कोई ऑडिट रिकॉर्ड नहीं मिला।",
-    "roles": {
-        "admin": "एडमिन",
-        "employee": "कर्मचारी",
-        "technicalEngineer": "तकनीकी इंजीनियर"
-    },
-    "modules": {
-        "tickets": "टिकट",
-        "slaManagement": "SLA प्रबंधन",
-        "announcements": "घोषणाएँ",
-        "knowledgeBase": "नॉलेज बेस",
-        "others": "अन्य"
-    },
-    "actions": {
-        "assignedTicket": "{{ticketId}} टिकट {{user}} को असाइन किया",
-        "createdTicket": "{{ticketId}} टिकट बनाया",
-        "updatedSlaPolicy": "SLA नीति अपडेट की",
-        "publishedAnnouncement": "एक घोषणा प्रकाशित की",
-        "updatedTicketStatus": "{{ticketId}} टिकट की स्थिति अपडेट की",
-        "updatedKnowledgeArticle": "नॉलेज बेस आर्टिकल अपडेट किया"
-    }
-},
-"settingsPage": {
-    "title": "सेटिंग्स",
-    "subtitle": "ITSM पोर्टल के कॉन्फ़िगरेशन और प्राथमिकताओं को प्रबंधित करें।",
-    "generalSettings": "सामान्य सेटिंग्स",
-    "generalDescription": "ITSM पोर्टल की बुनियादी जानकारी प्रबंधित करें।",
-    "portalName": "पोर्टल का नाम",
-    "organizationName": "संगठन का नाम",
-    "supportEmail": "सहायता ईमेल",
-    "supportPhone": "सहायता फ़ोन",
-    "notificationSettings": "नोटिफिकेशन सेटिंग्स",
-    "notificationDescription": "पोर्टल नोटिफिकेशन की सेटिंग्स प्रबंधित करें।",
-    "emailNotifications": "ईमेल नोटिफिकेशन",
-    "emailNotificationsDescription": "पंजीकृत ईमेल पतों के माध्यम से नोटिफिकेशन सक्षम करें।",
-    "inAppNotifications": "इन-ऐप नोटिफिकेशन",
-    "inAppNotificationsDescription": "ITSM पोर्टल के भीतर नोटिफिकेशन दिखाएँ।",
-    "newTicketNotifications": "नए टिकट के नोटिफिकेशन",
-    "newTicketNotificationsDescription": "नया टिकट बनने पर एडमिन को सूचित करें।",
-    "ticketStatusNotifications": "टिकट स्थिति नोटिफिकेशन",
-    "ticketStatusNotificationsDescription": "टिकट की स्थिति बदलने पर यूज़र्स को सूचित करें।",
-    "slaBreachNotifications": "SLA उल्लंघन नोटिफिकेशन",
-    "slaBreachNotificationsDescription": "SLA का उल्लंघन होने पर एडमिन और कर्मचारी को सूचित करें।",
-    "securitySettings": "सुरक्षा सेटिंग्स",
-    "securityDescription": "ITSM पोर्टल की बुनियादी सुरक्षा नीतियों को प्रबंधित करें।",
-    "sessionTimeout": "सेशन टाइमआउट",
-    "maxLoginAttempts": "अधिकतम लॉगिन प्रयास",
-    "minutes": "मिनट",
-    "attempts": "प्रयास",
-    "saveChanges": "बदलाव सेव करें",
-    "generalSaved": "सामान्य सेटिंग्स सफलतापूर्वक सेव की गईं!",
-    "notificationSaved": "नोटिफिकेशन सेटिंग्स सफलतापूर्वक सेव की गईं!",
-    "securitySaved": "सुरक्षा सेटिंग्स सफलतापूर्वक सेव की गईं!"
-}
-        
+        "slaPage": {
+            "title": "SLA प्रबंधन",
+            "subtitle": "टिकट समाधान की समय-सीमा और SLA अनुपालन की निगरानी करें।",
+            "totalTickets": "कुल टिकट",
+            "slaMet": "SLA पूरा हुआ",
+            "slaBreached": "SLA का उल्लंघन",
+            "policiesTitle": "SLA नीतियाँ",
+            "policiesSubtitle": "टिकट की प्राथमिकता के आधार पर समाधान की समय-सीमा।",
+            "hours": "घंटे",
+            "resolutionDeadline": "समाधान की समय-सीमा",
+            "monitoringTitle": "SLA निगरानी",
+            "monitoringSubtitle": "टिकट समाधान की समय-सीमा और वर्तमान SLA स्थिति को ट्रैक करें।",
+            "ticketId": "टिकट ID",
+            "priority": "प्राथमिकता",
+            "timeRemaining": "शेष समय",
+            "slaStatus": "SLA स्थिति",
+            "notCalculated": "गणना नहीं की गई",
+            "met": "पूरा हुआ",
+            "breached": "उल्लंघन हुआ",
+            "active": "सक्रिय",
+            "noTickets": "कोई टिकट उपलब्ध नहीं है।",
+            "remainingTime": "{{hours}} घंटे {{minutes}} मिनट शेष",
+            "stopped": "रोक दिया गया",
+            "timeTaken": "लगने वाला समय",
+            "time": "समय",
+            "closedOn": "बंद करने की तारीख"
+        },
+        "knowledgeBasePage": {
+            "title": "नॉलेज बेस",
+            "subtitle": "नॉलेज आर्टिकल्स और कर्मचारी सहायता संसाधनों को प्रबंधित करें।",
+            "totalArticles": "कुल आर्टिकल्स",
+            "categoriesLabel": "श्रेणियाँ",
+            "publishedArticles": "प्रकाशित आर्टिकल्स",
+            "knowledgeArticles": "नॉलेज आर्टिकल्स",
+            "manageArticles": "कर्मचारियों के लिए उपलब्ध सहायता आर्टिकल्स प्रबंधित करें।",
+            "addNewArticle": "नया आर्टिकल जोड़ें",
+            "searchPlaceholder": "शीर्षक, श्रेणी या अधिकारी के आधार पर आर्टिकल खोजें...",
+            "allCategories": "सभी श्रेणियाँ",
+            "addNewKnowledgeArticle": "नया नॉलेज आर्टिकल जोड़ें",
+            "editArticle": "नॉलेज आर्टिकल संपादित करें",
+            "articleTitle": "आर्टिकल का शीर्षक",
+            "enterArticleTitle": "आर्टिकल का शीर्षक दर्ज करें",
+            "category": "श्रेणी",
+            "selectCategory": "श्रेणी चुनें",
+            "designatedOfficer": "नामित अधिकारी",
+            "selectDesignatedOfficer": "नामित अधिकारी चुनें",
+            "status": "स्थिति",
+            "draft": "ड्राफ्ट",
+            "published": "प्रकाशित",
+            "saveChanges": "बदलाव सेव करें",
+            "saveArticle": "आर्टिकल सेव करें",
+            "noArticlesFound": "कोई नॉलेज आर्टिकल नहीं मिला।",
+            "publicationDetails": "प्रकाशन विवरण",
+            "article": "आर्टिकल",
+            "publishedOn": "प्रकाशित तिथि",
+            "lastUpdatedOn": "अंतिम अपडेट तिथि",
+            "notPublished": "अभी प्रकाशित नहीं हुआ",
+            "notUpdatedYet": "अभी तक अपडेट नहीं हुआ",
+            "fillAllFields": "कृपया सभी फ़ील्ड भरें।",
+            "articleUpdated": "आर्टिकल सफलतापूर्वक अपडेट किया गया!",
+            "articleAdded": "आर्टिकल सफलतापूर्वक जोड़ा गया!",
+            "confirmDelete": "क्या आप वाकई इस नॉलेज आर्टिकल को हटाना चाहते हैं?",
+            "articleDeleted": "आर्टिकल सफलतापूर्वक हटा दिया गया!",
+            "categories": {
+                "sapSupport": "SAP सहायता",
+                "network": "नेटवर्क",
+                "emailSupport": "ईमेल सहायता",
+                "hardware": "हार्डवेयर",
+                "software": "सॉफ्टवेयर",
+                "others": "अन्य"
+            }
+        },
+        "announcementsPage": {
+            "title": "घोषणाएँ",
+            "subtitle": "कर्मचारियों के लिए महत्वपूर्ण सूचनाओं और अपडेट को प्रबंधित करें।",
+            "totalAnnouncements": "कुल घोषणाएँ",
+            "published": "प्रकाशित",
+            "drafts": "ड्राफ्ट",
+            "allAnnouncements": "सभी घोषणाएँ",
+            "manageAnnouncements": "कर्मचारियों के साथ साझा की गई सूचनाओं और अपडेट को प्रबंधित करें।",
+            "addNewAnnouncement": "नई घोषणा जोड़ें",
+            "editAnnouncement": "घोषणा संपादित करें",
+            "announcementTitle": "घोषणा का शीर्षक",
+            "enterAnnouncementTitle": "घोषणा का शीर्षक दर्ज करें",
+            "category": "श्रेणी",
+            "selectCategory": "श्रेणी चुनें",
+            "status": "स्थिति",
+            "publishedOn": "प्रकाशित तिथि",
+            "saveAnnouncement": "घोषणा सेव करें",
+            "updateAnnouncement": "घोषणा अपडेट करें",
+            "searchPlaceholder": "घोषणाएँ खोजें...",
+            "allStatuses": "सभी स्थितियाँ",
+            "noAnnouncementsFound": "कोई घोषणा नहीं मिली।",
+            "fillRequiredFields": "कृपया सभी आवश्यक फ़ील्ड भरें।",
+            "confirmDelete": "क्या आप वाकई इस घोषणा को हटाना चाहते हैं?",
+            "draft": "ड्राफ्ट",
+            "categories": {
+                "itMaintenance": "आईटी रखरखाव",
+                "itGuidelines": "आईटी दिशानिर्देश",
+                "network": "नेटवर्क",
+                "security": "सुरक्षा",
+                "general": "सामान्य"
+            }
+        },
+        "auditLogsPage": {
+            "title": "ऑडिट लॉग्स",
+            "subtitle": "ITSM पोर्टल पर की गई महत्वपूर्ण गतिविधियों की निगरानी और समीक्षा करें।",
+            "totalActivities": "कुल गतिविधियाँ",
+            "adminActivities": "एडमिन गतिविधियाँ",
+            "userActivities": "यूज़र गतिविधियाँ",
+            "allActivities": "सभी गतिविधियाँ",
+            "activitiesDescription": "पोर्टल पर की गई गतिविधियों का इतिहास देखें।",
+            "searchPlaceholder": "यूज़र, कार्रवाई या लॉग ID से खोजें...",
+            "allRoles": "सभी भूमिकाएँ",
+            "allModules": "सभी मॉड्यूल",
+            "logId": "लॉग ID",
+            "user": "यूज़र",
+            "role": "भूमिका",
+            "action": "कार्रवाई",
+            "module": "मॉड्यूल",
+            "dateTime": "दिनांक और समय",
+            "noRecordsFound": "कोई ऑडिट रिकॉर्ड नहीं मिला।",
+            "roles": {
+                "admin": "एडमिन",
+                "employee": "कर्मचारी",
+                "technicalEngineer": "तकनीकी इंजीनियर"
+            },
+            "modules": {
+                "tickets": "टिकट",
+                "slaManagement": "SLA प्रबंधन",
+                "announcements": "घोषणाएँ",
+                "knowledgeBase": "नॉलेज बेस",
+                "others": "अन्य"
+            },
+            "actions": {
+                "assignedTicket": "{{ticketId}} टिकट {{user}} को असाइन किया",
+                "createdTicket": "{{ticketId}} टिकट बनाया",
+                "updatedSlaPolicy": "SLA नीति अपडेट की",
+                "publishedAnnouncement": "एक घोषणा प्रकाशित की",
+                "updatedTicketStatus": "{{ticketId}} टिकट की स्थिति अपडेट की",
+                "updatedKnowledgeArticle": "नॉलेज बेस आर्टिकल अपडेट किया"
+            }
+        },
+        "settingsPage": {
+            "title": "सेटिंग्स",
+            "subtitle": "ITSM पोर्टल के कॉन्फ़िगरेशन और प्राथमिकताओं को प्रबंधित करें।",
+            "generalSettings": "सामान्य सेटिंग्स",
+            "generalDescription": "ITSM पोर्टल की बुनियादी जानकारी प्रबंधित करें।",
+            "portalName": "पोर्टल का नाम",
+            "organizationName": "संगठन का नाम",
+            "supportEmail": "सहायता ईमेल",
+            "supportPhone": "सहायता फ़ोन",
+            "notificationSettings": "नोटिफिकेशन सेटिंग्स",
+            "notificationDescription": "पोर्टल नोटिफिकेशन की सेटिंग्स प्रबंधित करें।",
+            "emailNotifications": "ईमेल नोटिफिकेशन",
+            "emailNotificationsDescription": "पंजीकृत ईमेल पतों के माध्यम से नोटिफिकेशन सक्षम करें।",
+            "inAppNotifications": "इन-ऐप नोटिफिकेशन",
+            "inAppNotificationsDescription": "ITSM पोर्टल के भीतर नोटिफिकेशन दिखाएँ।",
+            "newTicketNotifications": "नए टिकट के नोटिफिकेशन",
+            "newTicketNotificationsDescription": "नया टिकट बनने पर एडमिन को सूचित करें।",
+            "ticketStatusNotifications": "टिकट स्थिति नोटिफिकेशन",
+            "ticketStatusNotificationsDescription": "टिकट की स्थिति बदलने पर यूज़र्स को सूचित करें।",
+            "slaBreachNotifications": "SLA उल्लंघन नोटिफिकेशन",
+            "slaBreachNotificationsDescription": "SLA का उल्लंघन होने पर एडमिन और कर्मचारी को सूचित करें।",
+            "securitySettings": "सुरक्षा सेटिंग्स",
+            "securityDescription": "ITSM पोर्टल की बुनियादी सुरक्षा नीतियों को प्रबंधित करें।",
+            "sessionTimeout": "सेशन टाइमआउट",
+            "maxLoginAttempts": "अधिकतम लॉगिन प्रयास",
+            "minutes": "मिनट",
+            "attempts": "प्रयास",
+            "saveChanges": "बदलाव सेव करें",
+            "generalSaved": "सामान्य सेटिंग्स सफलतापूर्वक सेव की गईं!",
+            "notificationSaved": "नोटिफिकेशन सेटिंग्स सफलतापूर्वक सेव की गईं!",
+            "securitySaved": "सुरक्षा सेटिंग्स सफलतापूर्वक सेव की गईं!"
+        }
     },
     "engineer": {
         "layout": {

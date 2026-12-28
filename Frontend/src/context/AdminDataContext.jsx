@@ -444,6 +444,71 @@ export function AdminDataProvider({ children }) {
         return true;
     };
 
+    // Employee cancels a ticket that is no longer required.
+    const cancelTicket = (ticketId, employeeEid) => {
+        const ticket = tickets.find((item) => item.id === ticketId);
+
+        // Verify that the ticket belongs to the logged-in employee.
+        if (!ticket || ticket.employeeEid !== employeeEid) {
+            return false;
+        }
+
+        // Only eligible tickets can be cancelled.
+        const cancellableStatuses = [
+            'Open',
+            'In Progress',
+            'On Hold',
+            'Reopened'
+        ];
+
+        if (!cancellableStatuses.includes(ticket.status)) {
+            return false;
+        }
+
+        const now = new Date().toISOString();
+
+        const newActivity = createActivityEntry(
+            'Ticket Cancelled',
+            'Employee cancelled the request because assistance was no longer required.',
+            now
+        );
+
+        // Preserve the ticket and update its status and activity.
+        setTickets((previousTickets) =>
+            previousTickets.map((item) =>
+                item.id === ticketId
+                    ? {
+                        ...item,
+                        status: 'Cancelled',
+                        cancelledAt: now,
+                        cancelledBy: 'Employee',
+                        activity: [
+                            ...(item.activity || []),
+                            newActivity
+                        ]
+                    }
+                    : item
+            )
+        );
+
+        // Close the current assignment record, while preserving its history.
+        setAssignmentHistory((previousHistory) =>
+            previousHistory.map((record) =>
+                record.ticketId === ticketId &&
+                    record.assignmentStatus === 'Current'
+                    ? {
+                        ...record,
+                        unassignedAt: now,
+                        reassignedTo: null,
+                        assignmentStatus: 'Cancelled'
+                    }
+                    : record
+            )
+        );
+
+        return true;
+    };
+
     // Employee confirms that the issue has been resolved.
     const confirmTicket = (ticketId) => {
         const ticket = tickets.find((item) => item.id === ticketId);
@@ -567,7 +632,8 @@ export function AdminDataProvider({ children }) {
                 unassignTicket,
                 resolveTicket,
                 confirmTicket,
-                reopenTicket
+                reopenTicket,
+                cancelTicket
             }}
         >
             {children}
