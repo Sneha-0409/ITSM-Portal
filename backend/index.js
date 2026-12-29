@@ -4,6 +4,7 @@ import cors from "cors";
 
 import { PrismaClient } from "./generated/prisma/client.ts";
 import { PrismaPg } from "@prisma/adapter-pg";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -18,9 +19,10 @@ const prisma = new PrismaClient({ adapter });
 app.use(cors());
 app.use(express.json());
 
+app.use("/api/auth", authRoutes);
+
 app.locals.prisma = prisma;
 
-// Root route
 app.get("/", (req, res) => {
     res.send("NCL ITSM Portal Backend is running");
 });
