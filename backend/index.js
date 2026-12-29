@@ -1,41 +1,76 @@
-import express from 'express';
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+
+import { PrismaClient } from "./generated/prisma/client.ts";
+import { PrismaPg } from "@prisma/adapter-pg";
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
-app.get('/', (req, res) => {
-    res.send('Server is running');
+// PostgreSQL connection through Prisma
+const adapter = new PrismaPg({
+    connectionString: process.env.DATABASE_URL,
 });
 
-app.get('/api/userAuthentication', (req, res) => {
-    const userAuthentication = [
-        {
-            EID: 1,
-            name: "Sneha",
-            designation: "Software Engineer",
-            password: "123",
-            role: "employee",
-            email: "[EMAIL_ADDRESS]"
-        },
-        {
-            EID: 2,
-            name: "Ram",
-            designation: "Manager",
-            password: "456",
-            role: "manager",
-            email: "[EMAIL_ADDRESS]"
-        },
-        {
-            EID: 3,
-            name: "Rohan",
-            designation: "Admin",
-            password: "789",
-            role: "admin",
-            email: "[EMAIL_ADDRESS]"
-        }
-    ];
-    res.json(userAuthentication);
+const prisma = new PrismaClient({ adapter });
+
+app.use(cors());
+app.use(express.json());
+
+app.locals.prisma = prisma;
+
+// Root route
+app.get("/", (req, res) => {
+    res.send("NCL ITSM Portal Backend is running");
 });
 
-app.listen(3000, () => {
-    console.log(`Server is running on port 3000`);
+// Health check and database connection test
+app.get("/api/health", async (req, res) => {
+    try {
+        await prisma.$queryRaw`SELECT 1`;
+
+        res.status(200).json({
+            success: true,
+            message: "Backend and PostgreSQL are connected successfully",
+            database: "Connected",
+        });
+    } catch (error) {
+        console.error("Database connection error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Database connection failed",
+            database: "Disconnected",
+        });
+    }
 });
+
+// Start server
+async function startServer() {
+    try {
+        await prisma.$connect();
+
+        console.log("PostgreSQL connected successfully");
+
+        app.listen(PORT, () => {
+            console.log(`NCL ITSM Backend running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error("Failed to start backend:", error);
+        await prisma.$disconnect();
+        process.exit(1);
+    }
+}
+
+process.on("SIGINT", async () => {
+    await prisma.$disconnect();
+    process.exit(0);
+});
+
+process.on("SIGTERM", async () => {
+    await prisma.$disconnect();
+    process.exit(0);
+});
+
+startServer();

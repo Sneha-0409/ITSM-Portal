@@ -1,0 +1,247 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// -------------------- ENUMS --------------------
+
+enum UserRole {
+  EMPLOYEE
+  ADMIN
+  TECHNICAL_ENGINEER
+}
+
+enum TicketCategory {
+  HARDWARE
+  SOFTWARE
+  OTHERS
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum TicketImpact {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum TicketUrgency {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum TicketStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  ON_HOLD
+  RESOLVED
+  CLOSED
+  REOPENED
+}
+
+enum AssignmentStatus {
+  ASSIGNED
+  REASSIGNED
+  ACCEPTED
+  REJECTED
+  COMPLETED
+}
+
+enum NotificationType {
+  TICKET_CREATED
+  TICKET_ASSIGNED
+  TICKET_REASSIGNED
+  TICKET_UPDATED
+  TICKET_RESOLVED
+  TICKET_CLOSED
+  SLA_WARNING
+  SLA_BREACHED
+  SYSTEM
+}
+
+// -------------------- USER --------------------
+
+model User {
+  id          String    @id @default(uuid())
+  employeeId  String    @unique
+  name        String
+  email       String    @unique
+  password    String
+  designation String?
+  department  String?
+  role        UserRole  @default(EMPLOYEE)
+  isActive    Boolean   @default(true)
+  lastLogin   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  engineerProfile EngineerProfile?
+
+  createdTickets  Ticket[] @relation("TicketCreator")
+  assignedTickets Ticket[] @relation("AssignedEngineer")
+  closedTickets   Ticket[] @relation("TicketCloser")
+
+  assignmentsReceived TicketAssignment[] @relation("AssignmentEngineer")
+  assignmentsMade     TicketAssignment[] @relation("AssignmentAdmin")
+
+  notifications Notification[]
+  auditLogs     AuditLog[]
+  articles      KnowledgeArticle[] @relation("ArticleAuthor")
+}
+
+// -------------------- ENGINEER PROFILE --------------------
+
+model EngineerProfile {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  specialization String?
+  availability   String   @default("Available")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// -------------------- TICKET --------------------
+
+model Ticket {
+  id           String         @id @default(uuid())
+  ticketNumber String         @unique
+  subject      String
+  description  String
+  category     TicketCategory
+  priority     TicketPriority @default(MEDIUM)
+  impact       TicketImpact   @default(MEDIUM)
+  urgency      TicketUrgency  @default(MEDIUM)
+  status       TicketStatus   @default(OPEN)
+
+  createdById  String
+  assignedToId String?
+  closedById   String?
+  slaPolicyId  String?
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  assignedAt DateTime?
+  resolvedAt DateTime?
+  closedAt   DateTime?
+  dueAt      DateTime?
+
+  createdBy  User  @relation("TicketCreator", fields: [createdById], references: [id])
+  assignedTo User? @relation("AssignedEngineer", fields: [assignedToId], references: [id])
+  closedBy   User? @relation("TicketCloser", fields: [closedById], references: [id])
+
+  slaPolicy SLAPolicy? @relation(fields: [slaPolicyId], references: [id])
+
+  assignments   TicketAssignment[]
+  notifications Notification[]
+
+  @@index([createdById])
+  @@index([assignedToId])
+  @@index([status])
+  @@index([priority])
+  @@index([createdAt])
+}
+
+// -------------------- TICKET ASSIGNMENT HISTORY --------------------
+
+model TicketAssignment {
+  id           String           @id @default(uuid())
+  ticketId     String
+  engineerId   String
+  assignedById String
+  status       AssignmentStatus @default(ASSIGNED)
+  remarks      String?
+  assignedAt   DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  ticket     Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  engineer   User   @relation("AssignmentEngineer", fields: [engineerId], references: [id])
+  assignedBy User   @relation("AssignmentAdmin", fields: [assignedById], references: [id])
+
+  @@index([ticketId])
+  @@index([engineerId])
+}
+
+// -------------------- SLA POLICY --------------------
+
+model SLAPolicy {
+  id             String         @id @default(uuid())
+  name           String
+  priority       TicketPriority
+  responseTime   Int
+  resolutionTime Int
+  isActive       Boolean        @default(true)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  tickets Ticket[]
+}
+
+// -------------------- KNOWLEDGE BASE --------------------
+
+model KnowledgeArticle {
+  id                String  @id @default(uuid())
+  title             String
+  content           String
+  category          String
+  designatedOfficer String?
+  officerContact    String?
+  isPublished       Boolean @default(true)
+
+  authorId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  author User? @relation("ArticleAuthor", fields: [authorId], references: [id])
+
+  @@index([category])
+}
+
+// -------------------- NOTIFICATIONS --------------------
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  ticketId  String?
+  title     String
+  message   String
+  type      NotificationType
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ticket Ticket? @relation(fields: [ticketId], references: [id], onDelete: SetNull)
+
+  @@index([userId, isRead])
+}
+
+// -------------------- AUDIT LOGS --------------------
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  userId      String?
+  action      String
+  entity      String
+  entityId    String?
+  description String?
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
