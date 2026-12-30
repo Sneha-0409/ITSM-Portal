@@ -209,17 +209,6 @@
     border-radius: 50%;
 }
 
-.help-icon {
-    width: 26px;
-    height: 26px;
-    border: 2px solid white;
-    border-radius: 50%;
-    background: transparent;
-    color: white;
-    font-size: 19px;
-    cursor: pointer;
-}
-
 .profile-divider {
     height: 32px;
     width: 2px;

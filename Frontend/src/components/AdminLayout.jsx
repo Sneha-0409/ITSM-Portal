@@ -190,14 +190,6 @@ function AdminLayout() {
 
                     <NotificationBell label={t('common.notifications')} />
 
-                    <button
-                        type="button"
-                        className="help-icon"
-                        aria-label={t('common.help')}
-                    >
-                        ?
-                    </button>
-
                     <div className="profile-divider"></div>
 
                     <SharedProfileMenu
