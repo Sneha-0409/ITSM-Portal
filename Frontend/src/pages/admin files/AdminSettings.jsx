@@ -1,13 +1,15 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import './AdminSettings.css';
 
 function AdminSettings() {
     const { t } = useTranslation();
 
+    const [loading, setLoading] = useState(true);
+    const [fetchError, setFetchError] = useState('');
+
     const [portalSettings, setPortalSettings] = useState({
-        portalName: 'NCL ITSM Portal',
-        organizationName: 'Northern Coalfields Limited',
         supportEmail: 'itsupport@ncl.co.in',
         supportPhone: '0120-1234567'
     });
@@ -24,6 +26,84 @@ function AdminSettings() {
         sessionTimeout: '30',
         maxLoginAttempts: '5'
     });
+
+    useEffect(() => {
+        const fetchSettings = async () => {
+            try {
+                const token = localStorage.getItem('authToken');
+
+                const response = await axios.get(
+                    'http://localhost:3000/api/settings',
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const settings = response.data.settings;
+
+                setPortalSettings({
+                    supportEmail: settings.supportEmail,
+                    supportPhone: settings.supportPhone
+                });
+
+                setNotificationSettings({
+                    emailNotifications: settings.emailNotifications,
+                    inAppNotifications: settings.inAppNotifications,
+                    newTicketNotifications: settings.newTicketNotifications,
+                    ticketStatusNotifications: settings.ticketStatusNotifications,
+                    slaBreachNotifications: settings.slaBreachNotifications
+                });
+
+                setSecuritySettings({
+                    sessionTimeout: String(settings.sessionTimeout),
+                    maxLoginAttempts: String(settings.maxLoginAttempts)
+                });
+
+            } catch (error) {
+                console.error('Fetch settings error:', error);
+                setFetchError('Failed to load portal settings.');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchSettings();
+    }, []);
+
+    const saveSettings = async (successMessage) => {
+        try {
+            const token = localStorage.getItem('authToken');
+
+            const response = await axios.put(
+                'http://localhost:3000/api/settings',
+                {
+                    ...portalSettings,
+                    ...notificationSettings,
+                    ...securitySettings
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            if (response.data.success) {
+                window.dispatchEvent(new Event('supportContactUpdated'));
+                alert(successMessage);
+            }
+
+        } catch (error) {
+            console.error('Save settings error:', error);
+
+            alert(
+                error.response?.data?.message ||
+                'Failed to save settings. Please try again.'
+            );
+        }
+    };
 
     return (
         <div className="admin-settings-page">
@@ -46,36 +126,6 @@ function AdminSettings() {
                 </div>
 
                 <div className="settings-form">
-
-                    <div className="settings-field">
-                        <label>{t('admin.settingsPage.portalName')}</label>
-
-                        <input
-                            type="text"
-                            value={portalSettings.portalName}
-                            onChange={(e) =>
-                                setPortalSettings({
-                                    ...portalSettings,
-                                    portalName: e.target.value
-                                })
-                            }
-                        />
-                    </div>
-
-                    <div className="settings-field">
-                        <label>{t('admin.settingsPage.organizationName')}</label>
-
-                        <input
-                            type="text"
-                            value={portalSettings.organizationName}
-                            onChange={(e) =>
-                                setPortalSettings({
-                                    ...portalSettings,
-                                    organizationName: e.target.value
-                                })
-                            }
-                        />
-                    </div>
 
                     <div className="settings-field">
                         <label>{t('admin.settingsPage.supportEmail')}</label>
@@ -112,7 +162,7 @@ function AdminSettings() {
                 <div className="settings-actions">
                     <button
                         onClick={() =>
-                            alert(t('admin.settingsPage.generalSaved'))
+                            saveSettings(t('admin.settingsPage.generalSaved'))
                         }
                     >
                         {t('admin.settingsPage.saveChanges')}
@@ -226,7 +276,7 @@ function AdminSettings() {
                 <div className="settings-actions">
                     <button
                         onClick={() =>
-                            alert(t('admin.settingsPage.notificationSaved'))
+                            saveSettings(t('admin.settingsPage.notificationSaved'))
                         }
                     >
                         {t('admin.settingsPage.saveChanges')}
@@ -304,7 +354,7 @@ function AdminSettings() {
                 <div className="settings-actions">
                     <button
                         onClick={() =>
-                            alert(t('admin.settingsPage.securitySaved'))
+                            saveSettings(t('admin.settingsPage.securitySaved'))
                         }
                     >
                         {t('admin.settingsPage.saveChanges')}

@@ -10,8 +10,40 @@ const router = express.Router();
 const getPrisma = (req) => req.app.locals.prisma;
 
 // Generate a readable ticket number
-const generateTicketNumber = () => {
-    return `NCL-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
+const generateTicketNumber = async (tx) => {
+    const year = new Date().getFullYear();
+    const prefix = `NCL-${year}-`;
+
+    // Lock ticket numbering for this year
+    await tx.$queryRaw`
+    SELECT 'locked'::text
+    FROM (
+        SELECT pg_advisory_xact_lock(481516, ${year})
+    ) AS lock_result
+`;
+
+    const tickets = await tx.ticket.findMany({
+        where: {
+            ticketNumber: {
+                startsWith: prefix
+            }
+        },
+        select: {
+            ticketNumber: true
+        }
+    });
+
+    const lastNumber = tickets.reduce((max, ticket) => {
+        const number = Number(
+            ticket.ticketNumber.slice(prefix.length)
+        );
+
+        return Number.isInteger(number)
+            ? Math.max(max, number)
+            : max;
+    }, 0);
+
+    return `${prefix}${String(lastNumber + 1).padStart(3, '0')}`;
 };
 
 // All ticket routes require authentication
@@ -110,7 +142,7 @@ router.post("/", authorizeRoles("EMPLOYEE"), async (req, res) => {
         const ticket = await prisma.$transaction(async (tx) => {
             const createdTicket = await tx.ticket.create({
                 data: {
-                    ticketNumber: generateTicketNumber(),
+                    ticketNumber: await generateTicketNumber(tx),
                     subject: subject.trim(),
                     description: description.trim(),
                     category: dbCategory,
@@ -712,6 +744,88 @@ router.patch(
             return res.status(500).json({
                 success: false,
                 message: "Unable to reopen ticket."
+            });
+        }
+    }
+);
+// --------------------------------------------------
+// 7. EMPLOYEE CANCELS A TICKET
+// PATCH /api/tickets/:id/cancel
+// --------------------------------------------------
+
+router.patch(
+    "/:id/cancel",
+    authorizeRoles("EMPLOYEE"),
+    async (req, res) => {
+        try {
+            const prisma = getPrisma(req);
+
+            const ticket = await prisma.ticket.findUnique({
+                where: { id: req.params.id }
+            });
+
+            if (!ticket) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Ticket not found."
+                });
+            }
+
+            if (ticket.createdById !== req.user.userId) {
+                return res.status(403).json({
+                    success: false,
+                    message: "You cannot cancel another employee's ticket."
+                });
+            }
+
+            const cancellableStatuses = [
+                "OPEN",
+                "IN_PROGRESS",
+                "REOPENED"
+            ];
+
+            if (!cancellableStatuses.includes(ticket.status)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "This ticket cannot be cancelled."
+                });
+            }
+
+            const updatedTicket = await prisma.$transaction(async (tx) => {
+                const updated = await tx.ticket.update({
+                    where: { id: ticket.id },
+                    data: {
+                        status: "CANCELLED",
+                        assignedToId: null,
+                        assignedAt: null
+                    }
+                });
+
+                await tx.auditLog.create({
+                    data: {
+                        userId: req.user.userId,
+                        action: "UPDATE_STATUS",
+                        entity: "TICKET",
+                        entityId: ticket.id,
+                        description: `Employee cancelled ticket ${ticket.ticketNumber}.`
+                    }
+                });
+
+                return updated;
+            });
+
+            return res.status(200).json({
+                success: true,
+                message: "Ticket cancelled successfully.",
+                ticket: updatedTicket
+            });
+
+        } catch (error) {
+            console.error("Cancel ticket error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to cancel ticket."
             });
         }
     }

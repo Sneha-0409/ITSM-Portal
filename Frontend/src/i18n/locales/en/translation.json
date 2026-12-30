@@ -309,6 +309,7 @@
     },
     "admin": {
         "admin": "Admin",
+        "availableEngineers": "Available Engineers",
         "administrator": "Administrator",
         "allTickets": "All Tickets",
         "userManagementLabel": "User Management",
@@ -324,7 +325,7 @@
         "totalTickets": "Total Tickets",
         "allRegisteredTickets": "All registered tickets",
         "openTickets": "Open Tickets",
-        "awaitingResolution": "Awaiting resolution",
+        "awaitingResolution": "Awaiting assignment",
         "registeredEngineers": "Registered engineers",
         "slaBreaches": "SLA Breaches",
         "ticketsExceedingSLA": "Tickets exceeding SLA",

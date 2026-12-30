@@ -309,6 +309,7 @@
     },
     "admin": {
         "admin": "एडमिन",
+        "availableEngineers": "उपलब्ध इंजीनियर",
         "administrator": "प्रशासक",
         "allTickets": "सभी टिकट",
         "userManagementLabel": "उपयोगकर्ता प्रबंधन",
@@ -324,7 +325,7 @@
         "totalTickets": "कुल टिकट",
         "allRegisteredTickets": "सभी पंजीकृत टिकट",
         "openTickets": "खुले टिकट",
-        "awaitingResolution": "समाधान की प्रतीक्षा में",
+        "awaitingResolution": "असाइनमेंट की प्रतीक्षा में",
         "registeredEngineers": "पंजीकृत इंजीनियर",
         "slaBreaches": "SLA उल्लंघन",
         "ticketsExceedingSLA": "SLA समय सीमा पार करने वाले टिकट",

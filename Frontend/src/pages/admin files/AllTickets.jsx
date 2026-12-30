@@ -52,6 +52,12 @@ function AllTickets() {
         (ticket) => ticket.status === 'Closed'
     ).length;
 
+    const cancelledTickets = tickets.filter(
+        (ticket) =>
+            ticket.status === 'Cancelled' ||
+            ticket.status === 'CANCELLED'
+    ).length;
+
     const [searchTerm, setSearchTerm] = useState('');
 
     const [statusFilter, setStatusFilter] = useState(
@@ -115,6 +121,8 @@ function AllTickets() {
             'RESOLVED': 'common.awaitingConfirmation',
             'Reopened': 'admin.allTicketsPage.reopened',
             'Closed': 'common.closed',
+            'Cancelled': 'common.cancelled',
+            'CANCELLED': 'common.cancelled'
         };
 
         return t(statusKeys[status] || status, {
@@ -388,7 +396,7 @@ function AllTickets() {
                         }
                     }}
                 >
-                    <div className="all-tickets-stat-icon pending">
+                    <div className="all-tickets-stat-icon awaiting">
                         <Clock size={25} />
                     </div>
                     <div>
@@ -409,7 +417,7 @@ function AllTickets() {
                         }
                     }}
                 >
-                    <div className="all-tickets-stat-icon open">
+                    <div className="all-tickets-stat-icon reopened">
                         <RefreshCw size={25} />
                     </div>
                     <div>
@@ -430,12 +438,33 @@ function AllTickets() {
                         }
                     }}
                 >
-                    <div className="all-tickets-stat-icon resolved">
+                    <div className="all-tickets-stat-icon closed">
                         <CheckCircle size={25} />
                     </div>
                     <div>
                         <p>{t('common.closed')}</p>
                         <h2>{closedTickets}</h2>
+                    </div>
+                </div>
+
+                {/* Cancelled */}
+                <div
+                    className={`all-tickets-stat-card ${statusFilter === 'Cancelled' ? 'active' : ''}`}
+                    onClick={() => setStatusFilter('Cancelled')}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            setStatusFilter('Cancelled');
+                        }
+                    }}
+                >
+                    <div className="all-tickets-stat-icon cancelled">
+                        <AlertCircle size={25} />
+                    </div>
+                    <div>
+                        <p>Cancelled</p>
+                        <h2>{cancelledTickets}</h2>
                     </div>
                 </div>
 

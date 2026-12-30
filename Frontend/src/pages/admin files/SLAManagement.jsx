@@ -51,17 +51,15 @@ function SLAManagement() {
 
     // Get SLA deadline
     const getSlaDeadline = (ticket) => {
-        if (!ticket.createdAt || !slaDurations[ticket.priority]) {
-            return null;
+        if (ticket.dueAt) {
+            const deadline = new Date(ticket.dueAt);
+
+            return Number.isNaN(deadline.getTime())
+                ? null
+                : deadline;
         }
 
-        const deadline = new Date(ticket.createdAt);
-
-        deadline.setHours(
-            deadline.getHours() + slaDurations[ticket.priority]
-        );
-
-        return deadline;
+        return null;
     };
 
     // Calculate SLA status
@@ -83,7 +81,7 @@ function SLAManagement() {
             ticket.status === 'Awaiting Confirmation' ||
             ticket.status === 'Closed'
         ) {
-            const completionTime = ticket.resolvedAt || ticket.closedAt;
+            const completionTime = ticket.resolvedAt;
 
             if (!completionTime) {
                 return 'Not Calculated';
@@ -118,10 +116,7 @@ function SLAManagement() {
             ticket.status === 'Awaiting Confirmation' ||
             ticket.status === 'Closed'
         ) {
-            const completionTime =
-                ticket.status === 'Closed'
-                    ? ticket.closedAt || ticket.resolvedAt
-                    : ticket.resolvedAt;
+            const completionTime = ticket.resolvedAt;
 
             if (!completionTime || !ticket.createdAt) {
                 return '-';
@@ -310,7 +305,7 @@ function SLAManagement() {
                                 return (
                                     <tr key={ticket.id}>
 
-                                        <td>{ticket.id}</td>
+                                        <td>{ticket.ticketNumber || ticket.id}</td>
 
                                         <td>
                                             <span

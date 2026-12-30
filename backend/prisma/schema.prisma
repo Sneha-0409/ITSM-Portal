@@ -48,6 +48,7 @@ enum TicketStatus {
   RESOLVED
   CLOSED
   REOPENED
+  CANCELLED
 }
 
 enum AssignmentStatus {
@@ -73,18 +74,20 @@ enum NotificationType {
 // -------------------- USER --------------------
 
 model User {
-  id          String    @id @default(uuid())
-  employeeId  String    @unique
-  name        String
-  email       String    @unique
-  password    String
-  designation String?
-  department  String?
-  role        UserRole  @default(EMPLOYEE)
-  isActive    Boolean   @default(true)
-  lastLogin   DateTime?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id                  String    @id @default(uuid())
+  employeeId          String    @unique
+  name                String
+  email               String    @unique
+  password            String
+  designation         String?
+  department          String?
+  role                UserRole  @default(EMPLOYEE)
+  isActive            Boolean   @default(true)
+  lastLogin           DateTime?
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
 
   engineerProfile EngineerProfile?
 
@@ -245,4 +248,25 @@ model AuditLog {
   @@index([userId])
   @@index([entity, entityId])
   @@index([createdAt])
+}
+
+// -------------------- PORTAL SETTINGS --------------------
+
+model PortalSettings {
+  id                       Int      @id @default(1)
+  portalName               String   @default("NCL ITSM Portal")
+  organizationName         String   @default("Northern Coalfields Limited")
+  supportEmail             String   @default("itsupport@ncl.co.in")
+  supportPhone             String   @default("0120-1234567")
+
+  emailNotifications       Boolean  @default(true)
+  inAppNotifications       Boolean  @default(true)
+  newTicketNotifications   Boolean  @default(true)
+  ticketStatusNotifications Boolean @default(true)
+  slaBreachNotifications   Boolean  @default(true)
+
+  sessionTimeout           Int      @default(30)
+  maxLoginAttempts         Int      @default(5)
+
+  updatedAt                DateTime @updatedAt
 }

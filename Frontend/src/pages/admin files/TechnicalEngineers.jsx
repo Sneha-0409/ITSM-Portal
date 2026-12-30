@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import axios from 'axios';
 
 import {
     Users,
@@ -147,26 +148,61 @@ function TechnicalEngineers() {
     };
 
     // Change engineer availability
-    const handleAvailabilityChange = () => {
-        const newAvailability =
-            selectedEngineer.availability === 'Available'
-                ? 'On Leave'
-                : 'Available';
 
-        const updatedEngineer = {
-            ...selectedEngineer,
-            availability: newAvailability
-        };
+    const handleAvailabilityChange = async () => {
+        try {
+            const newAvailability =
+                selectedEngineer.availability === 'Available'
+                    ? 'On Leave'
+                    : 'Available';
 
-        setEngineers((prevEngineers) =>
-            prevEngineers.map((engineer) =>
-                engineer.id === selectedEngineer.id
-                    ? updatedEngineer
-                    : engineer
-            )
-        );
+            const token = localStorage.getItem('authToken');
 
-        setSelectedEngineer(updatedEngineer);
+            if (!token) {
+                alert('Authentication token not found. Please log in again.');
+                return;
+            }
+
+            const response = await axios.patch(
+                `http://localhost:3000/api/users/engineers/${selectedEngineer.id}/availability`,
+                {
+                    availability: newAvailability
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            if (response.data.success) {
+                const updatedEngineer = {
+                    ...selectedEngineer,
+                    availability: response.data.availability
+                };
+
+                setEngineers((prevEngineers) =>
+                    prevEngineers.map((engineer) =>
+                        engineer.id === selectedEngineer.id
+                            ? updatedEngineer
+                            : engineer
+                    )
+                );
+
+                setSelectedEngineer(updatedEngineer);
+            }
+
+        } catch (error) {
+            console.error(
+                'Availability update failed:',
+                error.response?.data?.message || error.message
+            );
+
+            alert(
+                error.response?.data?.message ||
+                'Unable to update engineer availability.'
+            );
+        }
     };
 
     // Filter engineers

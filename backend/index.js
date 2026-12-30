@@ -11,6 +11,7 @@ import slaRoutes from "./routes/slaRoutes.js";
 import { startSlaBreachMonitor } from "./jobs/slaBreachMonitor.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import auditRoutes from "./routes/auditRoutes.js";
+import settingsRoutes from "./routes/settingsRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -31,6 +32,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/sla", slaRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/audit-logs", auditRoutes);
+app.use("/api/settings", settingsRoutes);
 
 app.locals.prisma = prisma;
 

@@ -1,6 +1,7 @@
 
 import { Outlet, NavLink } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 
 import nclLogo from '../assets/nclLogo.png';
@@ -30,6 +31,43 @@ function AdminLayout() {
     });
 
     const language = i18n.resolvedLanguage || i18n.language;
+
+    const [supportContact, setSupportContact] = useState({
+        supportEmail: 'itsupport@ncl.co.in',
+        supportPhone: '0120-1234567'
+    });
+
+    useEffect(() => {
+        const fetchSupportContact = async () => {
+            try {
+                const token = localStorage.getItem('authToken');
+
+                const response = await axios.get(
+                    'http://localhost:3000/api/settings',
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                setSupportContact({
+                    supportEmail: response.data.settings.supportEmail,
+                    supportPhone: response.data.settings.supportPhone
+                });
+            } catch (error) {
+                console.error('Failed to fetch support contact:', error);
+            }
+        };
+
+        fetchSupportContact();
+
+        window.addEventListener('supportContactUpdated', fetchSupportContact);
+
+        return () => {
+            window.removeEventListener('supportContactUpdated', fetchSupportContact);
+        };
+    }, []);
 
     const decreaseFont = () => {
         const newSize = Math.max(0.7, fontScale - 0.15);
@@ -237,9 +275,9 @@ function AdminLayout() {
                 <div className="footer-support">
                     <Headset size={19} />
                     <span>{t('employee.itSupport')}: </span>
-                    <span>0120-1234567 </span>
+                    <span>{supportContact.supportPhone} </span>
                     <span className="footer-separator">| </span>
-                    <span>itsupport@ncl.co.in </span>
+                    <span>{supportContact.supportEmail} </span>
                 </div>
 
                 <div className="footer-copyright">

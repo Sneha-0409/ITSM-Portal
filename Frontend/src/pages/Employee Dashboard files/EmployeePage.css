@@ -876,3 +876,13 @@
  .reset-date-btn:hover {
      text-decoration: underline;
  }
+
+ .recent-tickets-table .status.reopened {
+     background-color: #E2F3E8;
+     color: #18743A;
+     border: 1px solid #B9DFC5;
+     padding: 8px 18px;
+     border-radius: 25px;
+     font-weight: 600;
+     display: inline-block;
+ }

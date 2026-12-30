@@ -58,7 +58,8 @@ function AdminDashboard() {
                     AWAITING_CONFIRMATION: 'Awaiting Confirmation',
                     RESOLVED: 'Awaiting Confirmation',
                     CLOSED: 'Closed',
-                    REOPENED: 'Reopened'
+                    REOPENED: 'Reopened',
+                    CANCELLED: 'Cancelled'
                 };
 
                 const formattedTickets = ticketResponse.data.tickets.map(ticket => ({
@@ -100,6 +101,47 @@ function AdminDashboard() {
         fetchAdminDashboardData();
     }, []);
 
+    // Calculate ticket SLA status using the backend deadline
+    const getTicketSlaStatus = (ticket) => {
+        if (!ticket.dueAt) {
+            return 'Not Calculated';
+        }
+
+        const deadline = new Date(ticket.dueAt);
+
+        if (Number.isNaN(deadline.getTime())) {
+            return 'Not Calculated';
+        }
+
+        if (ticket.status === 'Cancelled') {
+            return 'Stopped';
+        }
+
+        if (
+            ticket.status === 'Resolved' ||
+            ticket.status === 'Awaiting Confirmation' ||
+            ticket.status === 'Closed'
+        ) {
+            if (!ticket.resolvedAt) {
+                return 'Not Calculated';
+            }
+
+            const completionTime = new Date(ticket.resolvedAt);
+
+            if (Number.isNaN(completionTime.getTime())) {
+                return 'Not Calculated';
+            }
+
+            return completionTime <= deadline
+                ? 'Met'
+                : 'Breached';
+        }
+
+        return new Date() > deadline
+            ? 'Breached'
+            : 'Active';
+    };
+
     const totalTickets = tickets.length;
 
     const openTickets = tickets.filter(
@@ -120,18 +162,102 @@ function AdminDashboard() {
         (ticket) => ticket.status === 'Reopened'
     ).length;
 
-    const totalEngineers = engineers.length;
-
-    const slaBreaches = tickets.filter(
-        ticket => ticket.slaBreached === true
+    const closedTickets = tickets.filter(
+        (ticket) => ticket.status === 'Closed'
     ).length;
 
-    const slaTrackedTickets = tickets.filter(
-        ticket => ticket.dueAt
+    const now = new Date();
+
+    // Tickets solved during the current month
+    const ticketsSolvedThisMonth = tickets.filter((ticket) => {
+        if (ticket.status !== 'Closed' || !ticket.closedAt) {
+            return false;
+        }
+
+        const closedDate = new Date(ticket.closedAt);
+
+        return (
+            !Number.isNaN(closedDate.getTime()) &&
+            closedDate.getMonth() === now.getMonth() &&
+            closedDate.getFullYear() === now.getFullYear()
+        );
+    }).length;
+
+    // Total tickets created during the current month
+    const totalTicketsThisMonth = tickets.filter((ticket) => {
+        if (!ticket.createdAt) {
+            return false;
+        }
+
+        const createdDate = new Date(ticket.createdAt);
+
+        return (
+            !Number.isNaN(createdDate.getTime()) &&
+            createdDate.getMonth() === now.getMonth() &&
+            createdDate.getFullYear() === now.getFullYear()
+        );
+    }).length;
+
+    // Percentage of monthly tickets solved
+    const ticketsSolvedPercentage = totalTicketsThisMonth === 0
+        ? 0
+        : Math.min(
+            100,
+            Math.round(
+                (ticketsSolvedThisMonth / totalTicketsThisMonth) * 100
+            )
+        );
+
+    // Previous month's solved tickets
+    const previousMonthDate = new Date(
+        now.getFullYear(),
+        now.getMonth() - 1,
+        1
     );
 
+    const previousMonthTickets = tickets.filter((ticket) => {
+        if (ticket.status !== 'Closed' || !ticket.closedAt) {
+            return false;
+        }
+
+        const closedDate = new Date(ticket.closedAt);
+
+        return (
+            !Number.isNaN(closedDate.getTime()) &&
+            closedDate.getMonth() === previousMonthDate.getMonth() &&
+            closedDate.getFullYear() === previousMonthDate.getFullYear()
+        );
+    }).length;
+
+    const ticketComparison = previousMonthTickets > 0
+        ? ticketsSolvedThisMonth - previousMonthTickets
+        : null;
+
+    const cancelledTickets = tickets.filter(
+        (ticket) => ticket.status === 'Cancelled'
+    ).length;
+
+    const totalEngineers = engineers.filter((engineer) => {
+        const availability = (
+            engineer.engineerProfile?.availability || 'Available'
+        ).trim().toLowerCase();
+
+        return availability !== 'on leave';
+    }).length;
+
+
+    const slaTrackedTickets = tickets.filter(
+        ticket => getTicketSlaStatus(ticket) !== 'Not Calculated' &&
+            getTicketSlaStatus(ticket) !== 'Stopped'
+    );
+
+    const slaBreaches = slaTrackedTickets.filter(
+        ticket => getTicketSlaStatus(ticket) === 'Breached'
+    ).length;
+
     const withinSLATickets = slaTrackedTickets.filter(
-        ticket => !ticket.slaBreached
+        ticket => getTicketSlaStatus(ticket) === 'Met' ||
+            getTicketSlaStatus(ticket) === 'Active'
     ).length;
 
     const withinSLAPercentage = slaTrackedTickets.length === 0
@@ -139,6 +265,8 @@ function AdminDashboard() {
         : Math.round(
             (withinSLATickets / slaTrackedTickets.length) * 100
         );
+
+    const slaTrackedCount = slaTrackedTickets.length;
 
     const getPercentage = (count) => {
         return totalTickets === 0
@@ -161,7 +289,9 @@ function AdminDashboard() {
             Reopened: 'admin.allTicketsPage.reopened',
             REOPENED: 'admin.allTicketsPage.reopened',
             Closed: 'common.closed',
-            Pending: 'common.pending'
+            Pending: 'common.pending',
+            Cancelled: 'common.cancelled',
+            CANCELLED: 'common.cancelled'
         };
 
         return t(statusKeys[status] || status, {
@@ -233,17 +363,7 @@ function AdminDashboard() {
 
             <div className="admin-stats-grid">
 
-                <div
-                    className="admin-stat-card total-tickets"
-                    onClick={() => navigate('/admin/tickets')}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                            navigate('/admin/tickets');
-                        }
-                    }}
-                >
+                <div className="admin-stat-card total-tickets">
                     <div className="admin-stat-icon">
                         <Ticket size={34} />
                     </div>
@@ -255,23 +375,7 @@ function AdminDashboard() {
                     </div>
                 </div>
 
-                <div
-                    className="admin-stat-card open-tickets"
-                    onClick={() =>
-                        navigate('/admin/tickets', {
-                            state: { statusFilter: 'Open' }
-                        })
-                    }
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                            navigate('/admin/tickets', {
-                                state: { statusFilter: 'Open' }
-                            });
-                        }
-                    }}
-                >
+                <div className="admin-stat-card open-tickets">
                     <div className="admin-stat-icon">
                         <RefreshCw size={34} />
                     </div>
@@ -283,23 +387,7 @@ function AdminDashboard() {
                     </div>
                 </div>
 
-                <div
-                    className="admin-stat-card reopened-tickets"
-                    onClick={() =>
-                        navigate('/admin/tickets', {
-                            state: { statusFilter: 'Reopened' }
-                        })
-                    }
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                            navigate('/admin/tickets', {
-                                state: { statusFilter: 'Reopened' }
-                            });
-                        }
-                    }}
-                >
+                <div className="admin-stat-card reopened-tickets">
                     <div className="admin-stat-icon">
                         <RefreshCw size={34} />
                     </div>
@@ -311,17 +399,7 @@ function AdminDashboard() {
                     </div>
                 </div>
 
-                <div
-                    className="admin-stat-card technical-engineers"
-                    onClick={() => navigate('/admin/engineers')}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                            navigate('/admin/engineers');
-                        }
-                    }}
-                >
+                <div className="admin-stat-card technical-engineers">
                     <div className="admin-stat-icon">
                         <Users size={34} />
                     </div>
@@ -329,7 +407,7 @@ function AdminDashboard() {
                     <div className="admin-stat-content">
                         <h3>{t('admin.technicalEngineers')}</h3>
                         <h2>{totalEngineers}</h2>
-                        <p>{t('admin.registeredEngineers')}</p>
+                        <p>{t('admin.availableEngineers')}</p>
                     </div>
                 </div>
 
@@ -362,7 +440,7 @@ function AdminDashboard() {
 
                             <tbody>
                                 {tickets.map((ticket) => (
-                                    <tr key={ticket.id}>
+                                    <tr key={ticket.id} className="admin-recent-ticket-row">
                                         <td>{ticket.id}</td>
 
                                         <td>{ticket.subject}</td>
@@ -412,69 +490,106 @@ function AdminDashboard() {
                 <div className="admin-right-column">
 
                     <div className="admin-status-overview">
-
-                        <div className="admin-section-header">
+                        <div
+                            className="admin-section-header"
+                            style={{
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center'
+                            }}
+                        >
                             <h2>
                                 <Ticket size={21} />
-                                {t('admin.ticketStatusOverview')}
+                                Tickets Solved
                             </h2>
+
+                            <span style={{ color: '#64748b', fontSize: '15px' }}>
+                                {new Date().toLocaleDateString('en-US', {
+                                    month: 'short',
+                                    year: 'numeric'
+                                })}
+                            </span>
                         </div>
 
-                        <div className="admin-status-content">
+                        <div style={{ marginTop: '18px' }}>
+                            <div style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between'
+                            }}>
+                                <h2 style={{
+                                    fontSize: '48px',
+                                    margin: 0,
+                                    color: '#16a34a'
+                                }}>
+                                    {ticketsSolvedThisMonth}
+                                </h2>
 
-                            <div
-                                className="admin-donut-chart"
+                                {ticketComparison !== null && (
+                                    <span
+                                        style={{
+                                            background: ticketComparison >= 0 ? '#dcfce7' : '#fee2e2',
+                                            color: ticketComparison >= 0 ? '#15803d' : '#b91c1c',
+                                            padding: '8px 14px',
+                                            borderRadius: '10px',
+                                            fontSize: '14px',
+                                            fontWeight: '600',
+                                            whiteSpace: 'nowrap'
+                                        }}
+                                    >
+                                        {ticketComparison > 0
+                                            ? `↑ ${ticketComparison} vs Prev. Month`
+                                            : ticketComparison < 0
+                                                ? `↓ ${Math.abs(ticketComparison)} vs Prev. Month`
+                                                : 'No change vs Prev. Month'}
+                                    </span>
+                                )}
+
+                            </div>
+
+                            <div style={{
+                                height: '8px',
+                                background: '#e5e7eb',
+                                borderRadius: '10px',
+                                marginTop: '18px'
+                            }}>
+                                <div style={{
+                                    width: `${ticketsSolvedPercentage}%`,
+                                    height: '100%',
+                                    background: '#16a34a',
+                                    borderRadius: '10px'
+                                }} />
+                            </div>
+
+                            <p style={{
+                                marginTop: '8px',
+                                marginBottom: '0',
+                                fontSize: '13px',
+                                color: '#64748b',
+                                textAlign: 'right'
+                            }}>
+                                {ticketsSolvedPercentage}% of monthly tickets solved
+                            </p>
+
+                            <button
+                                onClick={() => navigate('/admin/tickets', {
+                                    state: { statusFilter: 'Closed' }
+                                })}
                                 style={{
-                                    background: totalTickets === 0
-                                        ? '#e2e8f0'
-                                        : `conic-gradient(
-                                            #16a34a 0% ${getPercentage(awaitingConfirmationTickets)}%,
-                                            #2680dc ${getPercentage(awaitingConfirmationTickets)}% ${Number(getPercentage(awaitingConfirmationTickets)) + Number(getPercentage(inProgressTickets))}%,
-                                            #eab308 ${Number(getPercentage(awaitingConfirmationTickets)) + Number(getPercentage(inProgressTickets))}% ${Number(getPercentage(awaitingConfirmationTickets)) + Number(getPercentage(inProgressTickets)) + Number(getPercentage(openTickets))}%,
-                                            #9215a5 ${Number(getPercentage(awaitingConfirmationTickets)) + Number(getPercentage(inProgressTickets)) + Number(getPercentage(openTickets))}% 100%
-                                        )`
+                                    width: '100%',
+                                    marginTop: '20px',
+                                    padding: '10px',
+                                    background: '#ffffff',
+                                    border: '1px solid #cbd5e1',
+                                    borderRadius: '9px',
+                                    color: '#1e293b',
+                                    fontSize: '15px',
+                                    cursor: 'pointer'
                                 }}
                             >
-                                <div className="admin-donut-hole">
-                                    <h2>{totalTickets}</h2>
-                                    <p>
-                                        {t('admin.total')}
-                                        <br />
-                                        {t('admin.tickets')}
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="admin-chart-legend">
-
-                                <div className="legend-item">
-                                    <span className="legend-color resolved-color"></span>
-                                    <span>{t('common.awaitingConfirmation')}</span>
-                                    <strong>
-                                        {awaitingConfirmationTickets} ({getPercentage(awaitingConfirmationTickets)}%)
-                                    </strong>
-                                </div>
-
-                                <div className="legend-item">
-                                    <span className="legend-color progress-color"></span>
-                                    <span>{t('common.inProgress')}</span>
-                                    <strong>
-                                        {inProgressTickets} ({getPercentage(inProgressTickets)}%)
-                                    </strong>
-                                </div>
-
-                                <div className="legend-item">
-                                    <span className="legend-color open-color"></span>
-                                    <span>{t('common.open')}</span>
-                                    <strong>
-                                        {openTickets} ({getPercentage(openTickets)}%)
-                                    </strong>
-                                </div>
-
-                            </div>
-
+                                View Closed Tickets
+                            </button>
                         </div>
-
                     </div>
 
                     <div className="admin-sla-overview">
@@ -493,6 +608,13 @@ function AdminDashboard() {
                                 <div>
                                     <h2>{withinSLAPercentage}%</h2>
                                     <p>{t('admin.withinSLA')}</p>
+                                    <p style={{
+                                        fontSize: '12px',
+                                        color: '#64748b',
+                                        marginTop: '4px'
+                                    }}>
+                                        {withinSLATickets} of {slaTrackedCount} tracked tickets
+                                    </p>
                                 </div>
                             </div>
 

@@ -55,7 +55,8 @@ function TicketDetails() {
                     AWAITING_CONFIRMATION: 'Awaiting Confirmation',
                     RESOLVED: 'Resolved',
                     CLOSED: 'Closed',
-                    REOPENED: 'Reopened'
+                    REOPENED: 'Reopened',
+                    CANCELLED: 'Cancelled'
                 };
 
                 setTicket({
@@ -188,24 +189,38 @@ function TicketDetails() {
         }
     };
 
-    const handleCancelTicket = () => {
-        const currentUser = JSON.parse(
-            localStorage.getItem('currentUser') || 'null'
-        );
+    const handleCancelTicket = async () => {
+        try {
+            const token = localStorage.getItem('authToken');
 
-        if (!currentUser || currentUser.role !== 'Employee') {
-            setCancelError('Unable to verify employee account.');
-            return;
-        }
+            await axios.patch(
+                `http://localhost:3000/api/tickets/${ticket.databaseId}/cancel`,
+                {},
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
 
-        const success = cancelTicket(ticket.id, currentUser.eid);
+            setTicket(prev => ({
+                ...prev,
+                status: 'Cancelled',
+                assignedTo: null,
+                engineer: null,
+                assignedAt: null
+            }));
 
-        if (success) {
             setShowCancelConfirmation(false);
             setCancelError('');
             setActionMessage('Your request has been cancelled successfully.');
-        } else {
-            setCancelError('Unable to cancel this ticket. Please try again.');
+
+        } catch (error) {
+            console.error('Unable to cancel ticket:', error);
+
+            setCancelError(
+                error.response?.data?.message || 'Unable to cancel this ticket.'
+            );
         }
     };
 
@@ -384,8 +399,18 @@ function TicketDetails() {
                 </div>
             </div>
 
+            {/*Comment  */}
+
+            {console.log("Complete ticket data:", ticket)}
+            {console.log("Ticket status:", ticket.status)}
+            {console.log("Ticket employeeEid:", ticket.employeeEid)}
+            {console.log(
+                "Logged-in EID:",
+                JSON.parse(localStorage.getItem('currentUser') || 'null')?.eid
+            )}
+
             {['Open', 'In Progress', 'Reopened'].includes(ticket.status) &&
-                ticket.employeeEid ===
+                ticket.createdBy?.employeeId ===
                 JSON.parse(localStorage.getItem('currentUser') || 'null')?.eid && (
                     <div className="employee-cancel-section">
                         <button

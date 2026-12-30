@@ -90,15 +90,6 @@
    Status Labels
 ================================ */
 
-.status-on-hold {
-    background: #f3e8ff;
-    color: #9215a5;
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-size: calc(12px * var(--font-scale, 1));
-    font-weight: 600;
-}
-
 .status-reopened {
     background: #fff7ed;
     color: #c2410c;
@@ -648,4 +639,26 @@
 .tickets-pagination button:disabled {
     opacity: 0.45;
     cursor: not-allowed;
+}
+
+.all-tickets-stat-icon.cancelled {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* Ticket summary colours matching the dashboard pie chart */
+
+.all-tickets-stat-icon.awaiting {
+    background: #f3e8ff;
+    color: #a855f7;
+}
+
+.all-tickets-stat-icon.reopened {
+    background: #dbfee7;
+    color: #16a34a;
+}
+
+.all-tickets-stat-icon.closed {
+    background: #e2e8f0;
+    color: #94a3b8;
 }

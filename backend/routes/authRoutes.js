@@ -19,6 +19,15 @@ router.post("/login", async (req, res) => {
 
         const prisma = req.app.locals.prisma;
 
+        const portalSettings = await prisma.portalSettings.findUnique({
+            where: { id: 1 }
+        });
+
+        const maxLoginAttempts = portalSettings?.maxLoginAttempts ?? 5;
+        const sessionTimeout = portalSettings?.sessionTimeout ?? 30;
+
+        console.log("Session Timeout from Database:", sessionTimeout);
+
         // Find user in PostgreSQL
         const user = await prisma.user.findFirst({
             where: {
@@ -33,6 +42,23 @@ router.post("/login", async (req, res) => {
             return res.status(401).json({
                 success: false,
                 message: "Invalid Employee ID or password",
+            });
+        }
+
+        if (user.lockedUntil && user.lockedUntil > new Date()) {
+            return res.status(423).json({
+                success: false,
+                message: "Your account is temporarily locked. Please try again later.",
+            });
+        }
+
+        if (user.lockedUntil && user.lockedUntil <= new Date()) {
+            await prisma.user.update({
+                where: { id: user.id },
+                data: {
+                    failedLoginAttempts: 0,
+                    lockedUntil: null,
+                },
             });
         }
 
@@ -51,11 +77,35 @@ router.post("/login", async (req, res) => {
         );
 
         if (!passwordMatch) {
-            return res.status(401).json({
+            const failedAttempts = user.failedLoginAttempts + 1;
+
+            const isLocked = failedAttempts >= maxLoginAttempts;
+
+            await prisma.user.update({
+                where: { id: user.id },
+                data: {
+                    failedLoginAttempts: failedAttempts,
+                    lockedUntil: isLocked
+                        ? new Date(Date.now() + 15 * 60 * 1000)
+                        : null,
+                },
+            });
+
+            return res.status(isLocked ? 423 : 401).json({
                 success: false,
-                message: "Invalid Employee ID or password",
+                message: isLocked
+                    ? "Too many failed login attempts. Your account is locked for 15 minutes."
+                    : "Invalid Employee ID or password",
             });
         }
+
+        await prisma.user.update({
+            where: { id: user.id },
+            data: {
+                failedLoginAttempts: 0,
+                lockedUntil: null,
+            },
+        });
 
         // Generate JWT
         const token = jwt.sign(
@@ -66,7 +116,7 @@ router.post("/login", async (req, res) => {
             },
             process.env.JWT_SECRET,
             {
-                expiresIn: process.env.JWT_EXPIRES_IN || "1d",
+                expiresIn: `${sessionTimeout}m`,
             }
         );
 

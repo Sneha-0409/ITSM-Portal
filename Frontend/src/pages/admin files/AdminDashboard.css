@@ -104,13 +104,6 @@
     border-left: 5px solid;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(16, 45, 80, 0.07);
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.admin-stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10);
 }
 
 .admin-stat-icon {
@@ -599,8 +592,8 @@
 
 .status-cancelled {
     display: inline-block;
-    background-color: #e9e7ec;
-    color: #4B5563;
+    background-color: #fee2e2 !important;
+    color: #dc2626 !important;
     padding: 5px 9px;
     border-radius: 5px;
     font-size: calc(12px * var(--font-scale, 1));
@@ -640,4 +633,13 @@
 
 .admin-stat-card.reopened-tickets .admin-stat-icon {
     color: #16a34a;
+}
+
+/* Recent Tickets row hover effect */
+.admin-tickets-table tbody .admin-recent-ticket-row {
+    transition: background-color 0.2s ease;
+}
+
+.admin-tickets-table tbody .admin-recent-ticket-row:hover {
+    background-color: #f1f7fc;
 }

@@ -77,7 +77,8 @@ function MyTickets() {
                         AWAITING_CONFIRMATION: 'Awaiting Confirmation',
                         RESOLVED: 'Awaiting Confirmation',
                         CLOSED: 'Closed',
-                        REOPENED: 'Reopened'
+                        REOPENED: 'Reopened',
+                        CANCELLED: 'Cancelled'
                     };
 
                     return {
@@ -212,7 +213,7 @@ function MyTickets() {
         );
     });
 
-    const ticketsPerPage = 3;
+    const ticketsPerPage = 5;
     const totalTickets = filteredTickets.length;
 
     const totalPages = Math.max(
