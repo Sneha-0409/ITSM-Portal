@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 
@@ -28,6 +28,45 @@ function TechnicalEngineers() {
     const [availabilityFilter, setAvailabilityFilter] = useState('All Availability');
     const [specializationFilter, setSpecializationFilter] = useState('All Specializations');
     const [selectedEngineer, setSelectedEngineer] = useState(null);
+    const [backendAssignmentHistory, setBackendAssignmentHistory] = useState([]);
+
+    useEffect(() => {
+        const fetchAssignmentHistory = async () => {
+            try {
+                const token = localStorage.getItem('authToken');
+
+                const response = await axios.get(
+                    'http://localhost:3000/api/tickets',
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const allAssignments = response.data.tickets.flatMap(
+                    (ticket) =>
+                        (ticket.assignments || []).map((assignment) => ({
+                            id: assignment.id,
+                            ticketId: ticket.id,
+                            engineer: assignment.engineer?.name || '',
+                            assignedAt: assignment.assignedAt,
+                            assignmentStatus: assignment.status,
+                            reassignedTo: ''
+                        }))
+                );
+
+                setBackendAssignmentHistory(allAssignments);
+            } catch (error) {
+                console.error(
+                    'Unable to fetch assignment history:',
+                    error.response?.data?.message || error.message
+                );
+            }
+        };
+
+        fetchAssignmentHistory();
+    }, []);
 
     // Get assigned ticket count
     const getAssignedTicketCount = (engineerName) => {
@@ -218,10 +257,28 @@ function TechnicalEngineers() {
 
         const matchesSpecialization =
             specializationFilter === 'All Specializations' ||
-            engineer.specialization === specializationFilter;
+            (
+                specializationFilter === 'Others'
+                    ? !['Hardware', 'Software'].includes(engineer.specialization)
+                    : engineer.specialization === specializationFilter
+            );
 
         return matchesSearch && matchesAvailability && matchesSpecialization;
     });
+
+    if (selectedEngineer) {
+        console.log(
+            "Engineer assignment records:",
+            assignmentHistory.filter(
+                (record) => record.engineer === selectedEngineer.name
+            )
+        );
+
+        console.log(
+            "Loaded ticket IDs:",
+            tickets.map((ticket) => ticket.id)
+        );
+    }
 
     return (
         <div className="admin-engineers-page">
@@ -390,7 +447,7 @@ function TechnicalEngineers() {
                                 filteredEngineers.map((engineer) => (
                                     <tr key={engineer.id}>
 
-                                        <td>{engineer.id}</td>
+                                        <td>ENG-{engineer.eid}</td>
 
                                         <td className="engineer-name-cell">
                                             {engineer.name}
@@ -481,7 +538,7 @@ function TechnicalEngineers() {
 
                             <div>
                                 <span>{t('admin.engineersPage.engineerId')}</span>
-                                <strong>{selectedEngineer.id}</strong>
+                                <strong>ENG-{selectedEngineer.eid}</strong>
                             </div>
 
                             <div>
@@ -550,7 +607,7 @@ function TechnicalEngineers() {
 
                                 <span>
                                     {
-                                        assignmentHistory.filter(
+                                        backendAssignmentHistory.filter(
                                             (record) =>
                                                 record.engineer === selectedEngineer.name
                                         ).length
@@ -579,7 +636,7 @@ function TechnicalEngineers() {
                                     </thead>
 
                                     <tbody>
-                                        {assignmentHistory
+                                        {backendAssignmentHistory
                                             .filter(
                                                 (record) =>
                                                     record.engineer === selectedEngineer.name
@@ -595,7 +652,7 @@ function TechnicalEngineers() {
                                                 return (
                                                     <tr key={record.id}>
 
-                                                        <td>{ticket.id}</td>
+                                                        <td>{ticket.ticketNumber}</td>
 
                                                         <td>{ticket.subject}</td>
 
@@ -635,7 +692,7 @@ function TechnicalEngineers() {
                                                 );
                                             })}
 
-                                        {assignmentHistory.filter(
+                                        {backendAssignmentHistory.filter(
                                             (record) =>
                                                 record.engineer === selectedEngineer.name
                                         ).length === 0 && (

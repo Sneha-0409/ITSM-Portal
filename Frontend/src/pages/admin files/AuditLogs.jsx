@@ -95,7 +95,7 @@ function AuditLogs() {
                             TICKET: 'Tickets',
                             SLA: 'SLA Management',
                             ANNOUNCEMENT: 'Announcements',
-                            KNOWLEDGE_ARTICLE: 'Knowledge Base'
+                            KNOWLEDGE_BASE: 'Knowledge Base'
                         };
 
                         return {

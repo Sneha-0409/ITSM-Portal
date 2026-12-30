@@ -1,6 +1,9 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import './AdminKnowledgeBase.css';
+
+const API_URL = 'http://localhost:3000/api';
 
 const initialArticles = [
     {
@@ -46,13 +49,14 @@ function AdminKnowledgeBase() {
     const { t, i18n } = useTranslation();
 
     const [searchTerm, setSearchTerm] = useState('');
-    const [articles, setArticles] = useState(initialArticles);
+    const [articles, setArticles] = useState([]);
     const [showAddForm, setShowAddForm] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
     const [editingArticleId, setEditingArticleId] = useState(null);
 
     const [newArticle, setNewArticle] = useState({
         title: '',
+        content: '',
         category: '',
         officer: '',
         status: 'Draft'
@@ -60,6 +64,43 @@ function AdminKnowledgeBase() {
 
     const [selectedCategory, setSelectedCategory] = useState('All');
     const [selectedArticle, setSelectedArticle] = useState(null);
+
+    useEffect(() => {
+        const fetchArticles = async () => {
+            try {
+                const token = localStorage.getItem('authToken');
+
+                const response = await axios.get(
+                    `${API_URL}/knowledge-base`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const formattedArticles = response.data.articles.map(article => ({
+                    id: article.id,
+                    title: article.title,
+                    category: article.category,
+                    officer: article.designatedOfficer || '',
+                    status: article.isPublished ? 'Published' : 'Draft',
+                    publishedAt: article.isPublished ? article.createdAt : null,
+                    updatedAt: article.updatedAt,
+                    content: article.content
+                }));
+
+                setArticles(formattedArticles);
+            } catch (error) {
+                console.error(
+                    'Unable to fetch Knowledge Base articles:',
+                    error.response?.data?.message || error.message
+                );
+            }
+        };
+
+        fetchArticles();
+    }, []);
 
     const isHindi = i18n.language?.startsWith('hi');
 
@@ -120,9 +161,10 @@ function AdminKnowledgeBase() {
         (article) => article.status === 'Published'
     ).length;
 
-    const handleSaveArticle = () => {
+    const handleSaveArticle = async () => {
         if (
             !newArticle.title.trim() ||
+            !newArticle.content.trim() ||
             !newArticle.category ||
             !newArticle.officer ||
             !newArticle.status
@@ -131,71 +173,90 @@ function AdminKnowledgeBase() {
             return;
         }
 
-        if (isEditing) {
-            setArticles((prevArticles) =>
-                prevArticles.map((article) => {
-                    if (article.id === editingArticleId) {
-                        return {
-                            ...article,
-                            title: newArticle.title.trim(),
-                            category: newArticle.category,
-                            officer: newArticle.officer,
-                            status: newArticle.status,
+        try {
+            const token = localStorage.getItem('authToken');
 
-                            publishedAt:
-                                article.status === 'Published'
-                                    ? article.publishedAt
-                                    : newArticle.status === 'Published'
-                                        ? new Date().toISOString()
-                                        : null,
-
-                            updatedAt: new Date().toISOString()
-                        };
-                    }
-
-                    return article;
-                })
-            );
-        } else {
-            const articleToAdd = {
-                id: Date.now(),
+            const articleData = {
                 title: newArticle.title.trim(),
+                content: newArticle.content.trim(),
                 category: newArticle.category,
-                officer: newArticle.officer,
-                status: newArticle.status,
-                publishedAt: newArticle.status === 'Published'
-                    ? new Date().toISOString()
-                    : null,
-                updatedAt: null
+                designatedOfficer: newArticle.officer,
+                isPublished: newArticle.status === 'Published'
             };
 
-            setArticles((prevArticles) => [
-                ...prevArticles,
-                articleToAdd
-            ]);
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            };
+
+            if (isEditing) {
+                await axios.patch(
+                    `${API_URL}/knowledge-base/${editingArticleId}`,
+                    articleData,
+                    config
+                );
+            } else {
+                await axios.post(
+                    `${API_URL}/knowledge-base`,
+                    articleData,
+                    config
+                );
+            }
+
+            const response = await axios.get(
+                `${API_URL}/knowledge-base`,
+                config
+            );
+
+            const formattedArticles = response.data.articles.map(article => ({
+                id: article.id,
+                title: article.title,
+                content: article.content,
+                category: article.category,
+                officer: article.designatedOfficer || '',
+                status: article.isPublished ? 'Published' : 'Draft',
+                publishedAt: article.isPublished ? article.createdAt : null,
+                updatedAt: article.updatedAt
+            }));
+
+            setArticles(formattedArticles);
+
+            setNewArticle({
+                title: '',
+                content: '',
+                category: '',
+                officer: '',
+                status: 'Draft'
+            });
+
+            setIsEditing(false);
+            setEditingArticleId(null);
+            setShowAddForm(false);
+
+            alert(
+                isEditing
+                    ? t('admin.knowledgeBasePage.articleUpdated')
+                    : t('admin.knowledgeBasePage.articleAdded')
+            );
+
+        } catch (error) {
+            console.error(
+                'Unable to save article:',
+                error.response?.data?.message || error.message
+            );
+
+            alert(
+                error.response?.data?.message ||
+                'Unable to save article. Please try again.'
+            );
         }
-
-        setNewArticle({
-            title: '',
-            category: '',
-            officer: '',
-            status: 'Draft'
-        });
-
-        setIsEditing(false);
-        setEditingArticleId(null);
-        setShowAddForm(false);
-
-        alert(
-            isEditing
-                ? t('admin.knowledgeBasePage.articleUpdated')
-                : t('admin.knowledgeBasePage.articleAdded')
-        );
     };
 
     const handleEditArticle = (article) => {
         setNewArticle({
             title: article.title,
+            content: article.content || '',
             category: article.category,
             officer: article.officer,
             status: article.status
@@ -206,7 +267,7 @@ function AdminKnowledgeBase() {
         setShowAddForm(true);
     };
 
-    const handleDeleteArticle = (articleId) => {
+    const handleDeleteArticle = async (articleId) => {
         const confirmDelete = window.confirm(
             t('admin.knowledgeBasePage.confirmDelete')
         );
@@ -215,11 +276,35 @@ function AdminKnowledgeBase() {
             return;
         }
 
-        setArticles((prevArticles) =>
-            prevArticles.filter((article) => article.id !== articleId)
-        );
+        try {
+            const token = localStorage.getItem('authToken');
 
-        alert(t('admin.knowledgeBasePage.articleDeleted'));
+            await axios.delete(
+                `${API_URL}/knowledge-base/${articleId}`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            setArticles((prevArticles) =>
+                prevArticles.filter((article) => article.id !== articleId)
+            );
+
+            alert(t('admin.knowledgeBasePage.articleDeleted'));
+
+        } catch (error) {
+            console.error(
+                'Unable to delete article:',
+                error.response?.data?.message || error.message
+            );
+
+            alert(
+                error.response?.data?.message ||
+                'Unable to delete article. Please try again.'
+            );
+        }
     };
 
     const resetArticleForm = () => {
@@ -229,6 +314,7 @@ function AdminKnowledgeBase() {
 
         setNewArticle({
             title: '',
+            content: '',
             category: '',
             officer: '',
             status: 'Draft'
@@ -279,6 +365,7 @@ function AdminKnowledgeBase() {
                             setEditingArticleId(null);
                             setNewArticle({
                                 title: '',
+                                content: '',
                                 category: '',
                                 officer: '',
                                 status: 'Draft'
@@ -338,6 +425,22 @@ function AdminKnowledgeBase() {
                                         title: e.target.value
                                     })
                                 }
+                            />
+                        </div>
+
+                        <div className="admin-kb-form-group">
+                            <label>Article Content</label>
+
+                            <textarea
+                                placeholder="Enter article content"
+                                value={newArticle.content}
+                                onChange={(e) =>
+                                    setNewArticle({
+                                        ...newArticle,
+                                        content: e.target.value
+                                    })
+                                }
+                                rows={5}
                             />
                         </div>
 
@@ -461,8 +564,8 @@ function AdminKnowledgeBase() {
                                     <td>
                                         <span
                                             className={`admin-kb-status ${article.status === 'Published'
-                                                    ? 'published'
-                                                    : 'draft'
+                                                ? 'published'
+                                                : 'draft'
                                                 }`}
                                             onClick={() => {
                                                 if (article.status === 'Published') {

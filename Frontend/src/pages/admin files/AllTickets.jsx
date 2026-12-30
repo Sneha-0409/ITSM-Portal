@@ -164,10 +164,17 @@ function AllTickets() {
             statusFilter === 'All Status' ||
             ticket.status === statusFilter ||
             (
+                statusFilter === 'Cancelled' &&
+                ticket.status === 'CANCELLED'
+            ) ||
+            (
                 statusFilter === 'Awaiting Confirmation' &&
-                ticket.status === 'Resolved'
+                (
+                    ticket.status === 'Resolved' ||
+                    ticket.status === 'RESOLVED' ||
+                    ticket.status === 'AWAITING_CONFIRMATION'
+                )
             );
-
         const matchesPriority =
             priorityFilter === 'All Priorities' ||
             ticket.priority === priorityFilter;

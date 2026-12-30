@@ -237,6 +237,11 @@ function AdminDashboard() {
         (ticket) => ticket.status === 'Cancelled'
     ).length;
 
+    console.log(
+        "Cancelled tickets:",
+        tickets.filter(ticket => ticket.status === 'Cancelled')
+    );
+
     const totalEngineers = engineers.filter((engineer) => {
         const availability = (
             engineer.engineerProfile?.availability || 'Available'

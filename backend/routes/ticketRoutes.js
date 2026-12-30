@@ -235,6 +235,27 @@ router.get("/", async (req, res) => {
                     },
                 },
                 slaPolicy: true,
+
+                assignments: {
+                    include: {
+                        engineer: {
+                            select: {
+                                id: true,
+                                name: true,
+                                employeeId: true
+                            }
+                        },
+                        assignedBy: {
+                            select: {
+                                name: true
+                            }
+                        }
+                    },
+                    orderBy: {
+                        assignedAt: "desc"
+                    }
+                }
+
             },
             orderBy: {
                 createdAt: "desc",
