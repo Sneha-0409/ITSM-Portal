@@ -167,3 +167,122 @@
         white-space: nowrap;
     }
 }
+
+/* Engineer notification dropdown */
+
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-icon {
+    position: relative;
+    cursor: pointer;
+}
+
+.notification-dot {
+    position: absolute;
+    top: -7px;
+    right: -8px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e53935;
+    color: white;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.notification-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 360px;
+    max-height: 450px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    overflow: hidden;
+    color: #263445;
+}
+
+.notification-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-dropdown-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.notification-dropdown-header button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.mark-all-read {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 10px 15px;
+    padding: 7px 0;
+    border: none;
+    background: transparent;
+    color: #1769aa;
+    cursor: pointer;
+}
+
+.notification-list {
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 13px 15px;
+    border-top: 1px solid #eee;
+}
+
+.notification-item.unread {
+    background: #f0f6fc;
+}
+
+.notification-item-content strong {
+    font-size: 13px;
+}
+
+.notification-item-content p {
+    margin: 6px 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.notification-item-content small {
+    color: #777;
+    font-size: 10px;
+}
+
+.mark-read-btn {
+    margin-top: 8px;
+    border: none;
+    background: transparent;
+    color: #1769aa;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.no-notifications {
+    padding: 20px;
+    text-align: center;
+    color: #777;
+}

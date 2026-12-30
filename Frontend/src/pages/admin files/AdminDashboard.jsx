@@ -1,8 +1,6 @@
 
 import './AdminDashboard.css';
 
-import { useAdminData } from '../../context/AdminDataContext.jsx';
-
 import {
     Ticket,
     Clock,
@@ -14,8 +12,9 @@ import {
 } from 'lucide-react';
 
 import { useNavigate } from 'react-router-dom';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import axios from 'axios';
 
 function AdminDashboard() {
     const navigate = useNavigate();
@@ -25,20 +24,121 @@ function AdminDashboard() {
     const [selectedDate, setSelectedDate] = useState(new Date());
     const dateInputRef = useRef(null);
 
-    const { tickets, engineers } = useAdminData();
+    const [tickets, setTickets] = useState([]);
+    const [engineers, setEngineers] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [fetchError, setFetchError] = useState('');
+
+    useEffect(() => {
+        const fetchAdminDashboardData = async () => {
+            try {
+                const token = localStorage.getItem('authToken');
+
+                const config = {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                };
+
+                const [ticketResponse, engineerResponse] = await Promise.all([
+                    axios.get(
+                        'http://localhost:3000/api/tickets',
+                        config
+                    ),
+                    axios.get(
+                        'http://localhost:3000/api/users/engineers',
+                        config
+                    )
+                ]);
+
+                const statusMap = {
+                    OPEN: 'Open',
+                    ASSIGNED: 'Open',
+                    IN_PROGRESS: 'In Progress',
+                    AWAITING_CONFIRMATION: 'Awaiting Confirmation',
+                    RESOLVED: 'Awaiting Confirmation',
+                    CLOSED: 'Closed',
+                    REOPENED: 'Reopened'
+                };
+
+                const formattedTickets = ticketResponse.data.tickets.map(ticket => ({
+                    ...ticket,
+                    id: ticket.ticketNumber,
+                    databaseId: ticket.id,
+                    wasReopened: ticket.status === 'REOPENED',
+
+                    priority: ticket.priority.charAt(0) +
+                        ticket.priority.slice(1).toLowerCase(),
+
+                    status: statusMap[ticket.status] || ticket.status,
+
+                    engineer: ticket.assignedTo?.name || null,
+
+                    createdOn: new Date(ticket.createdAt).toLocaleDateString('en-IN'),
+
+                    assignedOn: ticket.assignedAt
+                        ? new Date(ticket.assignedAt).toLocaleDateString('en-IN')
+                        : null,
+
+                    lastUpdated: new Date(ticket.updatedAt).toLocaleDateString('en-IN')
+                }));
+
+                setTickets(formattedTickets);
+                setEngineers(engineerResponse.data.engineers || []);
+
+            } catch (error) {
+                console.error('Unable to load Admin Dashboard:', error);
+                setFetchError(
+                    error.response?.data?.message ||
+                    'Unable to load dashboard data. Please refresh.'
+                );
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchAdminDashboardData();
+    }, []);
+
     const totalTickets = tickets.length;
 
     const openTickets = tickets.filter(
-        (ticket) => ticket.status === 'Open'
+        ticket => ticket.status === 'Open'
     ).length;
 
     const inProgressTickets = tickets.filter(
-        (ticket) => ticket.status === 'In Progress'
+        ticket => ticket.status === 'In Progress'
     ).length;
 
-    const resolvedTickets = tickets.filter(
-        (ticket) => ticket.status === 'Resolved'
+    const awaitingConfirmationTickets = tickets.filter(
+        (ticket) =>
+            ticket.status === 'Awaiting Confirmation' ||
+            ticket.status === 'Resolved'
     ).length;
+
+    const reopenedTickets = tickets.filter(
+        (ticket) => ticket.status === 'Reopened'
+    ).length;
+
+    const totalEngineers = engineers.length;
+
+    const slaBreaches = tickets.filter(
+        ticket => ticket.slaBreached === true
+    ).length;
+
+    const slaTrackedTickets = tickets.filter(
+        ticket => ticket.dueAt
+    );
+
+    const withinSLATickets = slaTrackedTickets.filter(
+        ticket => !ticket.slaBreached
+    ).length;
+
+    const withinSLAPercentage = slaTrackedTickets.length === 0
+        ? 0
+        : Math.round(
+            (withinSLATickets / slaTrackedTickets.length) * 100
+        );
 
     const getPercentage = (count) => {
         return totalTickets === 0
@@ -46,15 +146,20 @@ function AdminDashboard() {
             : ((count / totalTickets) * 100).toFixed(1);
     };
 
-    const totalEngineers = engineers.length;
+    // const totalEngineers = engineers.length;
 
-    const slaBreaches = 0; // Placeholder until SLA logic is implemented
+    // const slaBreaches = 0; // Placeholder until SLA logic is implemented
 
     const getStatusLabel = (status) => {
         const statusKeys = {
             Open: 'common.open',
             'In Progress': 'common.inProgress',
-            Resolved: 'common.resolved',
+            'Awaiting Confirmation': 'common.awaitingConfirmation',
+            AWAITING_CONFIRMATION: 'common.awaitingConfirmation',
+            Resolved: 'common.awaitingConfirmation',
+            RESOLVED: 'common.awaitingConfirmation',
+            Reopened: 'admin.allTicketsPage.reopened',
+            REOPENED: 'admin.allTicketsPage.reopened',
             Closed: 'common.closed',
             Pending: 'common.pending'
         };
@@ -75,6 +180,22 @@ function AdminDashboard() {
             defaultValue: priority
         });
     };
+
+    if (loading) {
+        return (
+            <div className="admin-dashboard-page">
+                Loading Admin Dashboard...
+            </div>
+        );
+    }
+
+    if (fetchError) {
+        return (
+            <div className="admin-dashboard-page">
+                <p>{fetchError}</p>
+            </div>
+        );
+    }
 
     return (
         <div className="admin-dashboard-page">
@@ -163,6 +284,34 @@ function AdminDashboard() {
                 </div>
 
                 <div
+                    className="admin-stat-card reopened-tickets"
+                    onClick={() =>
+                        navigate('/admin/tickets', {
+                            state: { statusFilter: 'Reopened' }
+                        })
+                    }
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            navigate('/admin/tickets', {
+                                state: { statusFilter: 'Reopened' }
+                            });
+                        }
+                    }}
+                >
+                    <div className="admin-stat-icon">
+                        <RefreshCw size={34} />
+                    </div>
+
+                    <div className="admin-stat-content">
+                        <h3>{t('admin.allTicketsPage.reopened')}</h3>
+                        <h2>{reopenedTickets}</h2>
+                        <p>Tickets reopened by employees</p>
+                    </div>
+                </div>
+
+                <div
                     className="admin-stat-card technical-engineers"
                     onClick={() => navigate('/admin/engineers')}
                     role="button"
@@ -181,28 +330,6 @@ function AdminDashboard() {
                         <h3>{t('admin.technicalEngineers')}</h3>
                         <h2>{totalEngineers}</h2>
                         <p>{t('admin.registeredEngineers')}</p>
-                    </div>
-                </div>
-
-                <div
-                    className="admin-stat-card sla-breaches"
-                    onClick={() => navigate('/admin/sla')}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                            navigate('/admin/sla');
-                        }
-                    }}
-                >
-                    <div className="admin-stat-icon">
-                        <AlertTriangle size={34} />
-                    </div>
-
-                    <div className="admin-stat-content">
-                        <h3>{t('admin.slaBreaches')}</h3>
-                        <h2>{slaBreaches}</h2>
-                        <p>{t('admin.ticketsExceedingSLA')}</p>
                     </div>
                 </div>
 
@@ -253,15 +380,17 @@ function AdminDashboard() {
                                                 className={
                                                     ticket.status === 'Open'
                                                         ? 'status-open'
-                                                        : ticket.status === 'Awaiting Confirmation'
-                                                            ? 'status-awaiting'
-                                                            : ticket.status === 'In Progress'
-                                                                ? 'status-progress'
-                                                                : ticket.status === 'Closed'
-                                                                    ? 'status-closed'
-                                                                    : ticket.status === 'Cancelled'
-                                                                        ? 'status-cancelled'
-                                                                        : ''
+                                                        : ticket.status === 'Reopened'
+                                                            ? 'status-reopened'
+                                                            : ticket.status === 'Awaiting Confirmation'
+                                                                ? 'status-awaiting-confirmation'
+                                                                : ticket.status === 'In Progress'
+                                                                    ? 'status-progress'
+                                                                    : ticket.status === 'Closed'
+                                                                        ? 'status-closed'
+                                                                        : ticket.status === 'Cancelled'
+                                                                            ? 'status-cancelled'
+                                                                            : ''
                                                 }
                                             >
                                                 {getStatusLabel(ticket.status)}
@@ -299,10 +428,10 @@ function AdminDashboard() {
                                     background: totalTickets === 0
                                         ? '#e2e8f0'
                                         : `conic-gradient(
-                                            #16a34a 0% ${getPercentage(resolvedTickets)}%,
-                                            #2680dc ${getPercentage(resolvedTickets)}% ${Number(getPercentage(resolvedTickets)) + Number(getPercentage(inProgressTickets))}%,
-                                            #eab308 ${Number(getPercentage(resolvedTickets)) + Number(getPercentage(inProgressTickets))}% ${Number(getPercentage(resolvedTickets)) + Number(getPercentage(inProgressTickets)) + Number(getPercentage(openTickets))}%,
-                                            #9215a5 ${Number(getPercentage(resolvedTickets)) + Number(getPercentage(inProgressTickets)) + Number(getPercentage(openTickets))}% 100%
+                                            #16a34a 0% ${getPercentage(awaitingConfirmationTickets)}%,
+                                            #2680dc ${getPercentage(awaitingConfirmationTickets)}% ${Number(getPercentage(awaitingConfirmationTickets)) + Number(getPercentage(inProgressTickets))}%,
+                                            #eab308 ${Number(getPercentage(awaitingConfirmationTickets)) + Number(getPercentage(inProgressTickets))}% ${Number(getPercentage(awaitingConfirmationTickets)) + Number(getPercentage(inProgressTickets)) + Number(getPercentage(openTickets))}%,
+                                            #9215a5 ${Number(getPercentage(awaitingConfirmationTickets)) + Number(getPercentage(inProgressTickets)) + Number(getPercentage(openTickets))}% 100%
                                         )`
                                 }}
                             >
@@ -320,9 +449,9 @@ function AdminDashboard() {
 
                                 <div className="legend-item">
                                     <span className="legend-color resolved-color"></span>
-                                    <span>{t('common.resolved')}</span>
+                                    <span>{t('common.awaitingConfirmation')}</span>
                                     <strong>
-                                        {resolvedTickets} ({getPercentage(resolvedTickets)}%)
+                                        {awaitingConfirmationTickets} ({getPercentage(awaitingConfirmationTickets)}%)
                                     </strong>
                                 </div>
 
@@ -362,7 +491,7 @@ function AdminDashboard() {
                                 </div>
 
                                 <div>
-                                    <h2>100%</h2>
+                                    <h2>{withinSLAPercentage}%</h2>
                                     <p>{t('admin.withinSLA')}</p>
                                 </div>
                             </div>
@@ -373,7 +502,7 @@ function AdminDashboard() {
                                 </div>
 
                                 <div>
-                                    <h2>0</h2>
+                                    <h2>{slaBreaches}</h2>
                                     <p>{t('admin.breaches')}</p>
                                 </div>
                             </div>

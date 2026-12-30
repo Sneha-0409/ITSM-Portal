@@ -11,23 +11,25 @@ import {
 import { useAdminData } from '../../context/AdminDataContext';
 import './EngineerDashboard.css';
 
-const CURRENT_ENGINEER_NAME = 'Amit Verma';
-
 function EngineerDashboard() {
     const navigate = useNavigate();
     const { t, i18n } = useTranslation();
 
     const { tickets, engineers } = useAdminData();
 
+    const currentUser = JSON.parse(
+        localStorage.getItem('currentUser') || 'null'
+    );
+
     const engineer = engineers.find(
-        (item) => item.name === CURRENT_ENGINEER_NAME
+        (item) => item.eid === currentUser?.eid
     );
 
     const myTickets = useMemo(
         () => tickets.filter(
-            (ticket) => ticket.engineer === CURRENT_ENGINEER_NAME
+            (ticket) => ticket.engineerId === engineer?.id
         ),
-        [tickets]
+        [tickets, engineer?.id]
     );
 
     const activeTickets = myTickets.filter(
@@ -117,7 +119,7 @@ function EngineerDashboard() {
 
                     <h1>
                         {t('engineer.dashboard.welcome', {
-                            name: CURRENT_ENGINEER_NAME
+                            name: currentUser?.name || engineer?.name || ''
                         })}
                     </h1>
 
@@ -207,7 +209,7 @@ function EngineerDashboard() {
                                             className="engineer-clickable-row"
                                         >
                                             <td className="engineer-ticket-id">
-                                                {ticket.id}
+                                                {ticket.ticketNumber || ticket.id}
                                             </td>
 
                                             <td>{ticket.subject}</td>
@@ -397,7 +399,7 @@ function EngineerDashboard() {
                 <p className="engineer-dashboard-footnote">
                     {t('engineer.dashboard.signedInAs', {
                         name: engineer.name,
-                        id: engineer.id
+                        id: engineer.eid
                     })}
                 </p>
             )}

@@ -608,13 +608,36 @@
     white-space: nowrap;
 }
 
-.status-awaiting {
+.status-awaiting-confirmation {
+    display: inline-block !important;
+    background-color: #EDE9FE !important;
+    color: #6D28D9 !important;
+    padding: 6px 10px !important;
+    border-radius: 5px !important;
+    font-size: calc(12px * var(--font-scale, 1)) !important;
+    font-weight: 600;
+    white-space: nowrap;
+    line-height: 1.4;
+    box-sizing: border-box;
+}
+
+.status-reopened {
     display: inline-block;
-    background-color: #DCFCE7;
-    color: #15803D;
-    padding: 5px 9px;
+    background-color: #DCFCE7 !important;
+    color: #15803D !important;
+    padding: 5px 10px;
     border-radius: 5px;
     font-size: calc(12px * var(--font-scale, 1));
     font-weight: 600;
     white-space: nowrap;
+    line-height: 1.4;
+    box-sizing: border-box;
+}
+
+.admin-stat-card.reopened-tickets {
+    border-left: 5px solid #16a34a;
+}
+
+.admin-stat-card.reopened-tickets .admin-stat-icon {
+    color: #16a34a;
 }

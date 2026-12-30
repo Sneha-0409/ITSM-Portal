@@ -8,6 +8,7 @@ import {
     Headset, Plus
 } from 'lucide-react';
 import SharedProfileMenu from '../components/SharedProfileMenu';
+import NotificationBell from '../components/NotificationBell';
 
 function EmployeeLayout() {
 
@@ -155,10 +156,7 @@ function EmployeeLayout() {
                 </p>
 
                 <div className="portal-actions">
-                    <button className="notification-icon">
-                        <span className="notification-dot"></span>
-                        <span>🔔</span>
-                    </button>
+                    <NotificationBell label={t('common.notifications')} />
 
                     <button
                         type="button"

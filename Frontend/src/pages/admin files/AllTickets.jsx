@@ -39,7 +39,9 @@ function AllTickets() {
     ).length;
 
     const awaitingConfirmationTickets = tickets.filter(
-        (ticket) => ticket.status === 'Awaiting Confirmation'
+        (ticket) =>
+            ticket.status === 'Awaiting Confirmation' ||
+            ticket.status === 'Resolved'
     ).length;
 
     const reopenedTickets = tickets.filter(
@@ -108,6 +110,9 @@ function AllTickets() {
             'Open': 'common.open',
             'In Progress': 'common.inProgress',
             'Awaiting Confirmation': 'common.awaitingConfirmation',
+            'AWAITING_CONFIRMATION': 'common.awaitingConfirmation',
+            'Resolved': 'common.awaitingConfirmation',
+            'RESOLVED': 'common.awaitingConfirmation',
             'Reopened': 'admin.allTicketsPage.reopened',
             'Closed': 'common.closed',
         };
@@ -149,7 +154,11 @@ function AllTickets() {
 
         const matchesStatus =
             statusFilter === 'All Status' ||
-            ticket.status === statusFilter;
+            ticket.status === statusFilter ||
+            (
+                statusFilter === 'Awaiting Confirmation' &&
+                ticket.status === 'Resolved'
+            );
 
         const matchesPriority =
             priorityFilter === 'All Priorities' ||
@@ -187,22 +196,22 @@ function AllTickets() {
         setCurrentPage(1);
     }, [searchTerm, statusFilter, priorityFilter, categoryFilter]);
 
-    const handleReassign = () => {
+    const handleReassign = async () => {
         if (!selectedTicket) return;
+
         if (selectedTicket.status === 'Cancelled') return;
 
-        const previousEngineer = selectedTicket.engineer || '';
-        const newEngineer = selectedEngineer;
-
-        if (previousEngineer === newEngineer) return;
-
-        let success;
-
-        if (newEngineer) {
-            success = assignTicket(selectedTicket.id, newEngineer);
-        } else {
-            success = unassignTicket(selectedTicket.id);
+        if (!selectedEngineer) {
+            alert(t('admin.allTicketsPage.assignmentError'));
+            return;
         }
+
+        if (selectedEngineer === selectedTicket.engineerId) return;
+
+        const success = await assignTicket(
+            selectedTicket.id,
+            selectedEngineer
+        );
 
         if (!success) {
             alert(t('admin.allTicketsPage.assignmentError'));
@@ -210,12 +219,9 @@ function AllTickets() {
         }
 
         setSelectedTicket(null);
+        setSelectedEngineer('');
 
-        if (newEngineer) {
-            alert(t('admin.allTicketsPage.assignmentSuccess'));
-        } else {
-            alert(t('admin.allTicketsPage.unassignmentSuccess'));
-        }
+        alert(t('admin.allTicketsPage.assignmentSuccess'));
     };
 
     const handleAddInternalRemark = () => {
@@ -504,7 +510,7 @@ function AllTickets() {
                         <tbody>
                             {currentTickets.map((ticket) => (
                                 <tr key={ticket.id}>
-                                    <td>{ticket.id}</td>
+                                    <td>{ticket.ticketNumber || ticket.id}</td>
                                     <td>{ticket.subject}</td>
                                     <td>{getCategoryLabel(ticket.category)}</td>
 
@@ -532,7 +538,7 @@ function AllTickets() {
                                             className="ticket-view-btn"
                                             onClick={() => {
                                                 setSelectedTicket(ticket);
-                                                setSelectedEngineer(ticket.engineer || '');
+                                                setSelectedEngineer(ticket.engineerId || '');
                                                 setInternalRemark('');
                                                 setRemarkError('');
                                             }}
@@ -608,7 +614,7 @@ function AllTickets() {
 
                         <p>
                             <strong>{t('admin.allTicketsPage.ticketId')}:</strong>{' '}
-                            {selectedTicket.id}
+                            {selectedTicket.ticketNumber || selectedTicket.id}
                         </p>
 
                         <p>
@@ -666,10 +672,10 @@ function AllTickets() {
                                             .filter(
                                                 (engineer) =>
                                                     engineer.availability === 'Available' ||
-                                                    engineer.name === selectedTicket.engineer
+                                                    engineer.id === selectedTicket.engineerId
                                             )
                                             .map((engineer) => (
-                                                <option key={engineer.id} value={engineer.name}>
+                                                <option key={engineer.id} value={engineer.id}>
                                                     {engineer.name}
                                                 </option>
                                             ))}
@@ -681,14 +687,13 @@ function AllTickets() {
                                     className="reassign-btn"
                                     onClick={handleReassign}
                                     disabled={
-                                        selectedEngineer === (selectedTicket.engineer || '')
+                                        !selectedEngineer ||
+                                        selectedEngineer === (selectedTicket.engineerId || '')
                                     }
                                 >
-                                    {!selectedTicket.engineer
-                                        ? t('admin.allTicketsPage.assignEngineer')
-                                        : selectedEngineer === ''
-                                            ? t('admin.allTicketsPage.unassignTicket')
-                                            : t('admin.allTicketsPage.reassignTicket')}
+                                    {selectedTicket.engineer
+                                        ? t('admin.allTicketsPage.reassignTicket')
+                                        : t('admin.allTicketsPage.assignEngineer')}
                                 </button>
                             </>
                         )}

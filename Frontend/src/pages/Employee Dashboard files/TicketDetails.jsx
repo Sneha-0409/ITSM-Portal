@@ -1,8 +1,8 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useAdminData } from '../../context/AdminDataContext.jsx';
+import axios from 'axios';
 import './TicketDetails.css';
 
 function TicketDetails() {
@@ -10,12 +10,83 @@ function TicketDetails() {
     const { ticketId } = useParams();
     const { t, i18n } = useTranslation();
 
-    const {
-        tickets,
-        confirmTicket,
-        reopenTicket,
-        cancelTicket
-    } = useAdminData();
+    const [ticket, setTicket] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [fetchError, setFetchError] = useState('');
+
+    useEffect(() => {
+        const fetchTicketDetails = async () => {
+            try {
+                const token = localStorage.getItem('authToken');
+
+                const response = await axios.get(
+                    `http://localhost:3000/api/tickets/${ticketId}`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const data = response.data.ticket;
+
+                const activityHistory = (response.data.activity || []).map(log => {
+                    const actionLabels = {
+                        CREATE: 'Ticket Created',
+                        ASSIGN: 'Ticket Assigned',
+                        UPDATE_STATUS: 'Ticket Status Updated'
+                    };
+
+                    return {
+                        action: actionLabels[log.action] || log.action,
+                        description: log.description || '',
+                        date: new Date(log.createdAt).toLocaleDateString('en-IN'),
+                        time: new Date(log.createdAt).toLocaleTimeString('en-IN', {
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })
+                    };
+                });
+
+                const statusMap = {
+                    OPEN: 'Open',
+                    ASSIGNED: 'Open',
+                    IN_PROGRESS: 'In Progress',
+                    AWAITING_CONFIRMATION: 'Awaiting Confirmation',
+                    RESOLVED: 'Resolved',
+                    CLOSED: 'Closed',
+                    REOPENED: 'Reopened'
+                };
+
+                setTicket({
+                    ...data,
+                    id: data.ticketNumber,
+                    databaseId: data.id,
+                    category: data.category.charAt(0) +
+                        data.category.slice(1).toLowerCase(),
+                    priority: data.priority.charAt(0) +
+                        data.priority.slice(1).toLowerCase(),
+                    status: statusMap[data.status] || data.status,
+                    createdOn: new Date(data.createdAt).toLocaleDateString('en-IN'),
+                    engineer: data.assignedTo?.name || null,
+                    assignedTo: data.assignedTo?.name || null,
+                    assignedAt: data.assignedAt,
+                    activity: activityHistory
+                });
+
+            } catch (error) {
+                console.error('Unable to fetch ticket details:', error);
+                setFetchError(
+                    error.response?.data?.message ||
+                    'Unable to load ticket details.'
+                );
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchTicketDetails();
+    }, [ticketId]);
 
     const [reopenReason, setReopenReason] = useState('');
     const [reopenError, setReopenError] = useState('');
@@ -23,7 +94,7 @@ function TicketDetails() {
     const [showCancelConfirmation, setShowCancelConfirmation] = useState(false);
     const [cancelError, setCancelError] = useState('');
 
-    const ticket = tickets.find((item) => item.id === ticketId);
+    // const ticket = tickets.find((item) => item.id === ticketId);
 
     const language = i18n.resolvedLanguage || i18n.language;
 
@@ -88,11 +159,32 @@ function TicketDetails() {
         });
     };
 
-    const handleConfirmClose = () => {
-        const success = confirmTicket(ticket.id);
+    const handleConfirmClose = async () => {
+        try {
+            const token = localStorage.getItem('authToken');
 
-        if (success) {
+            await axios.patch(
+                `http://localhost:3000/api/tickets/${ticket.databaseId}/confirm`,
+                {},
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            setTicket(prev => ({
+                ...prev,
+                status: 'Closed'
+            }));
+
             setActionMessage(t('employee.ticketConfirmedClosed'));
+
+        } catch (error) {
+            console.error('Unable to confirm ticket:', error);
+            setActionMessage(
+                error.response?.data?.message || 'Unable to confirm ticket.'
+            );
         }
     };
 
@@ -117,23 +209,46 @@ function TicketDetails() {
         }
     };
 
-    const handleReopenTicket = () => {
+    const handleReopenTicket = async () => {
         if (!reopenReason.trim()) {
             setReopenError(t('employee.reopenReasonRequired'));
             return;
         }
 
-        const success = reopenTicket(ticket.id, reopenReason);
+        try {
+            const token = localStorage.getItem('authToken');
 
-        if (success) {
+            await axios.patch(
+                `http://localhost:3000/api/tickets/${ticket.databaseId}/reopen`,
+                {
+                    reason: reopenReason.trim()
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            setTicket(prev => ({
+                ...prev,
+                status: 'Reopened',
+                engineer: null,
+                assignedTo: null,
+                assignedAt: null
+            }));
+
             setReopenReason('');
             setReopenError('');
             setActionMessage(t('employee.ticketReopened'));
-        } else {
-            setReopenError(t('employee.reopenFailed'));
+
+        } catch (error) {
+            console.error('Unable to reopen ticket:', error);
+            setReopenError(
+                error.response?.data?.message || t('employee.reopenFailed')
+            );
         }
     };
-
 
     const getActivityAction = (action) => {
         const activityKeys = {
@@ -178,6 +293,29 @@ function TicketDetails() {
             defaultValue: description
         });
     };
+
+    if (loading) {
+        return (
+            <div className="ticket-details-page">
+                Loading ticket details...
+            </div>
+        );
+    }
+
+    if (fetchError) {
+        return (
+            <div className="ticket-details-page">
+                <button
+                    className="back-to-tickets"
+                    onClick={() => navigate('/my-tickets')}
+                >
+                    ← {t('employee.backToMyTickets')}
+                </button>
+
+                <h2>{fetchError}</h2>
+            </div>
+        );
+    }
 
 
     if (!ticket) {

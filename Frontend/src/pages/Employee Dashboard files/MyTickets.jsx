@@ -1,8 +1,8 @@
 
 import './MyTickets.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useAdminData } from '../../context/AdminDataContext.jsx';
+import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 
 const formatAssignmentDate = (date) => {
@@ -51,16 +51,71 @@ const parseTicketDate = (dateValue) => {
 function MyTickets() {
     const navigate = useNavigate();
     const location = useLocation();
-    const { tickets } = useAdminData();
+    const [tickets, setTickets] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [fetchError, setFetchError] = useState('');
+
+    useEffect(() => {
+        const fetchTickets = async () => {
+            try {
+                const token = localStorage.getItem('authToken');
+
+                const response = await axios.get(
+                    'http://localhost:3000/api/tickets',
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const formattedTickets = response.data.tickets.map(ticket => {
+                    const statusMap = {
+                        OPEN: 'Open',
+                        ASSIGNED: 'Open',
+                        IN_PROGRESS: 'In Progress',
+                        AWAITING_CONFIRMATION: 'Awaiting Confirmation',
+                        RESOLVED: 'Awaiting Confirmation',
+                        CLOSED: 'Closed',
+                        REOPENED: 'Reopened'
+                    };
+
+                    return {
+                        ...ticket,
+                        id: ticket.ticketNumber,
+                        databaseId: ticket.id,
+                        category: ticket.category.charAt(0) +
+                            ticket.category.slice(1).toLowerCase(),
+                        priority: ticket.priority.charAt(0) +
+                            ticket.priority.slice(1).toLowerCase(),
+                        status: statusMap[ticket.status] || ticket.status,
+                        createdOn: new Date(ticket.createdAt).toLocaleDateString('en-IN'),
+                        assignedAt: ticket.assignedAt,
+                        engineer: ticket.assignedTo?.name || null,
+                        updatedOn: new Date(ticket.updatedAt).toLocaleDateString('en-IN')
+                    };
+                });
+
+                setTickets(formattedTickets);
+
+            } catch (error) {
+                console.error('Unable to fetch tickets:', error);
+                setFetchError('Unable to load tickets. Please try again.');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchTickets();
+    }, []);
+
     const { t } = useTranslation();
 
     const currentUser = JSON.parse(
         localStorage.getItem('currentUser') || 'null'
     );
 
-    const employeeTickets = tickets.filter(
-        (ticket) => ticket.employeeEid === currentUser?.eid
-    );
+    const employeeTickets = tickets;
 
     // Keep original English values for filtering.
     const ticketTabs = [
@@ -214,6 +269,14 @@ function MyTickets() {
 
         return t(keys[status] || status);
     };
+
+    if (loading) {
+        return <div className="my-tickets-page">Loading tickets...</div>;
+    }
+
+    if (fetchError) {
+        return <div className="my-tickets-page">{fetchError}</div>;
+    }
 
     return (
         <div className="my-tickets-page">
@@ -398,13 +461,13 @@ function MyTickets() {
                                                 : t('employee.notAssigned')}
                                         </td>
 
-                                        <td>{ticket.createdOn}</td>
+                                        <td>{ticket.updatedOn}</td>
 
                                         <td>
                                             <button
                                                 onClick={() =>
                                                     navigate(
-                                                        `/my-tickets/${ticket.id}`
+                                                        `/my-tickets/${ticket.databaseId}`
                                                     )
                                                 }
                                             >

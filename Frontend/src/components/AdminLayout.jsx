@@ -7,6 +7,7 @@ import nclLogo from '../assets/nclLogo.png';
 import headerBg from '../assets/header.png';
 import './AdminLayout.css';
 import SharedProfileMenu from '../components/SharedProfileMenu';
+import NotificationBell from '../components/NotificationBell';
 
 import {
     Headset,
@@ -149,14 +150,7 @@ function AdminLayout() {
 
                 <div className="portal-actions">
 
-                    <button
-                        type="button"
-                        className="notification-icon"
-                        aria-label={t('common.notifications')}
-                    >
-                        <span className="notification-dot"></span>
-                        <span>🔔</span>
-                    </button>
+                    <NotificationBell label={t('common.notifications')} />
 
                     <button
                         type="button"

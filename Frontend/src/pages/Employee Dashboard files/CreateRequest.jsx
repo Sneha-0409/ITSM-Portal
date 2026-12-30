@@ -1,10 +1,8 @@
-
 import './CreateRequest.css';
-
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAdminData } from '../../context/AdminDataContext.jsx';
 import { useTranslation } from 'react-i18next';
+import axios from 'axios';
 
 function CreateRequest() {
     const { t } = useTranslation();
@@ -14,11 +12,11 @@ function CreateRequest() {
     const [subject, setSubject] = useState('');
     const [description, setDescription] = useState('');
     const [priority, setPriority] = useState('Select');
+
     const [attachment, setAttachment] = useState(null);
     const [attachmentUrl, setAttachmentUrl] = useState(null);
 
     const navigate = useNavigate();
-    const { createTicket } = useAdminData();
 
     const currentUser = JSON.parse(
         localStorage.getItem('currentUser') || 'null'
@@ -67,7 +65,7 @@ function CreateRequest() {
         }
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         setFormError('');
@@ -88,37 +86,52 @@ function CreateRequest() {
             return;
         }
 
-        const newTicketId = createTicket({
-            requestType,
-            category,
-            subject: subject.trim(),
-            description: description.trim(),
-            priority,
-            employeeEid: currentUser.eid,
-            employeeName: currentUser.name,
-            employeeEmail: currentUser.email,
-            attachmentName: attachment?.name || null
-        });
+        try {
+            const token = localStorage.getItem('authToken');
 
-        if (!newTicketId) {
-            setFormError(t('employee.submitFailed'));
-            return;
-        }
+            if (!token) {
+                setFormError(t('employee.loginRequired'));
+                return;
+            }
 
-        setCreatedTicketId(newTicketId);
-        setSubmissionSuccess(true);
+            const response = await axios.post(
+                'http://localhost:3000/api/tickets',
+                {
+                    subject: subject.trim(),
+                    description: description.trim(),
+                    category: category.toUpperCase(),
+                    priority: priority.toUpperCase()
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
 
-        setRequestType('Incident');
-        setCategory('');
-        setSubject('');
-        setDescription('');
-        setPriority('Select');
+            const newTicket = response.data.ticket;
 
-        setAttachment(null);
-        setAttachmentUrl(null);
+            setCreatedTicketId(newTicket.id);
+            setSubmissionSuccess(true);
 
-        if (fileInputRef.current) {
-            fileInputRef.current.value = '';
+            setRequestType('Incident');
+            setCategory('');
+            setSubject('');
+            setDescription('');
+            setPriority('Select');
+            setAttachment(null);
+
+            if (fileInputRef.current) {
+                fileInputRef.current.value = '';
+            }
+
+        } catch (error) {
+            console.error('Ticket creation failed:', error);
+
+            setFormError(
+                error.response?.data?.message ||
+                t('employee.submitFailed')
+            );
         }
     };
 
@@ -237,26 +250,21 @@ function CreateRequest() {
 
                 <div className="form-group">
                     <label htmlFor="priority">
-                        {t('common.priority')}
+                        {t('common.priority')} *
                     </label>
 
                     <select
                         id="priority"
                         value={priority}
                         onChange={(e) => setPriority(e.target.value)}
+                        required
                     >
                         <option value="Select">
                             {t('employee.selectPriority')}
                         </option>
-                        <option value="Low">
-                            {t('common.low')}
-                        </option>
-                        <option value="Medium">
-                            {t('common.medium')}
-                        </option>
-                        <option value="Critical">
-                            {t('common.critical')}
-                        </option>
+                        <option value="Low">{t('common.low')}</option>
+                        <option value="Medium">{t('common.medium')}</option>
+                        <option value="Critical">{t('common.critical')}</option>
                     </select>
                 </div>
 

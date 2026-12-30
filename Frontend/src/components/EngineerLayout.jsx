@@ -7,6 +7,7 @@ import nclLogo from '../assets/nclLogo.png';
 import headerBg from '../assets/header.png';
 import './EngineerLayout.css';
 import SharedProfileMenu from '../components/SharedProfileMenu';
+import NotificationBell from '../components/NotificationBell';
 
 import {
     Headset,
@@ -136,13 +137,7 @@ function EngineerLayout() {
                 </p>
 
                 <div className="portal-actions">
-                    <button
-                        className="notification-icon"
-                        aria-label={t('engineer.layout.notifications')}
-                    >
-                        <span className="notification-dot"></span>
-                        <span>🔔</span>
-                    </button>
+                    <NotificationBell label={t('engineer.layout.notifications')} />
 
                     <button
                         className="help-icon"

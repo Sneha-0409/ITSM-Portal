@@ -44,7 +44,7 @@ enum TicketStatus {
   OPEN
   ASSIGNED
   IN_PROGRESS
-  ON_HOLD
+  AWAITING_CONFIRMATION
   RESOLVED
   CLOSED
   REOPENED
@@ -131,12 +131,14 @@ model Ticket {
   closedById   String?
   slaPolicyId  String?
 
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
-  assignedAt DateTime?
-  resolvedAt DateTime?
-  closedAt   DateTime?
-  dueAt      DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  assignedAt    DateTime?
+  resolvedAt    DateTime?
+  closedAt      DateTime?
+  dueAt         DateTime?
+  slaBreached   Boolean   @default(false)
+  slaBreachedAt DateTime?
 
   createdBy  User  @relation("TicketCreator", fields: [createdById], references: [id])
   assignedTo User? @relation("AssignedEngineer", fields: [assignedToId], references: [id])
@@ -179,8 +181,7 @@ model TicketAssignment {
 model SLAPolicy {
   id             String         @id @default(uuid())
   name           String
-  priority       TicketPriority
-  responseTime   Int
+  priority       TicketPriority @unique
   resolutionTime Int
   isActive       Boolean        @default(true)
   createdAt      DateTime       @default(now())

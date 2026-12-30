@@ -9,20 +9,6 @@ const router = express.Router();
 
 const getPrisma = (req) => req.app.locals.prisma;
 
-// Calculate priority from impact and urgency
-const calculatePriority = (impact, urgency) => {
-    if (impact === "HIGH" && urgency === "HIGH") return "CRITICAL";
-
-    if (
-        (impact === "HIGH" && urgency === "MEDIUM") ||
-        (impact === "MEDIUM" && urgency === "HIGH")
-    ) return "HIGH";
-
-    if (impact === "LOW" && urgency === "LOW") return "LOW";
-
-    return "MEDIUM";
-};
-
 // Generate a readable ticket number
 const generateTicketNumber = () => {
     return `NCL-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
@@ -39,48 +25,86 @@ router.use(authenticateToken);
 router.post("/", authorizeRoles("EMPLOYEE"), async (req, res) => {
     try {
         const prisma = getPrisma(req);
-        const { subject, description, category, impact, urgency } = req.body;
 
+        const {
+            subject,
+            description,
+            category,
+            priority
+        } = req.body;
+
+        // Validate required fields.
         if (!subject?.trim() || !description?.trim()) {
             return res.status(400).json({
                 success: false,
-                message: "Subject and description are required.",
+                message: "Subject and description are required."
             });
         }
 
-        if (!["HARDWARE", "SOFTWARE", "OTHERS"].includes(category)) {
+        // Convert frontend category values to database enum values.
+        const categoryMap = {
+            HARDWARE: "HARDWARE",
+            SOFTWARE: "SOFTWARE",
+            OTHERS: "OTHERS"
+        };
+
+        const dbCategory = categoryMap[category];
+
+        if (!dbCategory) {
             return res.status(400).json({
                 success: false,
-                message: "Invalid ticket category.",
+                message: "Invalid ticket category."
             });
         }
 
-        if (!["LOW", "MEDIUM", "HIGH"].includes(impact)) {
+        // Convert frontend priority values to database enum values.
+        const priorityMap = {
+            LOW: "LOW",
+            MEDIUM: "MEDIUM",
+            CRITICAL: "CRITICAL"
+        };
+
+        const dbPriority = priorityMap[priority];
+
+        if (!dbPriority) {
             return res.status(400).json({
                 success: false,
-                message: "Invalid impact value.",
+                message: "Invalid ticket priority."
             });
         }
 
-        if (!["LOW", "MEDIUM", "HIGH"].includes(urgency)) {
-            return res.status(400).json({
-                success: false,
-                message: "Invalid urgency value.",
-            });
-        }
+        // Set impact and urgency based on the priority selected
+        // in the existing frontend form.
+        const priorityDefaults = {
+            LOW: {
+                impact: "LOW",
+                urgency: "LOW"
+            },
+            MEDIUM: {
+                impact: "MEDIUM",
+                urgency: "MEDIUM"
+            },
+            CRITICAL: {
+                impact: "HIGH",
+                urgency: "HIGH"
+            }
+        };
 
-        const priority = calculatePriority(impact, urgency);
+        const { impact, urgency } = priorityDefaults[dbPriority];
 
-        // Find active SLA policy for the calculated priority
+        // Find the active SLA policy for the selected priority.
         const slaPolicy = await prisma.sLAPolicy.findFirst({
             where: {
-                priority,
-                isActive: true,
-            },
+                priority: dbPriority,
+                isActive: true
+            }
         });
 
         const dueAt = slaPolicy
-            ? new Date(Date.now() + slaPolicy.resolutionTime * 60 * 60 * 1000)
+            ? new Date(
+                Date.now() +
+                slaPolicy.resolutionTime * 60 * 60 * 1000
+            )
             : null;
 
         const ticket = await prisma.$transaction(async (tx) => {
@@ -89,15 +113,15 @@ router.post("/", authorizeRoles("EMPLOYEE"), async (req, res) => {
                     ticketNumber: generateTicketNumber(),
                     subject: subject.trim(),
                     description: description.trim(),
-                    category,
+                    category: dbCategory,
                     impact,
                     urgency,
-                    priority,
+                    priority: dbPriority,
                     status: "OPEN",
                     createdById: req.user.userId,
                     slaPolicyId: slaPolicy?.id,
-                    dueAt,
-                },
+                    dueAt
+                }
             });
 
             await tx.notification.create({
@@ -106,8 +130,8 @@ router.post("/", authorizeRoles("EMPLOYEE"), async (req, res) => {
                     ticketId: createdTicket.id,
                     title: "Ticket Created",
                     message: `Your ticket ${createdTicket.ticketNumber} has been submitted successfully.`,
-                    type: "TICKET_CREATED",
-                },
+                    type: "TICKET_CREATED"
+                }
             });
 
             await tx.auditLog.create({
@@ -116,8 +140,8 @@ router.post("/", authorizeRoles("EMPLOYEE"), async (req, res) => {
                     action: "CREATE",
                     entity: "TICKET",
                     entityId: createdTicket.id,
-                    description: `Created ticket ${createdTicket.ticketNumber}`,
-                },
+                    description: `Created ticket ${createdTicket.ticketNumber}`
+                }
             });
 
             return createdTicket;
@@ -126,7 +150,7 @@ router.post("/", authorizeRoles("EMPLOYEE"), async (req, res) => {
         return res.status(201).json({
             success: true,
             message: "Ticket created successfully.",
-            ticket,
+            ticket
         });
 
     } catch (error) {
@@ -134,7 +158,7 @@ router.post("/", authorizeRoles("EMPLOYEE"), async (req, res) => {
 
         return res.status(500).json({
             success: false,
-            message: "Unable to create ticket.",
+            message: "Unable to create ticket."
         });
     }
 });
@@ -262,7 +286,7 @@ router.patch(
                     data: {
                         assignedToId: engineer.id,
                         assignedAt: new Date(),
-                        status: "ASSIGNED",
+                        status: "IN_PROGRESS",
                     },
                 });
 
@@ -340,6 +364,7 @@ router.patch(
     }
 );
 
+
 // --------------------------------------------------
 // 4. UPDATE TICKET STATUS
 // PATCH /api/tickets/:id/status
@@ -353,52 +378,67 @@ router.patch(
             const prisma = getPrisma(req);
             const { status, remarks } = req.body;
 
-            const allowedStatuses = [
-                "IN_PROGRESS",
-                "ON_HOLD",
-                "RESOLVED",
-                "CLOSED",
-            ];
+            // Engineers submit resolutions for employee confirmation.
+            const allowedStatuses =
+                req.user.role === "TECHNICAL_ENGINEER"
+                    ? ["AWAITING_CONFIRMATION"]
+                    : ["IN_PROGRESS"];
 
             if (!allowedStatuses.includes(status)) {
                 return res.status(400).json({
                     success: false,
-                    message: "Invalid ticket status.",
+                    message: "Invalid ticket status."
+                });
+            }
+
+            // A resolution note is mandatory.
+            if (
+                status === "AWAITING_CONFIRMATION" &&
+                (!remarks || !remarks.trim())
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Resolution remarks are required."
                 });
             }
 
             const ticket = await prisma.ticket.findUnique({
-                where: { id: req.params.id },
+                where: { id: req.params.id }
             });
 
             if (!ticket) {
                 return res.status(404).json({
                     success: false,
-                    message: "Ticket not found.",
+                    message: "Ticket not found."
                 });
             }
 
+            // Engineers can only update their assigned tickets.
             if (
                 req.user.role === "TECHNICAL_ENGINEER" &&
                 ticket.assignedToId !== req.user.userId
             ) {
                 return res.status(403).json({
                     success: false,
-                    message: "You can only update tickets assigned to you.",
+                    message: "You can only update tickets assigned to you."
                 });
             }
 
-            if (!ticket.assignedToId && status !== "CLOSED") {
+            if (!ticket.assignedToId) {
                 return res.status(400).json({
                     success: false,
-                    message: "Assign the ticket before updating its status.",
+                    message: "Assign the ticket before updating its status."
                 });
             }
 
-            if (["RESOLVED", "CLOSED"].includes(ticket.status)) {
+            if (
+                ["AWAITING_CONFIRMATION", "RESOLVED", "CLOSED"].includes(
+                    ticket.status
+                )
+            ) {
                 return res.status(400).json({
                     success: false,
-                    message: "This ticket is already resolved or closed.",
+                    message: "This ticket is already awaiting confirmation or closed."
                 });
             }
 
@@ -407,30 +447,30 @@ router.patch(
                     where: { id: ticket.id },
                     data: {
                         status,
-                        resolvedAt: status === "RESOLVED"
-                            ? new Date()
-                            : ticket.resolvedAt,
-                        closedAt: status === "CLOSED"
-                            ? new Date()
-                            : ticket.closedAt,
-                        closedById: status === "CLOSED"
-                            ? req.user.userId
-                            : ticket.closedById,
-                    },
+                        resolvedAt:
+                            status === "AWAITING_CONFIRMATION"
+                                ? new Date()
+                                : ticket.resolvedAt
+                    }
                 });
 
                 await tx.notification.create({
                     data: {
                         userId: ticket.createdById,
                         ticketId: ticket.id,
-                        title: "Ticket Status Updated",
-                        message: `${ticket.ticketNumber} status changed to ${status.replaceAll("_", " ")}.`,
-                        type: status === "RESOLVED"
-                            ? "TICKET_RESOLVED"
-                            : status === "CLOSED"
-                                ? "TICKET_CLOSED"
-                                : "TICKET_UPDATED",
-                    },
+                        title:
+                            status === "AWAITING_CONFIRMATION"
+                                ? "Ticket Awaiting Confirmation"
+                                : "Ticket Status Updated",
+                        message:
+                            status === "AWAITING_CONFIRMATION"
+                                ? `Ticket ${ticket.ticketNumber} has been marked as resolved. Please verify the resolution.`
+                                : `${ticket.ticketNumber} status changed to ${status.replaceAll("_", " ")}.`,
+                        type:
+                            status === "AWAITING_CONFIRMATION"
+                                ? "TICKET_RESOLVED"
+                                : "TICKET_UPDATED"
+                    }
                 });
 
                 await tx.auditLog.create({
@@ -439,23 +479,12 @@ router.patch(
                         action: "UPDATE_STATUS",
                         entity: "TICKET",
                         entityId: ticket.id,
-                        description: `Changed ${ticket.ticketNumber} status to ${status}. ${remarks || ""}`,
-                    },
+                        description:
+                            status === "AWAITING_CONFIRMATION"
+                                ? `Ticket marked as awaiting employee confirmation. Resolution: ${remarks.trim()}`
+                                : `Changed ${ticket.ticketNumber} status to ${status}. ${remarks || ""}`
+                    }
                 });
-
-                if (status === "RESOLVED" || status === "CLOSED") {
-                    await tx.ticketAssignment.updateMany({
-                        where: {
-                            ticketId: ticket.id,
-                            status: {
-                                in: ["ASSIGNED", "ACCEPTED"],
-                            },
-                        },
-                        data: {
-                            status: "COMPLETED",
-                        },
-                    });
-                }
 
                 return updated;
             });
@@ -463,7 +492,7 @@ router.patch(
             return res.status(200).json({
                 success: true,
                 message: "Ticket status updated successfully.",
-                ticket: updatedTicket,
+                ticket: updatedTicket
             });
 
         } catch (error) {
@@ -471,7 +500,218 @@ router.patch(
 
             return res.status(500).json({
                 success: false,
-                message: "Unable to update ticket status.",
+                message: "Unable to update ticket status."
+            });
+        }
+    }
+);
+
+
+// --------------------------------------------------
+// 5. EMPLOYEE CONFIRMS TICKET RESOLUTION
+// PATCH /api/tickets/:id/confirm
+// --------------------------------------------------
+
+router.patch(
+    "/:id/confirm",
+    authorizeRoles("EMPLOYEE"),
+    async (req, res) => {
+        try {
+            const prisma = getPrisma(req);
+
+            const ticket = await prisma.ticket.findUnique({
+                where: { id: req.params.id }
+            });
+
+            if (!ticket) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Ticket not found."
+                });
+            }
+
+            if (ticket.createdById !== req.user.userId) {
+                return res.status(403).json({
+                    success: false,
+                    message: "You cannot confirm another employee's ticket."
+                });
+            }
+
+            if (ticket.status !== "AWAITING_CONFIRMATION") {
+                return res.status(400).json({
+                    success: false,
+                    message: "This ticket is not awaiting confirmation."
+                });
+            }
+
+            const updatedTicket = await prisma.$transaction(async (tx) => {
+                const updated = await tx.ticket.update({
+                    where: { id: ticket.id },
+                    data: {
+                        status: "CLOSED",
+                        closedAt: new Date(),
+                        closedById: req.user.userId
+                    }
+                });
+
+                await tx.notification.create({
+                    data: {
+                        userId: ticket.assignedToId,
+                        ticketId: ticket.id,
+                        title: "Ticket Closed",
+                        message: `Employee confirmed the resolution of ticket ${ticket.ticketNumber}.`,
+                        type: "TICKET_CLOSED"
+                    }
+                });
+
+                await tx.auditLog.create({
+                    data: {
+                        userId: req.user.userId,
+                        action: "UPDATE_STATUS",
+                        entity: "TICKET",
+                        entityId: ticket.id,
+                        description: "Employee confirmed that the issue has been resolved. Ticket closed."
+                    }
+                });
+
+                return updated;
+            });
+
+            return res.status(200).json({
+                success: true,
+                message: "Ticket confirmed and closed successfully.",
+                ticket: updatedTicket
+            });
+
+        } catch (error) {
+            console.error("Confirm ticket error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to confirm ticket resolution."
+            });
+        }
+    }
+);
+
+
+// --------------------------------------------------
+// 6. EMPLOYEE REOPENS A TICKET
+// PATCH /api/tickets/:id/reopen
+// --------------------------------------------------
+
+router.patch(
+    "/:id/reopen",
+    authorizeRoles("EMPLOYEE"),
+    async (req, res) => {
+        try {
+            const prisma = getPrisma(req);
+            const { reason } = req.body;
+
+            if (!reason || !reason.trim()) {
+                return res.status(400).json({
+                    success: false,
+                    message: "A reopening reason is required."
+                });
+            }
+
+            const ticket = await prisma.ticket.findUnique({
+                where: { id: req.params.id }
+            });
+
+            if (!ticket) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Ticket not found."
+                });
+            }
+
+            if (ticket.createdById !== req.user.userId) {
+                return res.status(403).json({
+                    success: false,
+                    message: "You cannot reopen another employee's ticket."
+                });
+            }
+
+            if (ticket.status !== "AWAITING_CONFIRMATION") {
+                return res.status(400).json({
+                    success: false,
+                    message: "Only tickets awaiting confirmation can be reopened."
+                });
+            }
+
+            const previousEngineerId = ticket.assignedToId;
+
+            const updatedTicket = await prisma.$transaction(async (tx) => {
+                const updated = await tx.ticket.update({
+                    where: { id: ticket.id },
+                    data: {
+                        status: "REOPENED",
+                        assignedToId: null,
+                        assignedAt: null,
+                        resolvedAt: null
+                    }
+                });
+
+                await tx.ticketAssignment.updateMany({
+                    where: {
+                        ticketId: ticket.id,
+                        status: {
+                            in: ["ASSIGNED", "ACCEPTED"]
+                        }
+                    },
+                    data: {
+                        status: "REASSIGNED"
+                    }
+                });
+
+                if (previousEngineerId) {
+                    await tx.notification.create({
+                        data: {
+                            userId: previousEngineerId,
+                            ticketId: ticket.id,
+                            title: "Ticket Reopened",
+                            message: `Ticket ${ticket.ticketNumber} has been reopened by the employee. Reason: ${reason.trim()}`,
+                            type: "TICKET_UPDATED"
+                        }
+                    });
+                }
+
+                await tx.notification.create({
+                    data: {
+                        userId: ticket.createdById,
+                        ticketId: ticket.id,
+                        title: "Ticket Reopened",
+                        message: `Your ticket ${ticket.ticketNumber} has been reopened successfully.`,
+                        type: "TICKET_UPDATED"
+                    }
+                });
+
+                await tx.auditLog.create({
+                    data: {
+                        userId: req.user.userId,
+                        action: "UPDATE_STATUS",
+                        entity: "TICKET",
+                        entityId: ticket.id,
+                        description: `Employee reopened the ticket. Reason: ${reason.trim()}`
+                    }
+                });
+
+                return updated;
+            });
+
+            return res.status(200).json({
+                success: true,
+                message: "Ticket reopened successfully.",
+                ticket: updatedTicket
+            });
+
+        } catch (error) {
+            console.error("Reopen ticket error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to reopen ticket."
             });
         }
     }
@@ -555,9 +795,20 @@ router.get("/:id", async (req, res) => {
             });
         }
 
+        const activity = await prisma.auditLog.findMany({
+            where: {
+                entity: "TICKET",
+                entityId: ticket.id
+            },
+            orderBy: {
+                createdAt: "asc"
+            }
+        });
+
         return res.status(200).json({
             success: true,
             ticket,
+            activity
         });
 
     } catch (error) {

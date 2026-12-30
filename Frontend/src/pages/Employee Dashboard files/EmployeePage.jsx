@@ -1,7 +1,7 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './EmployeePage.css';
-import { useAdminData } from '../../context/AdminDataContext.jsx';
+import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -42,7 +42,6 @@ function Employee() {
     const [selectedDate, setSelectedDate] = useState(new Date());
     const [hasSelectedDate, setHasSelectedDate] = useState(false);
     const dateInputRef = useRef(null);
-    const { tickets } = useAdminData();
     const { t } = useTranslation();
 
     const currentUser = JSON.parse(
@@ -51,9 +50,61 @@ function Employee() {
 
 
     // Get tickets belonging to the logged-in employee
-    const myTickets = tickets.filter(
-        (ticket) => ticket.employeeEid === currentUser?.eid
-    );
+    const [tickets, setTickets] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [fetchError, setFetchError] = useState('');
+
+    useEffect(() => {
+        const fetchTickets = async () => {
+            try {
+                const token = localStorage.getItem('authToken');
+
+                const response = await axios.get(
+                    'http://localhost:3000/api/tickets',
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const statusMap = {
+                    OPEN: 'Open',
+                    ASSIGNED: 'Open',
+                    IN_PROGRESS: 'In Progress',
+                    AWAITING_CONFIRMATION: 'Awaiting Confirmation',
+                    RESOLVED: 'Awaiting Confirmation',
+                    CLOSED: 'Closed',
+                    REOPENED: 'Reopened'
+                };
+
+                const formattedTickets = response.data.tickets.map(ticket => ({
+                    ...ticket,
+                    id: ticket.ticketNumber,
+                    databaseId: ticket.id,
+                    category: ticket.category.charAt(0) +
+                        ticket.category.slice(1).toLowerCase(),
+                    priority: ticket.priority.charAt(0) +
+                        ticket.priority.slice(1).toLowerCase(),
+                    status: statusMap[ticket.status] || ticket.status,
+                    createdOn: new Date(ticket.createdAt).toLocaleDateString('en-IN')
+                }));
+
+                setTickets(formattedTickets);
+
+            } catch (error) {
+                console.error('Unable to fetch employee tickets:', error);
+                setFetchError('Unable to load your tickets. Please refresh the page.');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchTickets();
+    }, []);
+
+    // Tickets returned by the backend belong to the logged-in employee.
+    const myTickets = tickets;
 
     // Filter tickets created on the selected date
     const selectedDateTickets = myTickets.filter((ticket) => {
@@ -103,6 +154,22 @@ function Employee() {
     };
 
     const navigate = useNavigate();
+
+    if (loading) {
+        return (
+            <main className="dashboard-content">
+                Loading your dashboard...
+            </main>
+        );
+    }
+
+    if (fetchError) {
+        return (
+            <main className="dashboard-content">
+                <p>{fetchError}</p>
+            </main>
+        );
+    }
 
     return (
         <main className="dashboard-content">
@@ -236,7 +303,7 @@ function Employee() {
                                 displayedTickets.map((ticket) => (
                                     <tr
                                         key={ticket.id}
-                                        onClick={() => navigate(`/my-tickets/${ticket.id}`)}
+                                        onClick={() => navigate(`/my-tickets/${ticket.databaseId}`)}
                                         className="clickable-ticket-row"
                                     >
                                         <td>{ticket.id}</td>

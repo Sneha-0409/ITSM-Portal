@@ -9,7 +9,7 @@ import {
 import { useAdminData } from '../../context/AdminDataContext';
 import './EngineerTickets.css';
 
-const CURRENT_ENGINEER_NAME = 'Amit Verma';
+// const CURRENT_ENGINEER_NAME = 'Amit Verma';
 
 const formatAssignmentDate = (date, language) => {
     if (!date) return null;
@@ -36,6 +36,10 @@ const formatAssignmentDate = (date, language) => {
 function EngineerTickets() {
     const { t, i18n } = useTranslation();
 
+    const currentUser = JSON.parse(
+        localStorage.getItem('currentUser') || 'null'
+    );
+
     const { tickets, resolveTicket } = useAdminData();
 
     const [search, setSearch] = useState('');
@@ -48,9 +52,9 @@ function EngineerTickets() {
 
     const myTickets = useMemo(() => {
         return tickets.filter(
-            (ticket) => ticket.engineer === CURRENT_ENGINEER_NAME
+            (ticket) => ticket.engineerId === currentUser?.id
         );
-    }, [tickets]);
+    }, [tickets, currentUser?.id]);
 
     const filteredTickets = myTickets.filter((ticket) => {
         const searchText = search.toLowerCase();
@@ -99,7 +103,7 @@ function EngineerTickets() {
         });
     };
 
-    const handleResolveTicket = () => {
+    const handleResolveTicket = async () => {
         if (!resolutionNote.trim()) {
             setResolutionError(
                 t('engineer.tickets.resolutionNoteRequired')
@@ -107,9 +111,9 @@ function EngineerTickets() {
             return;
         }
 
-        const success = resolveTicket(
+        const success = await resolveTicket(
             selectedTicket.id,
-            CURRENT_ENGINEER_NAME,
+            currentUser?.name,
             resolutionNote
         );
 
@@ -292,7 +296,7 @@ function EngineerTickets() {
                                 {filteredTickets.map((ticket) => (
                                     <tr key={ticket.id}>
                                         <td className="engineer-ticket-id">
-                                            {ticket.id}
+                                            {ticket.ticketNumber || ticket.id}
                                         </td>
 
                                         <td className="engineer-subject-cell">
@@ -360,7 +364,7 @@ function EngineerTickets() {
                         <div className="engineer-modal-header">
                             <div>
                                 <p>{t('engineer.tickets.ticketDetails')}</p>
-                                <h2>{selectedTicket.id}</h2>
+                                <h2>{selectedTicket.ticketNumber || selectedTicket.id}</h2>
                             </div>
 
                             <button

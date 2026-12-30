@@ -7,6 +7,10 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import authRoutes from "./routes/authRoutes.js";
 import ticketRoutes from "./routes/ticketRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import slaRoutes from "./routes/slaRoutes.js";
+import { startSlaBreachMonitor } from "./jobs/slaBreachMonitor.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
+import auditRoutes from "./routes/auditRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,6 +28,9 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/tickets", ticketRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/sla", slaRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/audit-logs", auditRoutes);
 
 app.locals.prisma = prisma;
 
@@ -59,9 +66,13 @@ async function startServer() {
 
         console.log("PostgreSQL connected successfully");
 
+        // Start automatic SLA breach monitoring
+        startSlaBreachMonitor(prisma);
+
         app.listen(PORT, () => {
             console.log(`NCL ITSM Backend running on port ${PORT}`);
         });
+
     } catch (error) {
         console.error("Failed to start backend:", error);
         await prisma.$disconnect();
