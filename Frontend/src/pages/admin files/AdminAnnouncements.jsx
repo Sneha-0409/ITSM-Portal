@@ -1,35 +1,14 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import './AdminAnnouncements.css';
 
-const initialAnnouncements = [
-    {
-        id: 1,
-        title: 'Scheduled Server Maintenance',
-        category: 'IT Maintenance',
-        status: 'Published',
-        publishedAt: '2026-12-20T10:00:00'
-    },
-    {
-        id: 2,
-        title: 'New Employee Email Guidelines',
-        category: 'IT Guidelines',
-        status: 'Published',
-        publishedAt: '2026-12-18T11:30:00'
-    },
-    {
-        id: 3,
-        title: 'Network Upgrade Notification',
-        category: 'Network',
-        status: 'Draft',
-        publishedAt: null
-    }
-];
+const API_URL = 'http://localhost:3000/api';
 
 function AdminAnnouncements() {
     const { t, i18n } = useTranslation();
 
-    const [announcements, setAnnouncements] = useState(initialAnnouncements);
+    const [announcements, setAnnouncements] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedStatus, setSelectedStatus] = useState('All');
     const [showForm, setShowForm] = useState(false);
@@ -41,6 +20,39 @@ function AdminAnnouncements() {
         category: '',
         status: 'Draft'
     });
+
+    useEffect(() => {
+        const fetchAnnouncements = async () => {
+            try {
+                const token = localStorage.getItem('authToken');
+
+                const response = await axios.get(
+                    `${API_URL}/announcements`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const formattedAnnouncements = response.data.announcements.map(
+                    (announcement) => ({
+                        id: announcement.id,
+                        title: announcement.title,
+                        category: announcement.category,
+                        status: announcement.isPublished ? 'Published' : 'Draft',
+                        publishedAt: announcement.publishedAt
+                    })
+                );
+
+                setAnnouncements(formattedAnnouncements);
+            } catch (error) {
+                console.error('Fetch announcements error:', error);
+            }
+        };
+
+        fetchAnnouncements();
+    }, []);
 
     const isHindi = i18n.language?.startsWith('hi');
 
@@ -100,55 +112,80 @@ function AdminAnnouncements() {
         return matchesSearch && matchesStatus;
     });
 
-    const handleSaveAnnouncement = () => {
+
+    const handleSaveAnnouncement = async () => {
         if (!newAnnouncement.title.trim() || !newAnnouncement.category) {
             alert(t('admin.announcementsPage.fillRequiredFields'));
             return;
         }
 
-        if (isEditing) {
-            setAnnouncements((prevAnnouncements) =>
-                prevAnnouncements.map((announcement) =>
-                    announcement.id === editingAnnouncementId
-                        ? {
-                            ...announcement,
-                            title: newAnnouncement.title.trim(),
-                            category: newAnnouncement.category,
-                            status: newAnnouncement.status,
-                            publishedAt:
-                                newAnnouncement.status === 'Published'
-                                    ? announcement.publishedAt || new Date().toISOString()
-                                    : null
-                        }
-                        : announcement
-                )
-            );
-        } else {
-            const announcement = {
-                id: Date.now(),
+        try {
+            const token = localStorage.getItem('authToken');
+
+            const announcementData = {
                 title: newAnnouncement.title.trim(),
                 category: newAnnouncement.category,
-                status: newAnnouncement.status,
-                publishedAt: newAnnouncement.status === 'Published'
-                    ? new Date().toISOString()
-                    : null
+                isPublished: newAnnouncement.status === 'Published'
             };
 
-            setAnnouncements((prevAnnouncements) => [
-                announcement,
-                ...prevAnnouncements
-            ]);
+            if (isEditing) {
+                await axios.patch(
+                    `${API_URL}/announcements/${editingAnnouncementId}`,
+                    announcementData,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+            } else {
+                await axios.post(
+                    `${API_URL}/announcements`,
+                    announcementData,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+            }
+
+            const response = await axios.get(
+                `${API_URL}/announcements`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            setAnnouncements(
+                response.data.announcements.map((announcement) => ({
+                    id: announcement.id,
+                    title: announcement.title,
+                    category: announcement.category,
+                    status: announcement.isPublished ? 'Published' : 'Draft',
+                    publishedAt: announcement.publishedAt
+                }))
+            );
+
+            setNewAnnouncement({
+                title: '',
+                category: '',
+                status: 'Draft'
+            });
+
+            setIsEditing(false);
+            setEditingAnnouncementId(null);
+            setShowForm(false);
+
+        } catch (error) {
+            console.error('Save announcement error:', error);
+            alert(
+                error.response?.data?.message ||
+                'Unable to save announcement.'
+            );
         }
-
-        setNewAnnouncement({
-            title: '',
-            category: '',
-            status: 'Draft'
-        });
-
-        setIsEditing(false);
-        setEditingAnnouncementId(null);
-        setShowForm(false);
     };
 
     const handleEditAnnouncement = (announcement) => {
@@ -163,18 +200,40 @@ function AdminAnnouncements() {
         setShowForm(true);
     };
 
-    const handleDeleteAnnouncement = (id) => {
+
+    const handleDeleteAnnouncement = async (id) => {
         const confirmDelete = window.confirm(
             t('admin.announcementsPage.confirmDelete')
         );
 
         if (!confirmDelete) return;
 
-        setAnnouncements((prevAnnouncements) =>
-            prevAnnouncements.filter(
-                (announcement) => announcement.id !== id
-            )
-        );
+        try {
+            const token = localStorage.getItem('authToken');
+
+            await axios.delete(
+                `${API_URL}/announcements/${id}`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            setAnnouncements((prevAnnouncements) =>
+                prevAnnouncements.filter(
+                    (announcement) => announcement.id !== id
+                )
+            );
+
+        } catch (error) {
+            console.error('Delete announcement error:', error);
+
+            alert(
+                error.response?.data?.message ||
+                'Unable to delete announcement.'
+            );
+        }
     };
 
     const resetAnnouncementForm = () => {
