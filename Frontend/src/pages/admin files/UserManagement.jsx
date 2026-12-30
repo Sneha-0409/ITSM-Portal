@@ -3,6 +3,7 @@ import { useState } from 'react';
 import './UserManagement.css';
 import { useTranslation } from 'react-i18next';
 import { useAdminData } from '../../context/AdminDataContext.jsx';
+import axios from 'axios';
 
 import {
     Users,
@@ -19,7 +20,7 @@ function UserManagement() {
     const [roleFilter, setRoleFilter] = useState('All Roles');
     const [departmentFilter, setDepartmentFilter] = useState('All Departments');
     const [selectedUser, setSelectedUser] = useState(null);
-    
+
     const getRoleLabel = (role) => {
         const roleKeys = {
             Employee: 'admin.userManagement.employee',
@@ -72,30 +73,53 @@ function UserManagement() {
         (user) => user.role === 'Admin'
     ).length;
 
-    const handleAccessToggle = () => {
+    const handleAccessToggle = async () => {
         const action = selectedUser.accessEnabled
             ? 'disable'
             : 'enable';
 
         const confirmed = window.confirm(
-            t(`admin.userManagement.confirm${action === 'disable' ? 'Disable' : 'Enable'
-                }`)
+            t(`admin.userManagement.confirm${action === 'disable' ? 'Disable' : 'Enable'}`)
         );
 
         if (!confirmed) return;
 
-        const updatedUser = {
-            ...selectedUser,
-            accessEnabled: !selectedUser.accessEnabled
-        };
+        try {
+            const token = localStorage.getItem('authToken');
 
-        setUsers((previousUsers) =>
-            previousUsers.map((user) =>
-                user.id === selectedUser.id ? updatedUser : user
-            )
-        );
+            const response = await axios.patch(
+                `http://localhost:3000/api/users/${selectedUser.databaseId}/access`,
+                {
+                    isActive: !selectedUser.accessEnabled
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
 
-        setSelectedUser(updatedUser);
+            const updatedUser = {
+                ...selectedUser,
+                accessEnabled: response.data.user.isActive
+            };
+
+            setUsers((previousUsers) =>
+                previousUsers.map((user) =>
+                    user.id === selectedUser.id ? updatedUser : user
+                )
+            );
+
+            setSelectedUser(updatedUser);
+
+        } catch (error) {
+            console.error(
+                'Unable to update account access:',
+                error.response?.data?.message || error.message
+            );
+
+            window.alert('Unable to update account access.');
+        }
     };
 
     return (

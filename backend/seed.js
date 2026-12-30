@@ -36,6 +36,14 @@ const accounts = [
         role: "EMPLOYEE",
     },
     {
+        employeeId: "099998",
+        name: "Test Employee",
+        email: "test.employee@ncl.in",
+        designation: "Employee",
+        department: "Systems Department",
+        role: "EMPLOYEE",
+    },
+    {
         employeeId: "ADMIN001",
         name: "NCL Admin",
         email: "admin@ncl.in",
@@ -128,7 +136,7 @@ async function seedUsers() {
         console.log(`Created/updated: ${user.name} (${user.employeeId})`);
     }
 
-    console.log("\nSuccessfully seeded all 8 accounts!");
+    console.log("\nSuccessfully seeded all 9 accounts!");
 }
 
 seedUsers()

@@ -9,6 +9,50 @@ const router = express.Router();
 
 router.use(authenticateToken);
 
+// GET /api/users
+// Admin can view all registered users
+
+router.get(
+    "/",
+    authorizeRoles("ADMIN"),
+    async (req, res) => {
+        try {
+            const prisma = req.app.locals.prisma;
+
+            const users = await prisma.user.findMany({
+                select: {
+                    id: true,
+                    employeeId: true,
+                    name: true,
+                    email: true,
+                    designation: true,
+                    department: true,
+                    role: true,
+                    isActive: true,
+                    lastLogin: true,
+                },
+                orderBy: {
+                    name: "asc",
+                },
+            });
+
+            return res.status(200).json({
+                success: true,
+                count: users.length,
+                users,
+            });
+
+        } catch (error) {
+            console.error("Fetch users error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to fetch users.",
+            });
+        }
+    }
+);
+
 // GET /api/users/engineers
 // Admin can view all active Technical Engineers
 
@@ -123,6 +167,55 @@ router.patch(
             return res.status(500).json({
                 success: false,
                 message: "Unable to update engineer availability."
+            });
+        }
+    }
+);
+
+// PATCH /api/users/:id/access
+// Admin enables or disables a user account
+
+router.patch(
+    "/:id/access",
+    authorizeRoles("ADMIN"),
+    async (req, res) => {
+        try {
+            const prisma = req.app.locals.prisma;
+            const userId = req.params.id;
+            const { isActive } = req.body;
+
+            if (typeof isActive !== "boolean") {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid account access status."
+                });
+            }
+
+            const user = await prisma.user.update({
+                where: {
+                    id: userId
+                },
+                data: {
+                    isActive
+                },
+                select: {
+                    id: true,
+                    isActive: true
+                }
+            });
+
+            return res.status(200).json({
+                success: true,
+                message: "Account access updated successfully.",
+                user
+            });
+
+        } catch (error) {
+            console.error("Update account access error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to update account access."
             });
         }
     }
