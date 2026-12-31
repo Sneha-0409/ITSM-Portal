@@ -525,7 +525,8 @@ function AdminDashboard() {
                             <span style={{ color: '#64748b', fontSize: '15px' }}>
                                 {new Date().toLocaleDateString('en-US', {
                                     month: 'short',
-                                    year: 'numeric'
+                                    year: 'numeric',
+                                    timeZone: 'Asia/Kolkata'
                                 })}
                             </span>
                         </div>

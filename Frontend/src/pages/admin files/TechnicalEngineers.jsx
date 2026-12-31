@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import { formatISTDateTime } from '../../utils/dateUtils';
 
 import {
     Users,
@@ -147,9 +148,7 @@ function TechnicalEngineers() {
     // Format dates according to selected language
     const formatHistoryDate = (date) => {
         return date
-            ? new Date(date).toLocaleString(
-                i18n.language === 'hi' ? 'hi-IN' : 'en-IN'
-            )
+            ? formatISTDateTime(date)
             : t('admin.engineersPage.historicalDateUnavailable');
     };
 
@@ -532,53 +531,16 @@ function TechnicalEngineers() {
                         <div className="engineer-modal-details">
 
                             <div>
-                                <span>{t('admin.engineersPage.fullName')}</span>
-                                <strong>{selectedEngineer.name}</strong>
-                            </div>
-
-                            <div>
-                                <span>{t('admin.engineersPage.engineerId')}</span>
-                                <strong>ENG-{selectedEngineer.eid}</strong>
-                            </div>
-
-                            <div>
-                                <span>{t('admin.engineersPage.employeeId')}</span>
-                                <strong>{selectedEngineer.eid}</strong>
-                            </div>
-
-                            <div>
                                 <span>{t('admin.engineersPage.emailAddress')}</span>
                                 <strong>{selectedEngineer.email}</strong>
                             </div>
 
                             <div>
-                                <span>{t('admin.engineersPage.department')}</span>
-                                <strong>{selectedEngineer.department}</strong>
-                            </div>
-
-                            <div>
-                                <span>{t('admin.engineersPage.specialization')}</span>
-                                <strong>
-                                    {getSpecializationLabel(selectedEngineer.specialization)}
-                                </strong>
-                            </div>
-
-                            <div>
-                                <span>{t('admin.engineersPage.assignedTickets')}</span>
-                                <strong>
-                                    {getAssignedTicketCount(selectedEngineer.name)}
-                                </strong>
-                            </div>
-
-                            <div>
-                                <span>{t('admin.engineersPage.availability')}</span>
-                                <strong>
-                                    {getAvailabilityLabel(selectedEngineer.availability)}
-                                </strong>
+                                <span>Contact Number</span>
+                                <strong>{selectedEngineer.phone || 'Not available'}</strong>
                             </div>
 
                             <div className="engineer-availability-control">
-
                                 <button
                                     className={
                                         selectedEngineer.availability === 'Available'
@@ -591,7 +553,6 @@ function TechnicalEngineers() {
                                         ? t('admin.engineersPage.markOnLeave')
                                         : t('admin.engineersPage.markAvailable')}
                                 </button>
-
                             </div>
 
                         </div>

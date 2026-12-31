@@ -21,6 +21,7 @@ const PORT = process.env.PORT || 3000;
 // PostgreSQL connection through Prisma
 const adapter = new PrismaPg({
     connectionString: process.env.DATABASE_URL,
+    options: "-c timezone=UTC",
 });
 
 const prisma = new PrismaClient({ adapter });
@@ -69,6 +70,12 @@ app.get("/api/health", async (req, res) => {
 async function startServer() {
     try {
         await prisma.$connect();
+
+        const timezoneCheck = await prisma.$queryRaw`
+    SHOW TIME ZONE
+`;
+
+        console.log("Backend database timezone:", timezoneCheck);
 
         console.log("PostgreSQL connected successfully");
 

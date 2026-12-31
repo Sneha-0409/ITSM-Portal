@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Clock, Search, History, UserCheck } from 'lucide-react';
 import { useAdminData } from '../../context/AdminDataContext';
 import './EngineerHistory.css';
+import { formatISTDateTime } from '../../utils/dateUtils';
 
 const CURRENT_ENGINEER_NAME = 'Amit Verma';
 
@@ -52,16 +53,7 @@ function EngineerHistory() {
 
         if (Number.isNaN(date.getTime())) return dateValue;
 
-        return date.toLocaleString(
-            i18n.language?.startsWith('hi') ? 'hi-IN' : 'en-IN',
-            {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            }
-        );
+        return formatISTDateTime(date);
     };
 
     const getActionLabel = (entry) => {

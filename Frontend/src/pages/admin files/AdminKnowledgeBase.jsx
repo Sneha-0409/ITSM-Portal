@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import './AdminKnowledgeBase.css';
+import { formatISTDateTime } from '../../utils/dateUtils';
 
 const API_URL = 'http://localhost:3000/api';
 
@@ -133,9 +134,7 @@ function AdminKnowledgeBase() {
     const formatDate = (date) => {
         if (!date) return '';
 
-        return new Date(date).toLocaleString(
-            isHindi ? 'hi-IN' : 'en-IN'
-        );
+        return formatISTDateTime(date);
     };
 
     const filteredArticles = articles.filter((article) => {

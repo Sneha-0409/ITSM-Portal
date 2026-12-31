@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import './AuditLogs.css';
+import { formatISTDateTime } from '../../utils/dateUtils';
 
 // const initialAuditLogs = [
 //     {
@@ -233,9 +234,7 @@ function AuditLogs() {
     };
 
     const formatDate = (date) => {
-        return new Date(date).toLocaleString(
-            isHindi ? 'hi-IN' : 'en-IN'
-        );
+        return formatISTDateTime(date);
     };
 
     return (

@@ -3,6 +3,7 @@ import './SLAManagement.css';
 import { useAdminData } from '../../context/AdminDataContext.jsx';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { formatISTDateTime } from '../../utils/dateUtils';
 
 function SLAManagement() {
     const { t, i18n } = useTranslation();
@@ -177,9 +178,7 @@ function SLAManagement() {
             return t('admin.slaPage.notCalculated');
         }
 
-        return date.toLocaleString(
-            i18n.language === 'hi' ? 'hi-IN' : 'en-IN'
-        );
+        return formatISTDateTime(date);
     };
 
     return (

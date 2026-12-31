@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
+import { formatISTDateTime } from '../../utils/dateUtils';
 
 const formatAssignmentDate = (date) => {
     if (!date) return 'Historical date unavailable';
@@ -14,14 +15,7 @@ const formatAssignmentDate = (date) => {
         return 'Date unavailable';
     }
 
-    return parsedDate.toLocaleString('en-IN', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-    });
+    return formatISTDateTime(parsedDate);
 };
 
 const parseTicketDate = (dateValue) => {
@@ -466,10 +460,9 @@ function MyTickets() {
 
                                         <td>
                                             <button
+                                                className="employee-ticket-view-btn"
                                                 onClick={() =>
-                                                    navigate(
-                                                        `/my-tickets/${ticket.databaseId}`
-                                                    )
+                                                    navigate(`/my-tickets/${ticket.databaseId}`)
                                                 }
                                             >
                                                 {t('common.view')}

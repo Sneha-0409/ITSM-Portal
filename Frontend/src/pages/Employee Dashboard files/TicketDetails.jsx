@@ -4,6 +4,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import './TicketDetails.css';
+import { formatISTDateTime } from '../../utils/dateUtils';
 
 function TicketDetails() {
     const navigate = useNavigate();
@@ -108,17 +109,7 @@ function TicketDetails() {
             return t('employee.dateUnavailable');
         }
 
-        return parsedDate.toLocaleString(
-            language === 'hi' ? 'hi-IN' : 'en-IN',
-            {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: true
-            }
-        );
+        return formatISTDateTime(parsedDate);
     };
 
     const getStatusLabel = (status) => {

@@ -272,3 +272,19 @@
         flex: 0 0 auto;
     }
 }
+
+.employee-ticket-view-btn {
+    background-color: #16743b;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.employee-ticket-view-btn:hover {
+    background-color: #125c30;
+}

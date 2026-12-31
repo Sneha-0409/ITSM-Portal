@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { Bell, X, CheckCheck } from 'lucide-react';
 import './NotificationBell.css';
+import { formatISTDateTime } from '../utils/dateUtils';
 
 function NotificationBell({ label = 'Notifications' }) {
     const [notifications, setNotifications] = useState([]);
@@ -145,9 +146,7 @@ function NotificationBell({ label = 'Notifications' }) {
                                         <p>{notification.message}</p>
 
                                         <small>
-                                            {new Date(
-                                                notification.createdAt
-                                            ).toLocaleString()}
+                                            {formatISTDateTime(notification.createdAt)}
                                         </small>
                                     </div>
 

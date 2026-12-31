@@ -8,6 +8,7 @@ import {
 
 import { useAdminData } from '../../context/AdminDataContext';
 import './EngineerTickets.css';
+import { formatISTDateTime } from '../../utils/dateUtils';
 
 // const CURRENT_ENGINEER_NAME = 'Amit Verma';
 
@@ -20,17 +21,7 @@ const formatAssignmentDate = (date, language) => {
         return null;
     }
 
-    return parsedDate.toLocaleString(
-        language?.startsWith('hi') ? 'hi-IN' : 'en-IN',
-        {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true
-        }
-    );
+    return formatISTDateTime(parsedDate);
 };
 
 function EngineerTickets() {

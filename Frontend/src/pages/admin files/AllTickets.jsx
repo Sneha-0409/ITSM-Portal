@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAdminData } from '../../context/AdminDataContext.jsx';
 import { useTranslation } from 'react-i18next';
+import { formatISTDateTime } from '../../utils/dateUtils';
 
 import {
     Ticket,
@@ -93,28 +94,11 @@ function AllTickets() {
             return t('admin.allTicketsPage.historicalDateUnavailable');
         }
 
-        // Preserve the original database time without timezone conversion
-        const dateValue = typeof date === 'string'
-            ? date.replace(/Z$/, '')
-            : date;
+        const formattedDate = formatISTDateTime(date);
 
-        const parsedDate = new Date(dateValue);
-
-        if (Number.isNaN(parsedDate.getTime())) {
-            return t('admin.allTicketsPage.dateUnavailable');
-        }
-
-        return parsedDate.toLocaleString(
-            i18n.resolvedLanguage === 'hi' ? 'hi-IN' : 'en-IN',
-            {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: true
-            }
-        );
+        return formattedDate === 'N/A'
+            ? t('admin.allTicketsPage.dateUnavailable')
+            : formattedDate;
     };
 
     const getStatusLabel = (status) => {
