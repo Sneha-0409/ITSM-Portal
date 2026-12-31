@@ -566,7 +566,7 @@ function AllTickets() {
                                         {ticket.engineer || t('admin.allTicketsPage.unassigned')}
                                     </td>
 
-                                    <td>{ticket.createdOn}</td>
+                                    <td>{formatAssignmentDate(ticket.createdAt)}</td>
                                     <td>{formatAssignmentDate(ticket.assignedAt)}</td>
 
                                     <td>
