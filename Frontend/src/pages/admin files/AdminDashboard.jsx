@@ -142,28 +142,42 @@ function AdminDashboard() {
             : 'Active';
     };
 
-    const totalTickets = tickets.length;
+    // Filter tickets created on the selected date
+    const selectedDateTickets = tickets.filter((ticket) => {
+        if (!ticket.createdAt) return false;
 
-    const openTickets = tickets.filter(
+        const ticketDate = new Date(ticket.createdAt);
+
+        return (
+            !Number.isNaN(ticketDate.getTime()) &&
+            ticketDate.getDate() === selectedDate.getDate() &&
+            ticketDate.getMonth() === selectedDate.getMonth() &&
+            ticketDate.getFullYear() === selectedDate.getFullYear()
+        );
+    });
+
+    const totalTickets = selectedDateTickets.length;
+
+    const openTickets = selectedDateTickets.filter(
         ticket => ticket.status === 'Open'
     ).length;
 
-    const inProgressTickets = tickets.filter(
+    const inProgressTickets = selectedDateTickets.filter(
         ticket => ticket.status === 'In Progress'
     ).length;
 
-    const awaitingConfirmationTickets = tickets.filter(
-        (ticket) =>
+    const awaitingConfirmationTickets = selectedDateTickets.filter(
+        ticket =>
             ticket.status === 'Awaiting Confirmation' ||
             ticket.status === 'Resolved'
     ).length;
 
-    const reopenedTickets = tickets.filter(
-        (ticket) => ticket.status === 'Reopened'
+    const reopenedTickets = selectedDateTickets.filter(
+        ticket => ticket.status === 'Reopened'
     ).length;
 
-    const closedTickets = tickets.filter(
-        (ticket) => ticket.status === 'Closed'
+    const closedTickets = selectedDateTickets.filter(
+        ticket => ticket.status === 'Closed'
     ).length;
 
     const now = new Date();
@@ -444,7 +458,7 @@ function AdminDashboard() {
                             </thead>
 
                             <tbody>
-                                {tickets.map((ticket) => (
+                                {selectedDateTickets.map((ticket) => (
                                     <tr key={ticket.id} className="admin-recent-ticket-row">
                                         <td>{ticket.id}</td>
 

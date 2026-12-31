@@ -66,6 +66,7 @@ function AllTickets() {
 
     const [priorityFilter, setPriorityFilter] = useState('All Priorities');
     const [categoryFilter, setCategoryFilter] = useState('All Categories');
+    const [dateFilter, setDateFilter] = useState('All Time');
     const [currentPage, setCurrentPage] = useState(1);
     const ticketsPerPage = 10;
     const [selectedTicket, setSelectedTicket] = useState(null);
@@ -92,7 +93,12 @@ function AllTickets() {
             return t('admin.allTicketsPage.historicalDateUnavailable');
         }
 
-        const parsedDate = new Date(date);
+        // Preserve the original database time without timezone conversion
+        const dateValue = typeof date === 'string'
+            ? date.replace(/Z$/, '')
+            : date;
+
+        const parsedDate = new Date(dateValue);
 
         if (Number.isNaN(parsedDate.getTime())) {
             return t('admin.allTicketsPage.dateUnavailable');
@@ -183,11 +189,45 @@ function AllTickets() {
             categoryFilter === 'All Categories' ||
             ticket.category === categoryFilter;
 
+        const matchesDate = (() => {
+            if (dateFilter === 'All Time') return true;
+            if (!ticket.createdAt) return false;
+
+            const createdDate = new Date(ticket.createdAt);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (Number.isNaN(createdDate.getTime())) return false;
+
+            if (dateFilter === 'Today') {
+                const tomorrow = new Date(today);
+                tomorrow.setDate(today.getDate() + 1);
+
+                return createdDate >= today && createdDate < tomorrow;
+            }
+
+            const days = {
+                'Last 7 Days': 7,
+                'Last 14 Days': 14,
+                'Last 30 Days': 30,
+                'Last 90 Days': 90
+            };
+
+            const startDate = new Date(today);
+            startDate.setDate(today.getDate() - (days[dateFilter] - 1));
+
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+
+            return createdDate >= startDate && createdDate < tomorrow;
+        })();
+
         return (
             matchesSearch &&
             matchesStatus &&
             matchesPriority &&
-            matchesCategory
+            matchesCategory &&
+            matchesDate
         );
     });
 
@@ -209,7 +249,7 @@ function AllTickets() {
 
     useEffect(() => {
         setCurrentPage(1);
-    }, [searchTerm, statusFilter, priorityFilter, categoryFilter]);
+    }, [searchTerm, statusFilter, priorityFilter, categoryFilter, dateFilter]);
 
     const handleReassign = async () => {
         if (!selectedTicket) return;
@@ -512,6 +552,17 @@ function AllTickets() {
                     <option value="Others">{getCategoryLabel('Others')}</option>
                 </select>
 
+                <select
+                    value={dateFilter}
+                    onChange={(e) => setDateFilter(e.target.value)}
+                >
+                    <option value="All Time">All Time</option>
+                    <option value="Last 7 Days">Last 7 Days</option>
+                    <option value="Last 14 Days">Last 14 Days</option>
+                    <option value="Last 30 Days">Last 30 Days</option>
+                    <option value="Last 90 Days">Last 90 Days</option>
+                </select>
+
             </div>
 
             <div className="admin-all-tickets-table-card">
@@ -736,7 +787,7 @@ function AllTickets() {
 
                         <p>
                             <strong>{t('admin.allTicketsPage.createdOn')}:</strong>{' '}
-                            {selectedTicket.createdOn}
+                            {formatAssignmentDate(selectedTicket.createdAt)}
                         </p>
 
                         <p>

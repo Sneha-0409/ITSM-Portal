@@ -96,4 +96,7 @@ process.on("SIGTERM", async () => {
     process.exit(0);
 });
 
+console.log("Node server time:", new Date().toString());
+console.log("Node UTC time:", new Date().toISOString());
+
 startServer();
