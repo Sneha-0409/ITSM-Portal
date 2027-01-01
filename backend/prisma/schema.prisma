@@ -78,6 +78,7 @@ model User {
   employeeId          String    @unique
   name                String
   email               String    @unique
+  phone               String?
   password            String
   designation         String?
   department          String?

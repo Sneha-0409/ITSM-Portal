@@ -51,6 +51,7 @@
         "viewAllTickets": "सभी टिकट देखें",
         "ticketId": "टिकट आईडी",
         "subject": "विषय",
+        "contactNumber": "संपर्क नंबर",
         "lastUpdated": "अंतिम अपडेट",
         "noTicketsCreated": "इस तारीख को कोई टिकट नहीं बनाया गया।",
         "exploreITServices": "आईटी सेवाएँ देखें",

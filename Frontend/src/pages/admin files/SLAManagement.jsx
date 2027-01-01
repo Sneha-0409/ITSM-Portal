@@ -72,7 +72,7 @@ function SLAManagement() {
         }
 
         // Cancelled tickets do not count as completed.
-        if (ticket.status === 'Cancelled') {
+        if (String(ticket.status).toUpperCase() === 'CANCELLED') {
             return 'Stopped';
         }
 
@@ -107,7 +107,7 @@ function SLAManagement() {
         }
 
         // Cancelled tickets do not have a completion duration.
-        if (ticket.status === 'Cancelled') {
+        if (String(ticket.status).toUpperCase() === 'CANCELLED') {
             return '-';
         }
 

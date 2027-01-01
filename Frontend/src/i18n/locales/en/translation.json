@@ -51,6 +51,7 @@
         "viewAllTickets": "View All Tickets",
         "ticketId": "Ticket ID",
         "subject": "Subject",
+        "contactNumber": "Contact Number",
         "lastUpdated": "Last Updated",
         "noTicketsCreated": "No tickets were created on this date.",
         "exploreITServices": "Explore IT Services",

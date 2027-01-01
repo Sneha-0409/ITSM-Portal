@@ -72,6 +72,7 @@ function TicketDetails() {
                     createdOn: new Date(data.createdAt).toLocaleDateString('en-IN'),
                     engineer: data.assignedTo?.name || null,
                     assignedTo: data.assignedTo?.name || null,
+                    engineerPhone: data.assignedTo?.phone || '',
                     assignedAt: data.assignedAt,
                     activity: activityHistory
                 });
@@ -355,41 +356,6 @@ function TicketDetails() {
                 <span>{ticket.id}</span>
             </div>
 
-            <div className="ticket-info-card">
-                <h2>{ticket.subject}</h2>
-
-                <div className="ticket-info-grid">
-
-                    <div>
-                        <label>{t('employee.ticketId')}</label>
-                        <p>{ticket.id}</p>
-                    </div>
-
-                    <div>
-                        <label>{t('common.category')}</label>
-                        <p>{getCategoryLabel(ticket.category)}</p>
-                    </div>
-
-                    <div>
-                        <label>{t('common.priority')}</label>
-                        <p>{getPriorityLabel(ticket.priority)}</p>
-                    </div>
-
-                    <div>
-                        <label>{t('common.status')}</label>
-                        <p className={`status-badge ${ticket.status.toLowerCase().replace(/\s+/g, '-')}`}>
-                            {getStatusLabel(ticket.status)}
-                        </p>
-                    </div>
-
-                    <div>
-                        <label>{t('employee.createdOn')}</label>
-                        <p>{ticket.createdOn}</p>
-                    </div>
-
-                </div>
-            </div>
-
             {/*Comment  */}
 
             {console.log("Complete ticket data:", ticket)}
@@ -459,6 +425,12 @@ function TicketDetails() {
                                 ticket.assignedTo ||
                                 t('employee.notAssigned')}
                         </p>
+
+                        {ticket.engineerPhone && (
+                            <p className="engineer-contact-number">
+                                {t('employee.contactNumber')}: {ticket.engineerPhone}
+                            </p>
+                        )}
                     </div>
 
                     <div>

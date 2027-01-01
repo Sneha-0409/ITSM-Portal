@@ -598,11 +598,19 @@ function AllTickets() {
                                     </td>
 
                                     <td>
-                                        {ticket.engineer || t('admin.allTicketsPage.unassigned')}
+                                        {ticket.status === 'Cancelled' ||
+                                            ticket.status === 'CANCELLED'
+                                            ? '-'
+                                            : ticket.engineer || t('admin.allTicketsPage.unassigned')}
                                     </td>
 
                                     <td>{formatAssignmentDate(ticket.createdAt)}</td>
-                                    <td>{formatAssignmentDate(ticket.assignedAt)}</td>
+                                    <td>
+                                        {ticket.status === 'Cancelled' ||
+                                            ticket.status === 'CANCELLED'
+                                            ? '-'
+                                            : formatAssignmentDate(ticket.assignedAt)}
+                                    </td>
 
                                     <td>
                                         <button
@@ -710,17 +718,24 @@ function AllTickets() {
 
                         <p>
                             <strong>{t('admin.allTicketsPage.assignedEngineer')}:</strong>{' '}
-                            {selectedTicket.engineer || t('admin.allTicketsPage.unassigned')}
+                            {selectedTicket.status === 'Cancelled' ||
+                                selectedTicket.status === 'CANCELLED'
+                                ? '-'
+                                : selectedTicket.engineer || t('admin.allTicketsPage.unassigned')}
                         </p>
 
                         <p>
                             <strong>{t('admin.allTicketsPage.assignedOn')}:</strong>{' '}
-                            {selectedTicket.engineer
-                                ? formatAssignmentDate(selectedTicket.assignedAt)
-                                : t('admin.allTicketsPage.notAssigned')}
+                            {selectedTicket.status === 'Cancelled' ||
+                                selectedTicket.status === 'CANCELLED'
+                                ? '-'
+                                : selectedTicket.engineer
+                                    ? formatAssignmentDate(selectedTicket.assignedAt)
+                                    : t('admin.allTicketsPage.notAssigned')}
                         </p>
 
-                        {selectedTicket.status !== 'Cancelled' && (
+                        {selectedTicket.status !== 'Cancelled' &&
+                            selectedTicket.status !== 'CANCELLED' && (
                             <>
                                 <div className="assign-engineer-section">
 

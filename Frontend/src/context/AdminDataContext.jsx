@@ -32,6 +32,9 @@ const formatBackendTicket = (ticket) => {
         employeeEmail: ticket.createdBy?.email || '',
         engineer: ticket.assignedTo?.name || '',
         engineerId: ticket.assignedTo?.id || null,
+        engineer: ticket.assignedTo?.name || '',
+        engineerId: ticket.assignedTo?.id || null,
+        engineerPhone: ticket.assignedTo?.phone || '',
         createdAt: ticket.createdAt,
         createdOn: ticket.createdAt
             ? new Date(ticket.createdAt).toLocaleDateString('en-GB')
