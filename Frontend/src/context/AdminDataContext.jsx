@@ -27,6 +27,13 @@ const formatBackendTicket = (ticket) => {
         status: statusMap[ticket.status] || ticket.status,
         impact: ticket.impact,
         urgency: ticket.urgency,
+        createdBy: ticket.createdBy
+            ? {
+                name: ticket.createdBy.name,
+                employeeId: ticket.createdBy.employeeId
+            }
+            : null,
+
         employeeEid: ticket.createdBy?.employeeId || '',
         employeeName: ticket.createdBy?.name || '',
         employeeEmail: ticket.createdBy?.email || '',

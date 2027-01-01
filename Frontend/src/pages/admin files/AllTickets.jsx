@@ -697,6 +697,16 @@ function AllTickets() {
                         </p>
 
                         <p>
+                            <strong>Raised By:</strong>{' '}
+                            {selectedTicket.createdBy?.name || '-'}
+                        </p>
+
+                        <p>
+                            <strong>Employee ID:</strong>{' '}
+                            {selectedTicket.createdBy?.employeeId || '-'}
+                        </p>
+
+                        <p>
                             <strong>{t('admin.allTicketsPage.subject')}:</strong>{' '}
                             {selectedTicket.subject}
                         </p>
