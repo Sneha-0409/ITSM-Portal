@@ -23,19 +23,20 @@
 .admin-welcome-text h1 {
     font-size: calc(30px * var(--font-scale, 1));
     color: #102D50;
-    margin: 0 0 12px;
+    margin: 0 0 5px;
     font-weight: 700;
+    line-height: 1.15;
 }
 
 .admin-subtitle {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .admin-title-accent {
-    width: 6px;
-    height: 25px;
+    width: 5px;
+    height: 22px;
     background: #55B985;
     border-radius: 4px;
     flex-shrink: 0;
@@ -45,6 +46,7 @@
     color: #263B55;
     font-size: calc(15px * var(--font-scale, 1));
     margin: 0;
+    line-height: 1.3;
 }
 
 .admin-date {
@@ -85,52 +87,118 @@
    KPI Cards
 ================================ */
 
+/* Admin Dashboard Ticket Summary Cards */
+
+/* ================================
+   ADMIN DASHBOARD SUMMARY CARDS
+================================ */
+
 .admin-stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-bottom: 25px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    background: #f3f6fa;
+    padding: 14px;
+    border-radius: 16px;
+    margin-bottom: 22px;
 }
 
 .admin-stat-card {
     display: flex;
-    align-items: center;
-    gap: 18px;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 165px;
     background: #ffffff;
-    padding: 17px 20px;
-    min-height: 112px;
-    box-sizing: border-box;
-    border: 1px solid #e2e8f0;
-    border-left: 5px solid;
+    border: 1px solid #d5deea;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(16, 45, 80, 0.07);
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.admin-stat-icon {
+.admin-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(16, 45, 80, 0.12);
+}
+
+.admin-stat-header {
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background: transparent;
+    gap: 12px;
+    min-height: 52px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    background: #192e53;
+    color: #ffffff;
 }
 
-.admin-stat-content h3 {
-    font-size: calc(16px * var(--font-scale, 1));
-    color: #102D50;
-    margin: 0 0 5px;
-    font-weight: 700;
+.admin-stat-header svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: #ffffff;
+}
+
+.admin-stat-header h3 {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.admin-stat-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8px;
 }
 
 .admin-stat-content h2 {
-    font-size: calc(27px * var(--font-scale, 1));
-    color: #102D50;
+    color: #192e53;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
     margin: 0 0 4px;
 }
 
 .admin-stat-content p {
-    font-size: calc(13px * var(--font-scale, 1));
-    color: #64748b;
+    color: #526482;
+    font-size: 16px;
+    line-height: 1.5;
     margin: 0;
+}
+
+.admin-stat-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 14px;
+    background: #f3f6fa;
+    border-top: 1px solid #dce4ee;
+    color: #28733e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
 }
 
 /* ================================
@@ -318,33 +386,146 @@
     gap: 18px;
 }
 
-.admin-status-overview,
+/* ================================
+   SLA OVERVIEW - NEW DESIGN
+================================ */
+
 .admin-sla-overview {
     background: #ffffff;
-    padding: 22px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #d5deea;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(16, 45, 80, 0.06);
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(16, 45, 80, 0.06);
+    box-sizing: border-box;
 }
 
-.admin-status-overview {
-    min-height: 220px;
+.sla-card-header {
+    background: #192e53;
+    color: #ffffff;
+    padding: 11px 26px;
+    border-bottom: 4px solid #8fcf9b;
+    border-bottom-width: 3px;
 }
 
-.admin-sla-overview {
-    min-height: 140px;
+.sla-card-header h2 {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
 }
 
-.admin-chart-placeholder,
-.admin-sla-placeholder {
+.sla-card-body {
+    padding: 13px 16px;
+}
+
+.sla-main-stat {
     display: flex;
-    justify-content: center;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.sla-main-stat h1 {
+    color: #192e53;
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1;
+}
+
+.sla-main-stat span {
+    color: #192e53;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.sla-progress-track {
+    display: flex;
+    width: 100%;
+    height: 9px;
+    gap: 3px;
+    background: #e5eaf0;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.sla-progress-met {
+    height: 100%;
+    background: #3f7049;
+    transition: width 0.4s ease;
+}
+
+.sla-progress-breached {
+    height: 100%;
+    background: #b84436;
+    transition: width 0.4s ease;
+}
+
+.sla-breakdown {
+    border-top: 1px solid #dce4ee;
+}
+
+.sla-breakdown-row {
+    display: flex;
     align-items: center;
-    min-height: 130px;
-    color: #64748b;
-    font-size: calc(14px * var(--font-scale, 1));
-    background: #f8fafc;
-    border-radius: 8px;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid #dce4ee;
+    color: #192e53;
+    font-size: 13px;
+}
+
+.sla-breakdown-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.sla-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+}
+
+.met-dot {
+    background: #3f7049;
+}
+
+.breached-dot {
+    background: #b84436;
+}
+
+.sla-breakdown-row strong {
+    font-weight: 600;
+    color: #192e53;
+}
+
+.sla-breakdown-row .breached-count {
+    color: #b84436;
+}
+
+.sla-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+    color: #526482;
+    font-size: 12px;
+}
+
+.sla-card-footer button {
+    border: none;
+    background: transparent;
+    color: #1d568c;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.sla-card-footer button:hover {
+    color: #12395f;
 }
 
 /* ================================

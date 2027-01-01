@@ -380,53 +380,124 @@ function AdminDashboard() {
 
             </div>
 
+
             <div className="admin-stats-grid">
 
-                <div className="admin-stat-card total-tickets">
-                    <div className="admin-stat-icon">
-                        <Ticket size={34} />
+                {/* Total Tickets */}
+                <div
+                    className="admin-stat-card total-tickets"
+                    onClick={() => navigate('/admin/tickets')}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            navigate('/admin/tickets');
+                        }
+                    }}
+                >
+                    <div className="admin-stat-header">
+                        <Ticket size={27} />
+                        <h3>Total Tickets</h3>
                     </div>
 
                     <div className="admin-stat-content">
-                        <h3>{t('admin.totalTickets')}</h3>
                         <h2>{totalTickets}</h2>
-                        <p>{t('admin.allRegisteredTickets')}</p>
+                        <p>All registered tickets</p>
+                    </div>
+
+                    <div className="admin-stat-footer">
+                        <span>View details</span>
+                        <span>→</span>
                     </div>
                 </div>
 
-                <div className="admin-stat-card open-tickets">
-                    <div className="admin-stat-icon">
-                        <RefreshCw size={34} />
+                {/* Open Tickets */}
+                <div
+                    className="admin-stat-card open-tickets"
+                    onClick={() =>
+                        navigate('/admin/tickets', {
+                            state: { statusFilter: 'Open' }
+                        })
+                    }
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            navigate('/admin/tickets', {
+                                state: { statusFilter: 'Open' }
+                            });
+                        }
+                    }}
+                >
+                    <div className="admin-stat-header">
+                        <RefreshCw size={27} />
+                        <h3>Open Tickets</h3>
                     </div>
 
                     <div className="admin-stat-content">
-                        <h3>{t('admin.openTickets')}</h3>
                         <h2>{openTickets}</h2>
-                        <p>{t('admin.awaitingResolution')}</p>
+                        <p>Awaiting resolution</p>
+                    </div>
+
+                    <div className="admin-stat-footer">
+                        <span>View details</span>
+                        <span>→</span>
                     </div>
                 </div>
 
-                <div className="admin-stat-card reopened-tickets">
-                    <div className="admin-stat-icon">
-                        <RefreshCw size={34} />
+                {/* Technical Engineers */}
+                <div
+                    className="admin-stat-card technical-engineers"
+                    onClick={() => navigate('/admin/engineers')}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            navigate('/admin/engineers');
+                        }
+                    }}
+                >
+                    <div className="admin-stat-header">
+                        <Users size={27} />
+                        <h3>Technical Engineers</h3>
                     </div>
 
                     <div className="admin-stat-content">
-                        <h3>{t('admin.allTicketsPage.reopened')}</h3>
-                        <h2>{reopenedTickets}</h2>
-                        <p>Tickets reopened by employees</p>
-                    </div>
-                </div>
-
-                <div className="admin-stat-card technical-engineers">
-                    <div className="admin-stat-icon">
-                        <Users size={34} />
-                    </div>
-
-                    <div className="admin-stat-content">
-                        <h3>{t('admin.technicalEngineers')}</h3>
                         <h2>{totalEngineers}</h2>
-                        <p>{t('admin.availableEngineers')}</p>
+                        <p>Registered engineers</p>
+                    </div>
+
+                    <div className="admin-stat-footer">
+                        <span>View details</span>
+                        <span>→</span>
+                    </div>
+                </div>
+
+                {/* SLA Breaches */}
+                <div
+                    className="admin-stat-card sla-breaches"
+                    onClick={() => navigate('/admin/sla')}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            navigate('/admin/sla');
+                        }
+                    }}
+                >
+                    <div className="admin-stat-header">
+                        <AlertTriangle size={27} />
+                        <h3>SLA Breaches</h3>
+                    </div>
+
+                    <div className="admin-stat-content">
+                        <h2>{slaBreaches}</h2>
+                        <p>Tickets exceeding SLA</p>
+                    </div>
+
+                    <div className="admin-stat-footer">
+                        <span>View details</span>
+                        <span>→</span>
                     </div>
                 </div>
 
@@ -612,44 +683,73 @@ function AdminDashboard() {
                         </div>
                     </div>
 
+
                     <div className="admin-sla-overview">
 
-                        <div className="admin-section-header">
+                        <div className="sla-card-header">
                             <h2>{t('admin.slaOverview')}</h2>
                         </div>
 
-                        <div className="admin-sla-content">
+                        <div className="sla-card-body">
 
-                            <div className="sla-within">
-                                <div className="sla-icon success-icon">
-                                    <CheckCircle size={32} />
-                                </div>
-
-                                <div>
-                                    <h2>{withinSLAPercentage}%</h2>
-                                    <p>{t('admin.withinSLA')}</p>
-                                    <p style={{
-                                        fontSize: '12px',
-                                        color: '#64748b',
-                                        marginTop: '4px'
-                                    }}>
-                                        {withinSLATickets} of {slaTrackedCount} tracked tickets
-                                    </p>
-                                </div>
+                            <div className="sla-main-stat">
+                                <h1>{withinSLAPercentage}%</h1>
+                                <span>within SLA</span>
                             </div>
 
-                            <div className="sla-breach">
-                                <div className="sla-icon breach-icon">
-                                    <AlertTriangle size={32} />
+                            <div className="sla-progress-track">
+                                <div
+                                    className="sla-progress-met"
+                                    style={{
+                                        width: `${withinSLAPercentage}%`
+                                    }}
+                                />
+
+                                <div
+                                    className="sla-progress-breached"
+                                    style={{
+                                        width: `${slaTrackedCount === 0
+                                                ? 0
+                                                : (slaBreaches / slaTrackedCount) * 100
+                                            }%`
+                                    }}
+                                />
+                            </div>
+
+                            <div className="sla-breakdown">
+
+                                <div className="sla-breakdown-row">
+                                    <div className="sla-breakdown-label">
+                                        <span className="sla-dot met-dot"></span>
+                                        <span>Within SLA</span>
+                                    </div>
+                                    <strong>{withinSLATickets}</strong>
                                 </div>
 
-                                <div>
-                                    <h2>{slaBreaches}</h2>
-                                    <p>{t('admin.breaches')}</p>
+                                <div className="sla-breakdown-row">
+                                    <div className="sla-breakdown-label">
+                                        <span className="sla-dot breached-dot"></span>
+                                        <span>Breached</span>
+                                    </div>
+                                    <strong className="breached-count">
+                                        {slaBreaches}
+                                    </strong>
                                 </div>
+
+                            </div>
+
+                            <div className="sla-card-footer">
+                                <span>{slaTrackedCount} tracked tickets</span>
+
+                                <button
+                                    onClick={() => navigate('/admin/sla')}
+                                >
+                                    View SLA details →
+                                </button>
                             </div>
 
                         </div>
+
                     </div>
 
                 </div>
