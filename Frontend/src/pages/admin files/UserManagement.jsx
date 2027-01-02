@@ -1293,11 +1293,33 @@ function UserManagement() {
                                             </p>
                                         )}
 
-                                        <button type="submit" disabled={addingAsset}>
-                                            {addingAsset
-                                                ? 'Assigning...'
-                                                : 'Save & Assign Asset'}
-                                        </button>
+                                        <div className="add-asset-actions">
+
+                                            <button type="submit" disabled={addingAsset}>
+                                                {addingAsset
+                                                    ? 'Assigning...'
+                                                    : 'Save & Assign Asset'}
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                className="cancel-asset-btn"
+                                                onClick={() => {
+                                                    setShowAddAssetForm(false);
+                                                    setAddAssetError('');
+                                                    setNewAsset({
+                                                        assetTag: '',
+                                                        name: '',
+                                                        serialNumber: '',
+                                                        assignedDate: '',
+                                                        status: 'ACTIVE'
+                                                    });
+                                                }}
+                                            >
+                                                Cancel
+                                            </button>
+
+                                        </div>
                                     </form>
                                 )}
 
