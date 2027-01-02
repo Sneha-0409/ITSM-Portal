@@ -425,19 +425,13 @@ function TicketDetails() {
                                 ticket.assignedTo ||
                                 t('employee.notAssigned')}
                         </p>
-
-                        {ticket.engineerPhone && (
-                            <p className="engineer-contact-number">
-                                {t('employee.contactNumber')}: {ticket.engineerPhone}
-                            </p>
-                        )}
+                        
                     </div>
 
                     <div>
-                        <label>{t('employee.assignedTeam')}</label>
+                        <label>{t('employee.contactNumber')}</label>
                         <p>
-                            {ticket.assignedTeam ||
-                                t('employee.notSpecified')}
+                            {ticket.engineerPhone || '-'}
                         </p>
                     </div>
 

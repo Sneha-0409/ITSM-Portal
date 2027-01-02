@@ -223,37 +223,106 @@ function Employee() {
             {/* Ticket Summary Cards */}
 
 
-            <div className="ticket-summary">
 
-                <div className="summary-card tickets-card">
-                    <Ticket className="summary-icon" />
-                    <div className="summary-details">
+            <div className="employee-summary-grid">
+
+                {/* My Tickets */}
+                <div className="employee-summary-card">
+                    <div className="employee-summary-header">
+                        <Ticket size={23} />
                         <h3>{t('employee.myTickets')}</h3>
-                        <p>{totalTickets}</p>
+                    </div>
+
+                    <div className="employee-summary-content">
+                        <h2>{totalTickets}</h2>
+                        <p>All requests raised by you</p>
+                    </div>
+
+                    <div
+                        className="employee-summary-footer"
+                        onClick={() =>
+                            navigate('/my-tickets', {
+                                state: { status: 'All Tickets' }
+                            })
+                        }
+                    >
+                        <span>View details</span>
+                        <span>→</span>
                     </div>
                 </div>
 
-                <div className="summary-card open-card">
-                    <Ticket className="summary-icon" />
-                    <div className="summary-details">
+                {/* Open Tickets */}
+                <div className="employee-summary-card">
+                    <div className="employee-summary-header">
+                        <Ticket size={23} />
                         <h3>{t('common.open')}</h3>
-                        <p>{myOpenTickets}</p>
+                    </div>
+
+                    <div className="employee-summary-content">
+                        <h2>{myOpenTickets}</h2>
+                        <p>Yet to be taken up</p>
+                    </div>
+
+                    <div
+                        className="employee-summary-footer"
+                        onClick={() =>
+                            navigate('/my-tickets', {
+                                state: { status: 'Open' }
+                            })
+                        }
+                    >
+                        <span>View details</span>
+                        <span>→</span>
                     </div>
                 </div>
 
-                <div className="summary-card progress-card">
-                    <RefreshCw className="summary-icon" />
-                    <div className="summary-details">
+                {/* In Progress */}
+                <div className="employee-summary-card">
+                    <div className="employee-summary-header">
+                        <RefreshCw size={23} />
                         <h3>{t('common.inProgress')}</h3>
-                        <p>{myInProgressTickets}</p>
+                    </div>
+
+                    <div className="employee-summary-content">
+                        <h2>{myInProgressTickets}</h2>
+                        <p>Being worked on by IT team</p>
+                    </div>
+
+                    <div
+                        className="employee-summary-footer"
+                        onClick={() =>
+                            navigate('/my-tickets', {
+                                state: { status: 'In Progress' }
+                            })
+                        }
+                    >
+                        <span>View details</span>
+                        <span>→</span>
                     </div>
                 </div>
 
-                <div className="summary-card pending-card">
-                    <Hourglass className="summary-icon" />
-                    <div className="summary-details">
+                {/* Awaiting Confirmation */}
+                <div className="employee-summary-card">
+                    <div className="employee-summary-header">
+                        <Hourglass size={23} />
                         <h3>{t('common.awaitingConfirmation')}</h3>
-                        <p>{myPendingTickets}</p>
+                    </div>
+
+                    <div className="employee-summary-content">
+                        <h2>{myPendingTickets}</h2>
+                        <p>Pending your approval to close</p>
+                    </div>
+
+                    <div
+                        className="employee-summary-footer"
+                        onClick={() =>
+                            navigate('/my-tickets', {
+                                state: { status: 'Awaiting Confirmation' }
+                            })
+                        }
+                    >
+                        <span>View details</span>
+                        <span>→</span>
                     </div>
                 </div>
 

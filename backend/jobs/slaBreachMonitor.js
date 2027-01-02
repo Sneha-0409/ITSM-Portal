@@ -14,7 +14,7 @@ export const startSlaBreachMonitor = (prisma) => {
                     "createdById"
                 FROM "Ticket"
                 WHERE "dueAt" < (NOW() AT TIME ZONE 'UTC')
-                AND "status" NOT IN ('RESOLVED', 'CLOSED')
+                AND "status" NOT IN ('RESOLVED', 'CLOSED', 'CANCELLED')
                 AND "slaBreached" = false
             `;
 
@@ -31,7 +31,7 @@ export const startSlaBreachMonitor = (prisma) => {
                         WHERE "id" = ${ticket.id}
                         AND "dueAt" < (NOW() AT TIME ZONE 'UTC')
                         AND "slaBreached" = false
-                        AND "status" NOT IN ('RESOLVED', 'CLOSED')
+                        AND "status" NOT IN ('RESOLVED', 'CLOSED', 'CANCELLED')
                     `;
 
                     if (updated === 0) {

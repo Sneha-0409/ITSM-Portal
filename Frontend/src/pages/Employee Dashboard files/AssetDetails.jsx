@@ -10,7 +10,15 @@ function AssetDetails() {
     const { t } = useTranslation();
 
     // Find the asset matching the ID in the URL
-    const asset = assets.find((item) => item.id === assetId);
+    const currentUser = JSON.parse(
+        localStorage.getItem('currentUser') || 'null'
+    );
+
+    const asset = assets.find(
+        (item) =>
+            item.id === assetId &&
+            item.employeeEid === currentUser?.eid
+    );
 
     if (!asset) {
         return (
