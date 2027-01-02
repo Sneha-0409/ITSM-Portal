@@ -1,7 +1,8 @@
 
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { assets } from '../../data/assets.js';
+import { useState, useEffect } from 'react';
+import api from '../../services/api';
 import './AssetDetails.css';
 
 function AssetDetails() {
@@ -9,32 +10,48 @@ function AssetDetails() {
     const navigate = useNavigate();
     const { t } = useTranslation();
 
-    // Find the asset matching the ID in the URL
-    const currentUser = JSON.parse(
-        localStorage.getItem('currentUser') || 'null'
-    );
+    const [asset, setAsset] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
 
-    const asset = assets.find(
-        (item) =>
-            item.id === assetId &&
-            item.employeeEid === currentUser?.eid
-    );
+    // Fetch asset details from PostgreSQL
+    useEffect(() => {
+        const fetchAssetDetails = async () => {
+            try {
+                setLoading(true);
+                setError('');
 
-    if (!asset) {
-        return (
-            <div className="asset-not-found">
-                <h2>{t('employee.assetNotFound')}</h2>
-                <button onClick={() => navigate('/my-assets')}>
-                    {t('employee.backToMyAssets')}
-                </button>
-            </div>
-        );
-    }
+                const response = await api.get(
+                    `/assets/${encodeURIComponent(assetId)}`
+                );
 
+                setAsset(response.data.asset);
+
+            } catch (error) {
+                console.error('Error fetching asset details:', error);
+
+                if (error.response?.status === 404) {
+                    setError('notFound');
+                } else {
+                    setError(
+                        error.response?.data?.message ||
+                        'Unable to fetch asset details.'
+                    );
+                }
+
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchAssetDetails();
+    }, [assetId]);
+
+    // Translate asset status
     const getAssetStatus = (status) => {
         const statusKeys = {
-            Active: 'employee.active',
-            'Under Maintenance': 'employee.underMaintenance'
+            ACTIVE: 'employee.active',
+            UNDER_MAINTENANCE: 'employee.underMaintenance'
         };
 
         return t(statusKeys[status] || status, {
@@ -42,13 +59,41 @@ function AssetDetails() {
         });
     };
 
+    // Loading state
+    if (loading) {
+        return (
+            <div className="asset-not-found">
+                <h2>Loading asset details...</h2>
+            </div>
+        );
+    }
+
+    // Error or asset not found
+    if (error || !asset) {
+        return (
+            <div className="asset-not-found">
+                <h2>
+                    {error === 'notFound'
+                        ? t('employee.assetNotFound')
+                        : error}
+                </h2>
+
+                <button onClick={() => navigate('/my-assets')}>
+                    {t('employee.backToMyAssets')}
+                </button>
+            </div>
+        );
+    }
+
     return (
         <div className="asset-details-page">
 
             <div className="asset-details-heading">
                 <div>
                     <h1>{asset.name}</h1>
-                    <p>{t('employee.assetId')}: {asset.id}</p>
+                    <p>
+                        {t('employee.assetId')}: {asset.assetTag}
+                    </p>
                 </div>
 
                 <button
@@ -66,7 +111,7 @@ function AssetDetails() {
 
                     <div className="asset-info-item">
                         <label>{t('employee.assetId')}</label>
-                        <p>{asset.id}</p>
+                        <p>{asset.assetTag}</p>
                     </div>
 
                     <div className="asset-info-item">
@@ -81,7 +126,9 @@ function AssetDetails() {
 
                     <div className="asset-info-item">
                         <label>{t('employee.assignedDate')}</label>
-                        <p>{asset.assignedDate}</p>
+                        <p>
+                            {new Date(asset.assignedDate).toLocaleDateString('en-CA')}
+                        </p>
                     </div>
 
                     <div className="asset-info-item">

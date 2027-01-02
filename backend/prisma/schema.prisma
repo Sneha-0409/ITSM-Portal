@@ -71,6 +71,13 @@ enum NotificationType {
   SYSTEM
 }
 
+
+enum AssetStatus {
+  ACTIVE
+  UNDER_MAINTENANCE
+}
+
+
 // -------------------- USER --------------------
 
 model User {
@@ -103,6 +110,7 @@ model User {
   auditLogs     AuditLog[]
   articles      KnowledgeArticle[] @relation("ArticleAuthor")
   announcements Announcement[] @relation("AnnouncementAuthor")
+  assets Asset[]
 }
 
 // -------------------- ENGINEER PROFILE --------------------
@@ -291,3 +299,23 @@ model PortalSettings {
 
   updatedAt                DateTime @updatedAt
 }
+
+
+model Asset {
+  id           String      @id @default(uuid())
+  assetTag     String      @unique
+  name         String
+  serialNumber String      @unique
+  assignedDate DateTime
+  status       AssetStatus @default(ACTIVE)
+
+  assignedToId String
+  assignedTo   User        @relation(fields: [assignedToId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([assignedToId])
+  @@index([status])
+}
+
