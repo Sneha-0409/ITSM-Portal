@@ -9,14 +9,21 @@ const router = express.Router();
 router.use(authenticateToken);
 
 // Admin-only routes
+// GET /api/knowledge-base
+
 router.get(
     "/",
-    authorizeRoles("ADMIN"),
     async (req, res) => {
         try {
             const prisma = req.app.locals.prisma;
 
+            const isAdmin = req.user.role === "ADMIN";
+
             const articles = await prisma.knowledgeArticle.findMany({
+                where: isAdmin
+                    ? {}
+                    : { isPublished: true },
+
                 orderBy: {
                     createdAt: "desc"
                 }
@@ -26,12 +33,55 @@ router.get(
                 success: true,
                 articles
             });
+
         } catch (error) {
             console.error("Fetch knowledge articles error:", error);
 
             return res.status(500).json({
                 success: false,
                 message: "Unable to fetch knowledge articles."
+            });
+        }
+    }
+);
+
+// GET /api/knowledge-base/:articleCode
+// Fetch individual article details
+
+router.get(
+    "/:articleCode",
+    async (req, res) => {
+        try {
+            const prisma = req.app.locals.prisma;
+            const { articleCode } = req.params;
+
+            const isAdmin = req.user.role === "ADMIN";
+
+            const article = await prisma.knowledgeArticle.findFirst({
+                where: {
+                    articleCode,
+                    ...(isAdmin ? {} : { isPublished: true })
+                }
+            });
+
+            if (!article) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Knowledge Base article not found."
+                });
+            }
+
+            return res.status(200).json({
+                success: true,
+                article
+            });
+
+        } catch (error) {
+            console.error("Fetch knowledge article error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to fetch knowledge article."
             });
         }
     }

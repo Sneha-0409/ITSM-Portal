@@ -1,6 +1,7 @@
 
 import { useParams, useNavigate } from 'react-router-dom';
-import { knowledgeArticles } from '../../data/knowledgeArticles.js';
+import { useState, useEffect } from 'react';
+import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
 import './KnowledgeArticleDetails.css';
 
@@ -9,9 +10,31 @@ function KnowledgeArticleDetails() {
     const navigate = useNavigate();
     const { t } = useTranslation();
 
-    const article = knowledgeArticles.find(
-        (item) => item.id === articleId
-    );
+    const [article, setArticle] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+        const fetchArticle = async () => {
+            try {
+                setLoading(true);
+                setError('');
+
+                const response = await api.get(
+                    `/knowledge-base/${articleId}`
+                );
+
+                setArticle(response.data.article);
+            } catch (error) {
+                console.error('Error fetching knowledge article:', error);
+                setError('Unable to load this article.');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchArticle();
+    }, [articleId]);
 
     const categoryKeys = {
         Hardware: 'common.hardware',
@@ -23,10 +46,21 @@ function KnowledgeArticleDetails() {
         'General IT Support': 'employee.generalITSupport'
     };
 
-    if (!article) {
+    if (loading) {
         return (
             <div className="knowledge-article-details">
-                <h2>{t('employee.articleNotFound')}</h2>
+                <p>Loading article...</p>
+            </div>
+        );
+    }
+
+    if (error || !article) {
+        return (
+            <div className="knowledge-article-details">
+                <h2>
+                    {error || t('employee.articleNotFound')}
+                </h2>
+
                 <button onClick={() => navigate('/knowledge-base')}>
                     {t('employee.backToKnowledgeBase')}
                 </button>
@@ -51,7 +85,7 @@ function KnowledgeArticleDetails() {
                 </span>
 
                 <h1>
-                    {t(`employee.articles.${article.id}.title`, {
+                    {t(`employee.articles.${article.articleCode}.title`, {
                         defaultValue: article.title
                     })}
                 </h1>
@@ -78,7 +112,7 @@ function KnowledgeArticleDetails() {
 
                         <div className="officer-info">
                             <span>{t('employee.officerName')}</span>
-                            <p>{article.officer}</p>
+                            <p>{article.designatedOfficer || 'Not specified'}</p>
                         </div>
 
                         <div className="officer-info">

@@ -97,6 +97,62 @@ const accounts = [
         specialization: "Software",
     },
 ];
+const knowledgeArticles = [
+    {
+        articleCode: "KB-001",
+        title: "SAP Password Reset",
+        category: "Software",
+        description: "Guidance for resetting your SAP account password.",
+        content: "Employees who need to reset their SAP password should contact the designated SAP password management officer.",
+        designatedOfficer: "Officer 1",
+        designation: "SAP Password Management",
+    },
+    {
+        articleCode: "KB-002",
+        title: "Troubleshooting Network Connectivity",
+        category: "Others",
+        description: "Resolve common network connectivity issues.",
+        content: "Check your network connection and restart your system. If the issue persists, contact the designated IT support officer.",
+        designatedOfficer: "Officer 2",
+        designation: "Network Support",
+    },
+    {
+        articleCode: "KB-003",
+        title: "Printer Troubleshooting Guide",
+        category: "Hardware",
+        description: "Solutions for common printer problems.",
+        content: "Check the printer power supply, cable connections and print queue. If the problem continues, contact the designated hardware support officer.",
+        designatedOfficer: "Officer 3",
+        designation: "Hardware Support",
+    },
+    {
+        articleCode: "KB-004",
+        title: "Official Email Configuration",
+        category: "Software",
+        description: "Guidance for configuring official email.",
+        content: "For official email configuration and related issues, contact the designated software support officer.",
+        designatedOfficer: "Officer 2",
+        designation: "Software Support",
+    },
+    {
+        articleCode: "KB-005",
+        title: "Software Installation Request",
+        category: "Software",
+        description: "Learn how to request software installation.",
+        content: "Employees requiring software installation should contact the designated software support officer and follow the applicable approval process.",
+        designatedOfficer: "Officer 2",
+        designation: "Software Support",
+    },
+    {
+        articleCode: "KB-006",
+        title: "Cybersecurity Guidelines",
+        category: "Others",
+        description: "Important cybersecurity practices for employees.",
+        content: "Avoid suspicious links, protect your login credentials and report suspected security incidents through the appropriate NCL reporting channel.",
+        designatedOfficer: "Officer 1",
+        designation: "Cybersecurity Support",
+    },
+];
 
 async function seedUsers() {
     const hashedPassword = await bcrypt.hash(DEFAULT_PASSWORD, 12);
@@ -139,7 +195,12 @@ async function seedUsers() {
     console.log("\nSuccessfully seeded all 9 accounts!");
 }
 
-seedUsers()
+async function main() {
+    await seedUsers();
+    await seedKnowledgeArticles();
+}
+
+main()
     .catch((error) => {
         console.error("Seeding failed:", error);
         process.exitCode = 1;
@@ -147,3 +208,19 @@ seedUsers()
     .finally(async () => {
         await prisma.$disconnect();
     });
+
+async function seedKnowledgeArticles() {
+    for (const article of knowledgeArticles) {
+        await prisma.knowledgeArticle.upsert({
+            where: {
+                articleCode: article.articleCode,
+            },
+            update: article,
+            create: article,
+        });
+
+        console.log(`Created/updated article: ${article.articleCode}`);
+    }
+
+    console.log("\nSuccessfully seeded all 6 Knowledge Base articles!");
+}

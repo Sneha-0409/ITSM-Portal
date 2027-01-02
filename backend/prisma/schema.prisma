@@ -206,13 +206,16 @@ model SLAPolicy {
 // -------------------- KNOWLEDGE BASE --------------------
 
 model KnowledgeArticle {
-  id                String  @id @default(uuid())
+  id                String   @id @default(uuid())
+  articleCode       String   @unique
   title             String
+  description       String
   content           String
   category          String
   designatedOfficer String?
+  designation       String?
   officerContact    String?
-  isPublished       Boolean @default(true)
+  isPublished       Boolean  @default(true)
 
   authorId  String?
   createdAt DateTime @default(now())
@@ -221,6 +224,7 @@ model KnowledgeArticle {
   author User? @relation("ArticleAuthor", fields: [authorId], references: [id])
 
   @@index([category])
+  @@index([isPublished])
 }
 
 // -------------------- ANNOUNCEMENTS --------------------

@@ -268,7 +268,7 @@ router.get("/my-assets", authenticateToken, async (req, res) => {
                 assignedToId: userId
             },
             orderBy: {
-                assignedDate: "desc"
+                createdAt: "desc"
             }
         });
 
