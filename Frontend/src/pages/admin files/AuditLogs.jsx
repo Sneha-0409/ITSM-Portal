@@ -4,57 +4,6 @@ import axios from 'axios';
 import './AuditLogs.css';
 import { formatISTDateTime } from '../../utils/dateUtils';
 
-// const initialAuditLogs = [
-//     {
-//         id: 'LOG-1001',
-//         user: 'Admin',
-//         role: 'Admin',
-//         action: 'Assigned ticket INC-1025 to Amit Verma',
-//         module: 'Tickets',
-//         date: '2026-12-22T09:30:00'
-//     },
-//     {
-//         id: 'LOG-1002',
-//         user: 'Sneha Sharma',
-//         role: 'Employee',
-//         action: 'Created ticket INC-1028',
-//         module: 'Tickets',
-//         date: '2026-12-22T10:15:00'
-//     },
-//     {
-//         id: 'LOG-1003',
-//         user: 'Admin',
-//         role: 'Admin',
-//         action: 'Updated SLA policy',
-//         module: 'SLA Management',
-//         date: '2026-12-21T14:20:00'
-//     },
-//     {
-//         id: 'LOG-1004',
-//         user: 'Admin',
-//         role: 'Admin',
-//         action: 'Published an announcement',
-//         module: 'Announcements',
-//         date: '2026-12-20T11:00:00'
-//     },
-//     {
-//         id: 'LOG-1005',
-//         user: 'Amit Verma',
-//         role: 'Technical Engineer',
-//         action: 'Updated ticket INC-1025 status',
-//         module: 'Tickets',
-//         date: '2026-12-20T15:45:00'
-//     },
-//     {
-//         id: 'LOG-1006',
-//         user: 'Admin',
-//         role: 'Admin',
-//         action: 'Updated Knowledge Base article',
-//         module: 'Knowledge Base',
-//         date: '2026-12-19T12:30:00'
-//     }
-// ];
-
 function AuditLogs() {
     const { t, i18n } = useTranslation();
 
@@ -95,7 +44,6 @@ function AuditLogs() {
                         const moduleMap = {
                             TICKET: 'Tickets',
                             SLA: 'SLA Management',
-                            ANNOUNCEMENT: 'Announcements',
                             KNOWLEDGE_BASE: 'Knowledge Base'
                         };
 
@@ -176,7 +124,6 @@ function AuditLogs() {
         const moduleKeys = {
             Tickets: 'tickets',
             'SLA Management': 'slaManagement',
-            Announcements: 'announcements',
             'Knowledge Base': 'knowledgeBase',
             Others: 'others'
         };
@@ -210,7 +157,6 @@ function AuditLogs() {
 
         const actionKeys = {
             'Updated SLA policy': 'updatedSlaPolicy',
-            'Published an announcement': 'publishedAnnouncement',
             'Updated Knowledge Base article': 'updatedKnowledgeArticle'
         };
 
@@ -311,7 +257,6 @@ function AuditLogs() {
                         </option>
                         <option value="Tickets">Tickets</option>
                         <option value="SLA Management">SLA Management</option>
-                        <option value="Announcements">Announcements</option>
                         <option value="Knowledge Base">Knowledge Base</option>
                         <option value="Others">Others</option>
                     </select>

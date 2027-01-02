@@ -18,7 +18,6 @@ import {
     UserCog,
     Clock,
     BookOpen,
-    Megaphone,
     History,
     Settings
 } from 'lucide-react';
@@ -234,11 +233,6 @@ function AdminLayout() {
                         <NavLink to="/admin/knowledge-base" className="admin-nav-link">
                             <BookOpen size={19} />
                             <span>{t('employee.knowledgeBase')}</span>
-                        </NavLink>
-
-                        <NavLink to="/admin/announcements" className="admin-nav-link">
-                            <Megaphone size={19} />
-                            <span>{'employee.announcements' && t('employee.announcements')}</span>
                         </NavLink>
 
                         <NavLink to="/admin/audit-logs" className="admin-nav-link">

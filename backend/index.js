@@ -13,7 +13,6 @@ import notificationRoutes from "./routes/notificationRoutes.js";
 import auditRoutes from "./routes/auditRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
 import knowledgeBaseRoutes from "./routes/knowledgeBaseRoutes.js";
-import announcementRoutes from "./routes/announcementRoutes.js";
 import assetRoutes from "./routes/assetRoutes.js";
 
 const app = express();
@@ -38,7 +37,6 @@ app.use("/api/notifications", notificationRoutes);
 app.use("/api/audit-logs", auditRoutes);
 app.use("/api/settings", settingsRoutes);
 app.use("/api/knowledge-base", knowledgeBaseRoutes);
-app.use("/api/announcements", announcementRoutes);
 app.use("/api/assets", assetRoutes);
 
 app.locals.prisma = prisma;

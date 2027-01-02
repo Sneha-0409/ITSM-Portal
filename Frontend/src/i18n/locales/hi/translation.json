@@ -67,7 +67,6 @@
         "createRequest": "अनुरोध बनाएँ",
         "myAssets": "मेरी संपत्तियाँ",
         "knowledgeBase": "ज्ञान केंद्र",
-        "announcements": "घोषणाएँ",
         "helpSupport": "सहायता और समर्थन",
         "itSupport": "आईटी सहायता:",
         "allTickets": "सभी टिकट",
@@ -174,25 +173,6 @@
                 "description": "कर्मचारियों के लिए महत्वपूर्ण साइबर सुरक्षा उपाय।",
                 "content": "संदिग्ध लिंक से बचें, अपने लॉगिन क्रेडेंशियल सुरक्षित रखें और संदिग्ध सुरक्षा घटनाओं की रिपोर्ट उचित NCL रिपोर्टिंग माध्यम से करें।",
                 "designation": "साइबर सुरक्षा सहायता"
-            }
-        },
-        "announcementsSubtitle": "नवीनतम आईटी सूचनाओं और महत्वपूर्ण अपडेट से अवगत रहें।",
-        "published": "प्रकाशित",
-        "general": "सामान्य",
-        "maintenance": "रखरखाव",
-        "security": "सुरक्षा",
-        "announcementItems": {
-            "ANN-001": {
-                "title": "निर्धारित आईटी सिस्टम रखरखाव",
-                "description": "आईटी सिस्टम के निर्धारित रखरखाव के कारण कुछ सेवाओं तक पहुँच अस्थायी रूप से प्रभावित हो सकती है।"
-            },
-            "ANN-002": {
-                "title": "साइबर सुरक्षा जागरूकता सूचना",
-                "description": "कर्मचारियों को सलाह दी जाती है कि वे संदिग्ध ईमेल, लिंक और अटैचमेंट से सावधान रहें।"
-            },
-            "ANN-003": {
-                "title": "आईटी सहायता सेवा अपडेट",
-                "description": "आईटी समस्याओं की रिपोर्ट करने और अपने सेवा अनुरोधों को ट्रैक करने के लिए कृपया ITSM Portal का उपयोग करें।"
             }
         },
         "helpSupportSubtitle": "IT Service Management Portal का उपयोग करने के लिए सहायता और मार्गदर्शन प्राप्त करें।",
@@ -532,38 +512,6 @@
                 "others": "अन्य"
             }
         },
-        "announcementsPage": {
-            "title": "घोषणाएँ",
-            "subtitle": "कर्मचारियों के लिए महत्वपूर्ण सूचनाओं और अपडेट को प्रबंधित करें।",
-            "totalAnnouncements": "कुल घोषणाएँ",
-            "published": "प्रकाशित",
-            "drafts": "ड्राफ्ट",
-            "allAnnouncements": "सभी घोषणाएँ",
-            "manageAnnouncements": "कर्मचारियों के साथ साझा की गई सूचनाओं और अपडेट को प्रबंधित करें।",
-            "addNewAnnouncement": "नई घोषणा जोड़ें",
-            "editAnnouncement": "घोषणा संपादित करें",
-            "announcementTitle": "घोषणा का शीर्षक",
-            "enterAnnouncementTitle": "घोषणा का शीर्षक दर्ज करें",
-            "category": "श्रेणी",
-            "selectCategory": "श्रेणी चुनें",
-            "status": "स्थिति",
-            "publishedOn": "प्रकाशित तिथि",
-            "saveAnnouncement": "घोषणा सेव करें",
-            "updateAnnouncement": "घोषणा अपडेट करें",
-            "searchPlaceholder": "घोषणाएँ खोजें...",
-            "allStatuses": "सभी स्थितियाँ",
-            "noAnnouncementsFound": "कोई घोषणा नहीं मिली।",
-            "fillRequiredFields": "कृपया सभी आवश्यक फ़ील्ड भरें।",
-            "confirmDelete": "क्या आप वाकई इस घोषणा को हटाना चाहते हैं?",
-            "draft": "ड्राफ्ट",
-            "categories": {
-                "itMaintenance": "आईटी रखरखाव",
-                "itGuidelines": "आईटी दिशानिर्देश",
-                "network": "नेटवर्क",
-                "security": "सुरक्षा",
-                "general": "सामान्य"
-            }
-        },
         "auditLogsPage": {
             "title": "ऑडिट लॉग्स",
             "subtitle": "ITSM पोर्टल पर की गई महत्वपूर्ण गतिविधियों की निगरानी और समीक्षा करें।",
@@ -590,7 +538,6 @@
             "modules": {
                 "tickets": "टिकट",
                 "slaManagement": "SLA प्रबंधन",
-                "announcements": "घोषणाएँ",
                 "knowledgeBase": "नॉलेज बेस",
                 "others": "अन्य"
             },
@@ -598,7 +545,6 @@
                 "assignedTicket": "{{ticketId}} टिकट {{user}} को असाइन किया",
                 "createdTicket": "{{ticketId}} टिकट बनाया",
                 "updatedSlaPolicy": "SLA नीति अपडेट की",
-                "publishedAnnouncement": "एक घोषणा प्रकाशित की",
                 "updatedTicketStatus": "{{ticketId}} टिकट की स्थिति अपडेट की",
                 "updatedKnowledgeArticle": "नॉलेज बेस आर्टिकल अपडेट किया"
             }

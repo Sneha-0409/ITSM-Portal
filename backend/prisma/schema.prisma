@@ -109,7 +109,6 @@ model User {
   notifications Notification[]
   auditLogs     AuditLog[]
   articles      KnowledgeArticle[] @relation("ArticleAuthor")
-  announcements Announcement[] @relation("AnnouncementAuthor")
   assets Asset[]
 }
 
@@ -223,25 +222,6 @@ model KnowledgeArticle {
   updatedAt DateTime @updatedAt
 
   author User? @relation("ArticleAuthor", fields: [authorId], references: [id])
-
-  @@index([category])
-  @@index([isPublished])
-}
-
-// -------------------- ANNOUNCEMENTS --------------------
-
-model Announcement {
-  id          String   @id @default(uuid())
-  title       String
-  category    String
-  isPublished Boolean  @default(false)
-
-  authorId    String?
-  publishedAt DateTime?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  author User? @relation("AnnouncementAuthor", fields: [authorId], references: [id])
 
   @@index([category])
   @@index([isPublished])

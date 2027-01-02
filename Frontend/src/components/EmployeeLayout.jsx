@@ -207,11 +207,6 @@ function EmployeeLayout() {
                             <span>{t('employee.knowledgeBase')}</span>
                         </NavLink>
 
-                        <NavLink to="announcements" className="nav-link">
-                            <span className="nav-icon">♧</span>
-                            <span>{t('employee.announcements')}</span>
-                        </NavLink>
-
                     </div>
 
                     <div className="sidebar-divider"></div>

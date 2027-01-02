@@ -67,7 +67,6 @@
         "createRequest": "Create Request",
         "myAssets": "My Assets",
         "knowledgeBase": "Knowledge Base",
-        "announcements": "Announcements",
         "helpSupport": "Help & Support",
         "itSupport": "IT Support:",
         "allTickets": "All Tickets",
@@ -174,25 +173,6 @@
                 "description": "Important cybersecurity practices for employees.",
                 "content": "Avoid suspicious links, protect your login credentials and report suspected security incidents through the appropriate NCL reporting channel.",
                 "designation": "Cybersecurity Support"
-            }
-        },
-        "announcementsSubtitle": "Stay updated with the latest IT notifications and important updates.",
-        "published": "Published",
-        "general": "General",
-        "maintenance": "Maintenance",
-        "security": "Security",
-        "announcementItems": {
-            "ANN-001": {
-                "title": "Scheduled IT System Maintenance",
-                "description": "Scheduled maintenance of IT systems may temporarily affect access to certain services."
-            },
-            "ANN-002": {
-                "title": "Cybersecurity Awareness Advisory",
-                "description": "Employees are advised to remain cautious of suspicious emails, links and attachments."
-            },
-            "ANN-003": {
-                "title": "IT Support Service Update",
-                "description": "Please use the ITSM Portal to report IT issues and track your service requests."
             }
         },
         "helpSupportSubtitle": "Find assistance and guidance for using the IT Service Management Portal.",
@@ -532,38 +512,6 @@
                 "others": "Others"
             }
         },
-        "announcementsPage": {
-            "title": "Announcements",
-            "subtitle": "Manage important notices and updates for employees.",
-            "totalAnnouncements": "Total Announcements",
-            "published": "Published",
-            "drafts": "Drafts",
-            "allAnnouncements": "All Announcements",
-            "manageAnnouncements": "Manage notices and updates shared with employees.",
-            "addNewAnnouncement": "Add New Announcement",
-            "editAnnouncement": "Edit Announcement",
-            "announcementTitle": "Announcement Title",
-            "enterAnnouncementTitle": "Enter announcement title",
-            "category": "Category",
-            "selectCategory": "Select Category",
-            "status": "Status",
-            "publishedOn": "Published On",
-            "saveAnnouncement": "Save Announcement",
-            "updateAnnouncement": "Update Announcement",
-            "searchPlaceholder": "Search announcements...",
-            "allStatuses": "All Statuses",
-            "noAnnouncementsFound": "No announcements found.",
-            "fillRequiredFields": "Please fill in all required fields.",
-            "confirmDelete": "Are you sure you want to delete this announcement?",
-            "draft": "Draft",
-            "categories": {
-                "itMaintenance": "IT Maintenance",
-                "itGuidelines": "IT Guidelines",
-                "network": "Network",
-                "security": "Security",
-                "general": "General"
-            }
-        },
         "auditLogsPage": {
             "title": "Audit Logs",
             "subtitle": "Monitor and review important activities performed across the ITSM Portal.",
@@ -590,7 +538,6 @@
             "modules": {
                 "tickets": "Tickets",
                 "slaManagement": "SLA Management",
-                "announcements": "Announcements",
                 "knowledgeBase": "Knowledge Base",
                 "others": "Others"
             },
@@ -598,7 +545,6 @@
                 "assignedTicket": "Assigned ticket {{ticketId}} to {{user}}",
                 "createdTicket": "Created ticket {{ticketId}}",
                 "updatedSlaPolicy": "Updated SLA policy",
-                "publishedAnnouncement": "Published an announcement",
                 "updatedTicketStatus": "Updated ticket {{ticketId}} status",
                 "updatedKnowledgeArticle": "Updated Knowledge Base article"
             }

@@ -12,7 +12,6 @@ const translations = {
         subsidiary: 'A Subsidiary of Coal India Limited',
         dashboard: 'Dashboard',
         knowledgeBase: 'Knowledge Base',
-        announcements: 'Announcements',
         helpSupport: 'Help & Support',
 
         // Employee
@@ -76,7 +75,6 @@ const translations = {
         subsidiary: 'कोल इंडिया लिमिटेड की सहायक कंपनी',
         dashboard: 'डैशबोर्ड',
         knowledgeBase: 'ज्ञान केंद्र',
-        announcements: 'घोषणाएँ',
         helpSupport: 'सहायता और समर्थन',
 
         // Employee
