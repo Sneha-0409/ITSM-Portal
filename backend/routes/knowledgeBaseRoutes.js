@@ -98,26 +98,38 @@ router.post(
 
             const {
                 title,
+                description,
                 content,
                 category,
                 designatedOfficer,
+                designatedOfficerEmployeeId,
+                designation,
                 officerContact,
                 isPublished
             } = req.body;
 
-            if (!title?.trim() || !content?.trim() || !category?.trim()) {
+            if (
+                !title?.trim() ||
+                !description?.trim() ||
+                !content?.trim() ||
+                !category?.trim()
+            ) {
                 return res.status(400).json({
                     success: false,
-                    message: "Title, content and category are required."
+                    message: "Title, description, content and category are required."
                 });
             }
 
             const article = await prisma.knowledgeArticle.create({
                 data: {
+                    articleCode: `KB-${Date.now()}`,
                     title: title.trim(),
+                    description: description.trim(),
                     content: content.trim(),
                     category: category.trim(),
                     designatedOfficer: designatedOfficer || null,
+                    designatedOfficerEmployeeId: designatedOfficerEmployeeId || null,
+                    designation: designation || null,
                     officerContact: officerContact || null,
                     isPublished: Boolean(isPublished),
                     authorId: req.user.userId
@@ -162,9 +174,12 @@ router.patch(
             const prisma = req.app.locals.prisma;
             const {
                 title,
+                description,
                 content,
                 category,
                 designatedOfficer,
+                designatedOfficerEmployeeId,
+                designation,
                 officerContact,
                 isPublished
             } = req.body;
@@ -187,10 +202,15 @@ router.patch(
                         where: { id: req.params.id },
                         data: {
                             title: title?.trim() ?? existingArticle.title,
+                            description: description?.trim() ?? existingArticle.description,
                             content: content?.trim() ?? existingArticle.content,
                             category: category?.trim() ?? existingArticle.category,
                             designatedOfficer:
                                 designatedOfficer ?? existingArticle.designatedOfficer,
+                            designatedOfficerEmployeeId:
+                                designatedOfficerEmployeeId ?? existingArticle.designatedOfficerEmployeeId,
+                            designation:
+                                designation ?? existingArticle.designation,
                             officerContact:
                                 officerContact ?? existingArticle.officerContact,
                             isPublished:

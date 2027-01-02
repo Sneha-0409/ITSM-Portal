@@ -213,6 +213,7 @@ model KnowledgeArticle {
   content           String
   category          String
   designatedOfficer String?
+  designatedOfficerEmployeeId String?
   designation       String?
   officerContact    String?
   isPublished       Boolean  @default(true)

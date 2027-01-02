@@ -230,12 +230,25 @@
 .admin-kb-form-group input,
 .admin-kb-form-group select,
 .admin-kb-form-group textarea {
-    padding: 11px 12px;
+    width: 100%;
+    padding: 11px 14px;
     border: 1px solid #dce2ea;
     border-radius: 7px;
     font-size: calc(14px * var(--font-scale, 1));
     outline: none;
     box-sizing: border-box;
+}
+
+.admin-kb-form-group select {
+    padding-right: 45px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    cursor: pointer;
 }
 
 .admin-kb-form-group input:focus,
@@ -357,4 +370,98 @@
     .knowledge-filter select {
         width: 100%;
     }
+}
+
+.officer-search-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.officer-search-row input {
+    flex: 1;
+}
+
+.officer-search-row button {
+    padding: 10px 20px;
+    background-color: #17365d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.officer-search-row button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.officer-search-error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.admin-kb-form {
+    width: 100%;
+    max-width: 550px;
+    margin: 20px auto;
+    padding: 20px 24px;
+    box-sizing: border-box;
+}
+
+.admin-kb-form-group {
+    margin-bottom: 10px;
+    gap: 5px;
+}
+
+.admin-kb-form-group label {
+    font-size: 13px;
+}
+
+.admin-kb-form-group input,
+.admin-kb-form-group select {
+    height: 38px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.admin-kb-form-group textarea {
+    min-height: 90px;
+    font-size: 13px;
+}
+
+.admin-kb-form-group input,
+.admin-kb-form-group select {
+    height: 38px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.admin-kb-form-group select {
+    padding-right: 40px;
+    background-position: right 14px center;
+}
+
+.admin-kb-form-group textarea {
+    min-height: 75px;
+    padding: 9px 12px;
+    font-size: 13px;
+}
+
+.admin-kb-form-actions button {
+    padding: 9px 15px;
+    font-size: 13px;
+}
+
+.admin-kb-form .admin-kb-form-group select {
+    width: 100%;
+    padding: 11px 45px 11px 12px;
+    background-color: #ffffff;
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    cursor: pointer;
 }

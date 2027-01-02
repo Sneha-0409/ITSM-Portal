@@ -53,6 +53,64 @@ router.get(
     }
 );
 
+// GET /api/users/lookup/:employeeId
+// Admin searches for an employee using their Employee ID
+
+router.get(
+    "/lookup/:employeeId",
+    authorizeRoles("ADMIN"),
+    async (req, res) => {
+        try {
+            const prisma = req.app.locals.prisma;
+            const { employeeId } = req.params;
+
+            if (!employeeId?.trim()) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Employee ID is required."
+                });
+            }
+
+            const employee = await prisma.user.findUnique({
+                where: {
+                    employeeId: employeeId.trim()
+                },
+                select: {
+                    id: true,
+                    employeeId: true,
+                    name: true,
+                    designation: true,
+                    phone: true,
+                    department: true,
+                    role: true,
+                    isActive: true
+                }
+            });
+
+            if (!employee || !employee.isActive) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Active employee not found."
+                });
+            }
+
+            return res.status(200).json({
+                success: true,
+                message: "Employee found successfully.",
+                employee
+            });
+
+        } catch (error) {
+            console.error("Employee lookup error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to search for employee."
+            });
+        }
+    }
+);
+
 // GET /api/users/engineers
 // Admin can view all active Technical Engineers
 
@@ -74,6 +132,7 @@ router.get(
                     name: true,
                     email: true,
                     designation: true,
+                    isActive: true,
                     department: true,
                     engineerProfile: {
                         select: {

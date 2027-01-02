@@ -98,11 +98,13 @@ function KnowledgeBase() {
                         <h3>{getCategoryLabel(category)}</h3>
 
                         <p>
-                            {knowledgeArticles.filter(
-                                (article) => article.category === category
-                            ).length}{t('employee.articlesAvailable', {
-                                defaultValue: 'articles available'
-                            })}
+                            {(() => {
+                                const count = knowledgeArticles.filter(
+                                    (article) => article.category === category
+                                ).length;
+
+                                return `${count} ${count === 1 ? 'article' : 'articles'} available`;
+                            })()}
                         </p>
                     </div>
                 ))}

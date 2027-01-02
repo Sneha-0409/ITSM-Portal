@@ -124,6 +124,13 @@ function KnowledgeArticleDetails() {
                             </p>
                         </div>
 
+                        <div className="officer-info">
+                            <span>Contact Number</span>
+                            <p>
+                                {article.officerContact || 'Not provided'}
+                            </p>
+                        </div>
+
                     </div>
                 </div>
 

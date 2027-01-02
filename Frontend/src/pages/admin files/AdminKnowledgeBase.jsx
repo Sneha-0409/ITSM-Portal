@@ -57,11 +57,18 @@ function AdminKnowledgeBase() {
 
     const [newArticle, setNewArticle] = useState({
         title: '',
+        description: '',
         content: '',
         category: '',
         officer: '',
+        designation: '',
+        officerContact: '',
         status: 'Draft'
     });
+
+    const [officerEmployeeId, setOfficerEmployeeId] = useState('');
+    const [isSearchingOfficer, setIsSearchingOfficer] = useState(false);
+    const [officerSearchError, setOfficerSearchError] = useState('');
 
     const [selectedCategory, setSelectedCategory] = useState('All');
     const [selectedArticle, setSelectedArticle] = useState(null);
@@ -85,10 +92,15 @@ function AdminKnowledgeBase() {
                     title: article.title,
                     category: article.category,
                     officer: article.designatedOfficer || '',
+                    officerEmployeeId: article.designatedOfficerEmployeeId || '',
                     status: article.isPublished ? 'Published' : 'Draft',
                     publishedAt: article.isPublished ? article.createdAt : null,
                     updatedAt: article.updatedAt,
-                    content: article.content
+                    content: article.content,
+                    articleCode: article.articleCode,
+                    description: article.description || '',
+                    designation: article.designation || '',
+                    officerContact: article.officerContact || ''
                 }));
 
                 setArticles(formattedArticles);
@@ -140,6 +152,7 @@ function AdminKnowledgeBase() {
     const filteredArticles = articles.filter((article) => {
         const matchesSearch =
             article.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            (article.description || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
             article.officer.toLowerCase().includes(searchTerm.toLowerCase()) ||
             article.category.toLowerCase().includes(searchTerm.toLowerCase());
 
@@ -160,9 +173,57 @@ function AdminKnowledgeBase() {
         (article) => article.status === 'Published'
     ).length;
 
+    const handleOfficerSearch = async () => {
+        if (!officerEmployeeId.trim()) {
+            setOfficerSearchError('Please enter an Employee ID.');
+            return;
+        }
+
+        try {
+            setIsSearchingOfficer(true);
+            setOfficerSearchError('');
+
+            const token = localStorage.getItem('authToken');
+
+            const response = await axios.get(
+                `${API_URL}/users/lookup/${encodeURIComponent(officerEmployeeId.trim())}`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            const employee = response.data.employee;
+
+            setNewArticle((prev) => ({
+                ...prev,
+                officer: employee.name || '',
+                designation: employee.designation || '',
+                officerContact: employee.phone || ''
+            }));
+
+        } catch (error) {
+            setOfficerSearchError(
+                error.response?.data?.message || 'Unable to find employee.'
+            );
+
+            setNewArticle((prev) => ({
+                ...prev,
+                officer: '',
+                designation: '',
+                officerContact: ''
+            }));
+
+        } finally {
+            setIsSearchingOfficer(false);
+        }
+    };
+
     const handleSaveArticle = async () => {
         if (
             !newArticle.title.trim() ||
+            !newArticle.description.trim() ||
             !newArticle.content.trim() ||
             !newArticle.category ||
             !newArticle.officer ||
@@ -177,9 +238,13 @@ function AdminKnowledgeBase() {
 
             const articleData = {
                 title: newArticle.title.trim(),
+                description: newArticle.description.trim(),
                 content: newArticle.content.trim(),
                 category: newArticle.category,
                 designatedOfficer: newArticle.officer,
+                designatedOfficerEmployeeId: officerEmployeeId.trim(),
+                designation: newArticle.designation.trim(),
+                officerContact: newArticle.officerContact.trim(),
                 isPublished: newArticle.status === 'Published'
             };
 
@@ -210,10 +275,15 @@ function AdminKnowledgeBase() {
 
             const formattedArticles = response.data.articles.map(article => ({
                 id: article.id,
+                articleCode: article.articleCode,
                 title: article.title,
+                description: article.description || '',
                 content: article.content,
                 category: article.category,
                 officer: article.designatedOfficer || '',
+                officerEmployeeId: article.designatedOfficerEmployeeId || '',
+                designation: article.designation || '',
+                officerContact: article.officerContact || '',
                 status: article.isPublished ? 'Published' : 'Draft',
                 publishedAt: article.isPublished ? article.createdAt : null,
                 updatedAt: article.updatedAt
@@ -223,11 +293,17 @@ function AdminKnowledgeBase() {
 
             setNewArticle({
                 title: '',
+                description: '',
                 content: '',
                 category: '',
                 officer: '',
+                designation: '',
+                officerContact: '',
                 status: 'Draft'
             });
+
+            setOfficerEmployeeId('');
+            setOfficerSearchError('');
 
             setIsEditing(false);
             setEditingArticleId(null);
@@ -255,11 +331,17 @@ function AdminKnowledgeBase() {
     const handleEditArticle = (article) => {
         setNewArticle({
             title: article.title,
-            content: article.content || '',
+            description: article.description || '',
+            content: article.content,
             category: article.category,
-            officer: article.officer,
+            officer: article.officer || '',
+            designation: article.designation || '',
+            officerContact: article.officerContact || '',
             status: article.status
         });
+
+        setOfficerEmployeeId(article.officerEmployeeId || '');
+        setOfficerSearchError('');
 
         setEditingArticleId(article.id);
         setIsEditing(true);
@@ -313,11 +395,19 @@ function AdminKnowledgeBase() {
 
         setNewArticle({
             title: '',
+            description: '',
             content: '',
             category: '',
             officer: '',
+            designation: '',
+            officerContact: '',
             status: 'Draft'
         });
+
+        setOfficerEmployeeId('');
+        setOfficerSearchError('');
+
+        setShowAddForm(true);
     };
 
     return (
@@ -364,9 +454,12 @@ function AdminKnowledgeBase() {
                             setEditingArticleId(null);
                             setNewArticle({
                                 title: '',
+                                description: '',
                                 content: '',
                                 category: '',
                                 officer: '',
+                                designation: '',
+                                officerContact: '',
                                 status: 'Draft'
                             });
                             setShowAddForm(true);
@@ -410,20 +503,55 @@ function AdminKnowledgeBase() {
                         </h3>
 
                         <div className="admin-kb-form-group">
-                            <label>
-                                {t('admin.knowledgeBasePage.articleTitle')}
-                            </label>
+                            <label>Designated Officer Employee ID</label>
 
-                            <input
-                                type="text"
-                                placeholder={t('admin.knowledgeBasePage.enterArticleTitle')}
-                                value={newArticle.title}
+                            <div className="officer-search-row">
+                                <input
+                                    type="text"
+                                    placeholder="Enter NCL Employee ID"
+                                    value={officerEmployeeId}
+                                    onChange={(e) => {
+                                        setOfficerEmployeeId(e.target.value);
+                                        setOfficerSearchError('');
+
+                                        setNewArticle((prev) => ({
+                                            ...prev,
+                                            officer: '',
+                                            designation: '',
+                                            officerContact: ''
+                                        }));
+                                    }}
+                                />
+
+                                <button
+                                    type="button"
+                                    onClick={handleOfficerSearch}
+                                    disabled={isSearchingOfficer}
+                                >
+                                    {isSearchingOfficer ? 'Searching...' : 'Search'}
+                                </button>
+                            </div>
+
+                            {officerSearchError && (
+                                <p className="officer-search-error">
+                                    {officerSearchError}
+                                </p>
+                            )}
+                        </div>
+
+                        <div className="admin-kb-form-group">
+                            <label>Article Description</label>
+
+                            <textarea
+                                placeholder="Enter a short article description"
+                                value={newArticle.description}
                                 onChange={(e) =>
                                     setNewArticle({
                                         ...newArticle,
-                                        title: e.target.value
+                                        description: e.target.value
                                     })
                                 }
+                                rows={3}
                             />
                         </div>
 
@@ -469,26 +597,48 @@ function AdminKnowledgeBase() {
                         </div>
 
                         <div className="admin-kb-form-group">
-                            <label>
-                                {t('admin.knowledgeBasePage.designatedOfficer')}
-                            </label>
+                            <label>Designated Officer Name</label>
 
-                            <select
+                            <input
+                                type="text"
                                 value={newArticle.officer}
+                                placeholder="Search using Employee ID"
+                                readOnly
+                            />
+                        </div>
+
+                        <div className="admin-kb-form-group">
+                            <label>Officer Designation</label>
+
+                            <input
+                                type="text"
+                                placeholder="Enter officer designation"
+                                value={newArticle.designation}
+                                readOnly
                                 onChange={(e) =>
                                     setNewArticle({
                                         ...newArticle,
-                                        officer: e.target.value
+                                        designation: e.target.value
                                     })
                                 }
-                            >
-                                <option value="">
-                                    {t('admin.knowledgeBasePage.selectDesignatedOfficer')}
-                                </option>
-                                <option value="Officer 1">Officer 1</option>
-                                <option value="Officer 2">Officer 2</option>
-                                <option value="Officer 3">Officer 3</option>
-                            </select>
+                            />
+                        </div>
+
+                        <div className="admin-kb-form-group">
+                            <label>Designated Officer Contact Number</label>
+
+                            <input
+                                type="tel"
+                                placeholder="Enter officer contact number"
+                                value={newArticle.officerContact}
+                                readOnly
+                                onChange={(e) =>
+                                    setNewArticle({
+                                        ...newArticle,
+                                        officerContact: e.target.value
+                                    })
+                                }
+                            />
                         </div>
 
                         <div className="admin-kb-form-group">
@@ -518,7 +668,13 @@ function AdminKnowledgeBase() {
 
                             <button
                                 type="button"
-                                onClick={resetArticleForm}
+                                onClick={() => {
+                                    setShowAddForm(false);
+                                    setIsEditing(false);
+                                    setEditingArticleId(null);
+                                    setOfficerEmployeeId('');
+                                    setOfficerSearchError('');
+                                }}
                             >
                                 {t('common.cancel')}
                             </button>
@@ -636,6 +792,21 @@ function AdminKnowledgeBase() {
                                 {t('admin.knowledgeBasePage.category')}:
                             </strong>{' '}
                             {getCategoryLabel(selectedArticle.category)}
+                        </p>
+
+                        <p>
+                            <strong>Article Description:</strong>{' '}
+                            {selectedArticle.description || 'Not provided'}
+                        </p>
+
+                        <p>
+                            <strong>Officer Designation:</strong>{' '}
+                            {selectedArticle.designation || 'Not provided'}
+                        </p>
+
+                        <p>
+                            <strong>Officer Contact Number:</strong>{' '}
+                            {selectedArticle.officerContact || 'Not provided'}
                         </p>
 
                         <p>
