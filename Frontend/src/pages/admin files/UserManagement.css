@@ -288,8 +288,11 @@
 
 .user-modal {
     background: #ffffff;
+    max-height: 85vh;
     width: 100%;
+    overflow-y: auto;
     max-width: 480px;
+    box-sizing: border-box;
     border-radius: 12px;
     padding: 25px;
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
@@ -426,4 +429,304 @@
 .view-user-btn:focus-visible {
     outline: 2px solid #15365b;
     outline-offset: 3px;
+}
+
+/* Assigned Assets Section */
+
+.user-modal {
+    max-width: 650px;
+}
+
+.assigned-assets-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.assigned-assets-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.assigned-assets-header h3 {
+    color: #102d50;
+    font-size: 17px;
+    margin: 0;
+}
+
+.asset-count {
+    background: #e8f1fb;
+    color: #15365b;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.assigned-assets-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.assigned-asset-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.assigned-asset-info h4 {
+    margin: 0 0 8px;
+    color: #102d50;
+    font-size: 14px;
+}
+
+.assigned-asset-info p {
+    margin: 4px 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.assigned-asset-info strong {
+    color: #334155;
+}
+
+.asset-status {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.asset-status-active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.asset-status-maintenance {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.assets-message,
+.assets-error {
+    font-size: 13px;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.assets-message {
+    color: #64748b;
+    background: #f8fafc;
+}
+
+.assets-error {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+@media (max-width: 600px) {
+    .assigned-asset-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Add & Assign Asset Form */
+
+.add-asset-btn {
+    padding: 8px 14px;
+    background: #173b63;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add-asset-btn:hover {
+    background: #245583;
+}
+
+.add-asset-form {
+    margin: 18px 0;
+    padding: 18px;
+    background: #f7f9fc;
+    border: 1px solid #dce4ee;
+    border-radius: 10px;
+}
+
+.add-asset-form h4 {
+    margin: 0 0 15px;
+    color: #173b63;
+    font-size: 16px;
+}
+
+.asset-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.asset-form-grid input,
+.asset-form-grid select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccd6e2;
+    border-radius: 6px;
+    background: #fff;
+    color: #263445;
+    font-size: 13px;
+    outline: none;
+}
+
+.asset-form-grid input:focus,
+.asset-form-grid select:focus {
+    border-color: #245583;
+    box-shadow: 0 0 0 2px rgba(36, 85, 131, 0.12);
+}
+
+.add-asset-form button[type="submit"] {
+    margin-top: 15px;
+    padding: 10px 16px;
+    background: #173b63;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-asset-form button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .asset-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.user-modal {
+    scrollbar-width: thin;
+    scrollbar-color: #9aaec4 #f1f4f8;
+}
+
+.user-modal::-webkit-scrollbar {
+    width: 7px;
+}
+
+.user-modal::-webkit-scrollbar-track {
+    background: #f1f4f8;
+    border-radius: 10px;
+}
+
+.user-modal::-webkit-scrollbar-thumb {
+    background: #9aaec4;
+    border-radius: 10px;
+}
+
+.user-modal::-webkit-scrollbar-thumb:hover {
+    background: #6f89a5;
+}
+
+/* Edit and Delete Asset Actions */
+.asset-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.edit-asset-btn,
+.delete-asset-btn {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.edit-asset-btn {
+    background: #e8f1ff;
+    color: #245a9c;
+}
+
+.edit-asset-btn:hover {
+    background: #d5e6ff;
+}
+
+.delete-asset-btn {
+    background: #feecec;
+    color: #c0392b;
+}
+
+.delete-asset-btn:hover {
+    background: #fbd5d5;
+}
+
+.delete-asset-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Edit Asset Form */
+.edit-asset-form {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f7f9fc;
+    border: 1px solid #dce4ee;
+    border-radius: 10px;
+}
+
+.edit-asset-form h4 {
+    margin: 0 0 15px;
+    color: #1c3553;
+}
+
+.edit-asset-form .asset-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.edit-asset-form input,
+.edit-asset-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.edit-asset-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.edit-asset-actions button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .edit-asset-form .asset-form-grid {
+        grid-template-columns: 1fr;
+    }
 }

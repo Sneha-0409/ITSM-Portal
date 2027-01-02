@@ -14,6 +14,7 @@ export const authenticateToken = (req, res, next) => {
 
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        console.log("Decoded JWT payload:", decoded);
 
         req.user = decoded;
         next();
@@ -28,6 +29,8 @@ export const authenticateToken = (req, res, next) => {
 // Restrict access based on user role
 export const authorizeRoles = (...allowedRoles) => {
     return (req, res, next) => {
+        console.log("Logged-in user role:", req.user?.role);
+        console.log("Allowed roles:", allowedRoles);
         if (!req.user || !allowedRoles.includes(req.user.role)) {
             return res.status(403).json({
                 success: false,

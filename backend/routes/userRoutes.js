@@ -172,6 +172,65 @@ router.patch(
     }
 );
 
+
+// GET /api/users/:id/assets
+// Admin can view assets assigned to a particular employee
+
+router.get(
+    "/:id/assets",
+    authorizeRoles("ADMIN"),
+    async (req, res) => {
+        try {
+            const prisma = req.app.locals.prisma;
+            const employeeId = req.params.id;
+
+            // Verify employee exists
+            const employee = await prisma.user.findUnique({
+                where: {
+                    id: employeeId
+                },
+                select: {
+                    id: true,
+                    employeeId: true,
+                    name: true
+                }
+            });
+
+            if (!employee) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Employee not found."
+                });
+            }
+
+            // Fetch employee's assigned assets
+            const assets = await prisma.asset.findMany({
+                where: {
+                    assignedToId: employeeId
+                },
+                orderBy: {
+                    createdAt: "desc"
+                }
+            });
+
+            return res.status(200).json({
+                success: true,
+                count: assets.length,
+                assets
+            });
+
+        } catch (error) {
+            console.error("Fetch employee assets error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to fetch employee assets."
+            });
+        }
+    }
+);
+
+
 // PATCH /api/users/:id/access
 // Admin enables or disables a user account
 
